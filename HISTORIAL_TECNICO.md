@@ -383,6 +383,12 @@ Estado post-segundo clic: {
 - Pruebas técnicas de persistencia (`test_phase2_persistence.js`): **10/10 Pruebas superadas (100%)**.
 - Integridad de juegos: Ningún archivo interno de `futbol 2d atari`, `pinpon` ni `storage.js` fue alterado.
 
+### D. Cierre y Evidencias de la Actividad
+- **Carpeta de Evidencias:** Se estructuró el directorio `evidencias/actividad-javascript/` con su documento `README.md` que detalla el protocolo para la captura de las 4 pantallas solicitadas (Estado Inicial, Destacado Activo, Vista Restablecida y Consola de Chrome sin errores).
+- **Reflexión Académica:** Se complementó la Sección 10 de `MANUAL_EDUCATIVO.md` con la fundamentación pedagógica de `console.log()`, depuración de variables y la distinción entre páginas web estáticas e interactivas.
+- **Auditoría de Consola en Chrome:** 0 llamadas no deseadas, 0 excepciones en tiempo de ejecución.
+
+
 
 
 

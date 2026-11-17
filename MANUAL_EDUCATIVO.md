@@ -374,5 +374,15 @@ El script se enlaza mediante la etiqueta `<script>` en la raíz de `index.html`,
 3. **Reutilización y Caché:** Los archivos `.js` externos son almacenados en la memoria caché del navegador tras la primera visita, reduciendo el consumo de ancho de banda y acelerando las visitas posteriores.
 4. **Seguridad (CSP - Content Security Policy):** Muchos entornos de producción prohíben la ejecución de scripts inline por políticas de seguridad contra inyecciones de código. Mantener los scripts en archivos externos independientes cumple con los estándares de la industria.
 
+### H. Reflexión Académica: Depuración e Interactividad en la Web
+1. **¿Para qué sirve `console.log()` y cómo ayuda a identificar errores?**
+   - Es la herramienta fundamental de diagnóstico y depuración (*debugging*) en el desarrollo con JavaScript. Permite imprimir mensajes, estados de variables y objetos directamente en la consola de herramientas de desarrollador del navegador (DevTools) sin interferir en la interfaz visible para el usuario.
+   - **Comprobación de variables y flujo de ejecución:** Permite verificar si un selector del DOM capturó el nodo deseado o retornó `null` (`console.log(btnHighlight)`), confirmar si una variable contiene el valor esperado en un punto específico (`console.log('Estado de resaltado:', isHighlighted)`), y constatar que un escuchador de eventos se esté ejecutando al hacer clic.
+   - **Rastreo y prevención de fallos:** Permite inspeccionar anomalías antes de que desencadenen excepciones graves como `TypeError` o comportamientos inesperados en producción.
+
+2. **Diferencia entre una Página Estática y una Página Interactiva:**
+   - **Página Estática:** Su contenido, marcado y estilos son fijos. El servidor entrega los documentos HTML y CSS y el navegador los procesa de forma inmutable; la única manera de actualizar la información visual es realizando una recarga completa de la página (*page refresh*) o navegando hacia una nueva URL. Las respuestas visuales quedan limitadas a pseudo-clases CSS básicas como `:hover` o `:focus`.
+   - **Página Interactiva:** Incorpora JavaScript para escuchar las acciones del usuario (pulsaciones, clics, entradas de texto) y modificar en tiempo real el árbol del DOM (textos con `textContent`, clases con `classList`, cálculos o inserciones de nodos). Esto permite una experiencia de aplicación web fluida, reactiva y dinámica sin recargas innecesarias.
+
 
 
