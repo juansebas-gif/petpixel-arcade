@@ -324,6 +324,66 @@ AUDITORÍA EN NAVEGADOR FINALIZADA: 5/5 PRUEBAS SUPERADAS (100%)
 - Historial original conservado (`e45d2e2 Initial commit` por `juansebas-gif`).
 - Commits organizados de forma semántica y descriptiva.
 
+---
+
+## 🎨 9. Actividad Académica: Manipulación del DOM en `index.html`
+
+### A. Registro de Archivos Creados y Modificados
+| Archivo | Tipo de Intervención | Descripción Técnica |
+|---|---|---|
+| `main.js` | **Creado** | Script cliente de interacción DOM. Implementa captura con `document.querySelector` / `querySelectorAll`, constantes `const`, variable de estado `let isHighlighted`, escuchador `click`, alternancia de títulos con `textContent` y gestión de clases con `classList` (`arcade-highlighted` y `card-highlight`). |
+| `index.html` | **Modificado** | Se incorporó el botón `<button type="button" id="btn-highlight-arcade" class="btn btn-secondary">⭐ Destacar Juegos</button>` entre `.section-intro` y `.arcade-grid`. Se enlazó `<script src="main.js"></script>` justo antes de `</body>`. |
+| `styles.css` | **Modificado** | Se agregaron las clases `.content-section.arcade-highlighted` (fondo sutil oscurecido `#162035` con sombra azul perimetral) y `.arcade-game-card.card-highlight` (elevación `translateY(-4px)`, borde cian `#38bdf8` para Fútbol y rosa `#fb7185` para Pong con resplandores `box-shadow` y transiciones suaves de 0.35s). |
+| `MANUAL_EDUCATIVO.md` | **Modificado** | Incorporación de la Sección 10 con la explicación didáctica del DOM, selectores, `const` vs `let`, `addEventListener`, `textContent`, `classList` y separación de código. |
+| `HISTORIAL_TECNICO.md` | **Modificado** | Registro de esta sección técnica y resultados de las pruebas funcionales en navegador real. |
+
+### B. Pruebas Automatizadas en Navegador Real (Chrome CDP)
+Se diseñó e implementó la suite `test_dom_activity.js` ejecutada contra una instancia real de Google Chrome en modo headless:
+
+```text
+[HTTP] Servidor local escuchando en http://localhost:4840
+[CHROME] Iniciando navegador Chrome headless...
+>>> Cargando http://localhost:4840/index.html ...
+--- 1. VERIFICACIÓN DE ESTADO INICIAL ---
+Estado inicial obtenido: {
+  btnExists: true,
+  btnText: '⭐ Destacar Juegos',
+  titleText: 'Zona Arcade PetPixel',
+  sectionHasClass: false,
+  cardsCount: 2,
+  cardsHighlighted: 0
+}
+✓ Estado inicial verificado correctamente.
+
+--- 2. EJECUTANDO PRIMER CLIC (ACTIVAR DESTACADO) ---
+Estado post-primer clic: {
+  btnText: 'Restablecer vista',
+  titleText: '¡Explora nuestros videojuegos!',
+  sectionHasClass: true,
+  cardsHighlighted: 2
+}
+✓ Primer clic verificado: Título, clases de sección y tarjetas, y texto de botón actualizados.
+
+--- 3. EJECUTANDO SEGUNDO CLIC (RESTABLECER VISTA) ---
+Estado post-segundo clic: {
+  btnText: '⭐ Destacar Juegos',
+  titleText: 'Zona Arcade PetPixel',
+  sectionHasClass: false,
+  cardsHighlighted: 0
+}
+✓ Segundo clic verificado: Todos los textos y clases originales fueron restablecidos.
+
+======================================================
+¡TODAS LAS PRUEBAS DE LA ACTIVIDAD DOM SUPERADAS CON ÉXITO!
+======================================================
+```
+
+### C. Pruebas de Regresión
+- Verificación de 203 enlaces locales en 15 documentos HTML: **0 enlaces o scripts rotos**.
+- Pruebas técnicas de persistencia (`test_phase2_persistence.js`): **10/10 Pruebas superadas (100%)**.
+- Integridad de juegos: Ningún archivo interno de `futbol 2d atari`, `pinpon` ni `storage.js` fue alterado.
+
+
 
 
 

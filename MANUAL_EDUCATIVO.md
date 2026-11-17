@@ -289,5 +289,90 @@ En la web, el mecanismo de almacenamiento `localStorage` está estrictamente del
    - En **Root Directory**, mantener `./`.
    - Hacer clic en **"Deploy"**. Vercel detectará automáticamente `vercel.json` y publicará el sitio en menos de 1 minuto bajo una URL segura HTTPS.
 
+---
+
+## 💻 10. Guía Pedagógica: Manipulación del DOM e Interactividad con JavaScript
+
+En esta actividad académica se implementó el primer script de interactividad visual directa en la página de inicio (`index.html`) mediante un archivo externo exclusivo: `main.js`.
+
+A continuación se explican en detalle los conceptos fundamentales de desarrollo web involucrados:
+
+### A. ¿Qué es el DOM (Document Object Model)?
+El **DOM** es una interfaz de programación de aplicaciones (API) estructurada como un árbol de objetos en memoria que representa el documento HTML cargado por el navegador. 
+- Cada etiqueta HTML (`<section>`, `<h2>`, `<article>`, `<button>`) se convierte en un **nodo objeto**.
+- JavaScript no interactúa directamente con el texto plano del archivo `.html` en disco, sino con este árbol vivo en la memoria RAM del navegador.
+- Cuando JavaScript modifica un nodo del DOM, el motor de renderizado del navegador recalcula el diseño (*reflow*) y redibuja la pantalla (*repaint*) en tiempo real sin recargar la página.
+
+### B. Selección de Nodos: `querySelector` vs `querySelectorAll`
+La API moderna de selectores del DOM permite localizar elementos utilizando exactamente la misma sintaxis que las reglas CSS:
+1. **`document.querySelector(selector)`:**
+   - Busca en el árbol y devuelve el **primer elemento** que coincida con el selector CSS proporcionado (o `null` si no existe).
+   - Ejemplo en `main.js`:
+     ```javascript
+     const btnHighlight = document.querySelector('#btn-highlight-arcade');
+     const sectionTitle = document.querySelector('#arcade-destacado .section-title');
+     ```
+2. **`document.querySelectorAll(selector)`:**
+   - Busca y devuelve una colección estática de nodos (**`NodeList`**) con **todos los elementos** que coincidan.
+   - Aunque no es un arreglo (`Array`) puro, permite iterar directamente usando el método `.forEach()` de forma limpia y moderna.
+   - Ejemplo en `main.js`:
+     ```javascript
+     const gameCards = document.querySelectorAll('.arcade-game-card');
+     gameCards.forEach(card => card.classList.add('card-highlight'));
+     ```
+
+### C. Declaración de Variables: `const` vs `let`
+En JavaScript moderno (ES6+), se abandonó el uso de `var` por problemas de elevación (*hoisting*) y alcance de función (*scope*), adoptando dos palabras clave con alcance de bloque:
+- **`const` (Constante):** Crea una referencia inmutable en memoria. La variable no puede ser reasignada con el operador `=`. Se utiliza para almacenar las referencias a los nodos del DOM seleccionados (`btnHighlight`, `sectionTitle`, `arcadeSection`, etc.) y cadenas fijas (`ORIGINAL_TITLE`), ya que los elementos HTML en memoria no cambian de identidad.
+- **`let` (Variable reasignable):** Permite cambiar el valor asignado a la variable durante el ciclo de vida del programa. Se utiliza para la variable booleana de estado (`let isHighlighted = false;`), cuyo valor cambia a `true` o `false` en cada clic.
+
+### D. Escucha y Control de Eventos: `addEventListener`
+El método `addEventListener(tipoEvento, callback)` implementa el patrón de diseño *Observer/Listener*:
+```javascript
+btnHighlight.addEventListener('click', function () {
+    // Lógica ejecutada asíncronamente cuando el usuario pulsa el botón
+});
+```
+- **Separación limpia:** No ensucia el HTML con atributos obsoletos como `onclick="..."`.
+- **Múltiples escuchadores:** Permite registrar varios eventos sobre el mismo elemento sin sobrescribir escuchadores previos.
+- **Asincronía no bloqueante:** El navegador continúa respondiendo a otros estímulos mientras espera la interacción del usuario.
+
+### E. Modificación Segura de Contenido y Estilos: `textContent` y `classList`
+1. **`textContent` vs `innerHTML`:**
+   - `textContent` lee o reemplaza únicamente el texto sin formato del nodo:
+     ```javascript
+     sectionTitle.textContent = '¡Explora nuestros videojuegos!';
+     ```
+   - **Seguridad contra inyecciones XSS:** `textContent` trata cualquier carácter especial (como `<`, `>`) como texto plano y nunca interpreta etiquetas HTML maliciosas, a diferencia de `innerHTML`.
+2. **`classList` (`add` / `remove` / `contains`):**
+   - El objeto `classList` expone métodos para manipular las clases CSS del elemento sin sobrescribir las clases previas (`className` borraría clases existentes como `content-section` o `card-section`).
+   - Métodos empleados:
+     ```javascript
+     arcadeSection.classList.add('arcade-highlighted');    // Agrega la clase
+     arcadeSection.classList.remove('arcade-highlighted'); // Remueve la clase
+     ```
+
+### F. Cómo se Conecta `main.js` con `index.html`
+El script se enlaza mediante la etiqueta `<script>` en la raíz de `index.html`, posicionado estratégicamente al final del documento, justo antes del cierre de `</body>`:
+```html
+    <footer class="site-footer">
+        ...
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+```
+- **Por qué al final del `body`:** Garantiza que el navegador ya haya parseado y construido todo el DOM de la página antes de que el script se descargue y ejecute.
+- **Doble protección con `DOMContentLoaded`:** Adicionalmente, `main.js` envuelve su código dentro del evento `document.addEventListener('DOMContentLoaded', ...)` y programación defensiva (`if (!btnHighlight) return;`), asegurando que jamás se produzca un error de tipo `TypeError: Cannot read properties of null`.
+
+### G. Principio Arquitectónico: ¿Por qué Separamos JavaScript del HTML?
+1. **Separación de Responsabilidades (SoC - Separation of Concerns):**
+   - **HTML:** Estructura y semántica de la información.
+   - **CSS:** Presentación, diseño estético y adaptación visual.
+   - **JavaScript:** Comportamiento, interactividad y manipulación dinámica.
+2. **Mantenibilidad y Limpieza:** El código no se mezcla en atributos en línea (`onclick`, `onmouseover`), lo que facilita localizar y corregir errores.
+3. **Reutilización y Caché:** Los archivos `.js` externos son almacenados en la memoria caché del navegador tras la primera visita, reduciendo el consumo de ancho de banda y acelerando las visitas posteriores.
+4. **Seguridad (CSP - Content Security Policy):** Muchos entornos de producción prohíben la ejecución de scripts inline por políticas de seguridad contra inyecciones de código. Mantener los scripts en archivos externos independientes cumple con los estándares de la industria.
+
 
 
