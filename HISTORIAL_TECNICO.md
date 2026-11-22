@@ -388,6 +388,161 @@ Estado post-segundo clic: {
 - **Reflexión Académica:** Se complementó la Sección 10 de `MANUAL_EDUCATIVO.md` con la fundamentación pedagógica de `console.log()`, depuración de variables y la distinción entre páginas web estáticas e interactivas.
 - **Auditoría de Consola en Chrome:** 0 llamadas no deseadas, 0 excepciones en tiempo de ejecución.
 
+---
+
+## 🔮 10. Actividad 13: Experiencia 3D Interactiva con A-Frame (Showroom 3D)
+
+### A. Registro de Archivos Creados y Modificados
+| Archivo | Tipo | Descripción Técnica |
+|---|---|---|
+| `ar-experiencia.html` | **Creado** | Escena tridimensional completa en A-Frame 1.5.0. Entidad principal `#objeto-producto` en `position="0 1.2 -3"` con clase `.clickable`, pedestal holográfico, cielo cósmico, luces neón e interfaz HUD 2D superpuesta. |
+| `js/ar-app.js` | **Creado** | Controlador interactivo. Implementa componente ECS `spin-control`, selección por `document.querySelector`, eventos de raycaster (`click`), modificación con `setAttribute()`, paleta de colores, escalado numérico, alternancia de rotación, reseteo y persistencia con `localStorage` (`petpixel_ar_showroom`). |
+| `css/ar-experiencia.css` | **Creado** | Hoja de estilos para la interfaz 2D flotante (HUD) con glassmorphism, tipografía retro pixelada y responsividad móvil sin interferir con la captura de eventos 3D. |
+| `evidencias/actividad-aframe/README.md` | **Creado** | Protocolo detallado para la captura manual de las 6 evidencias fotográficas requeridas. |
+| `arcade.html` | **Modificado** | Inserción de enlace discreto hacia el Showroom 3D (`ar-experiencia.html`) dentro de la tarjeta de introducción arcade. |
+| `index.html` | **Modificado** | Inserción de botón complementario hacia el Showroom 3D en la barra de herramientas arcade (`.arcade-action-toolbar`). |
+| `MANUAL_EDUCATIVO.md` | **Modificado** | Incorporación de la Sección 11 con los fundamentos de A-Frame, ECS, raycasting, coordenadas 3D, persistencia y distinción entre Web 3D y AR óptico. |
+| `HISTORIAL_TECNICO.md` | **Modificado** | Registro técnico de esta sección. |
+
+### B. Pruebas Automatizadas en Navegador Real (Chrome CDP)
+Se implementó y ejecutó el script de integración `test_aframe_activity.js` sobre Google Chrome headless:
+
+```text
+======================================================
+ACTIVIDAD 13: SUITE DE PRUEBAS A-FRAME EN NAVEGADOR
+======================================================
+
+>>> 1. Verificando carga de ar-experiencia.html y A-Frame 1.5.0...
+Estado de la escena A-Frame: {
+  aframeLoaded: true,
+  aframeVersion: '1.5.0',
+  sceneExists: true,
+  sceneIsLoaded: true,
+  objetoExists: true,
+  objetoPosition: { x: 0, y: 1.2, z: -3 },
+  objetoClass: 'clickable',
+  cameraPosition: { x: 0, y: 1.6, z: 0 },
+  cursorObjects: { objects: '.clickable' }
+}
+✓ PRUEBA 1 SUPERADA: A-Frame 1.5.0 inicializado con escena y objeto en posición correcta.
+
+>>> 2. Verificando interacción por clic sobre el objeto 3D...
+Color inicial del objeto: #38bdf8
+Estado tras clic en objeto: { newColor: '#a78bfa', interactions: 1 }
+✓ PRUEBA 2 SUPERADA: Clic sobre el objeto cambia el color y registra la interacción.
+
+>>> 3. Verificando panel de controles HUD 2D...
+Pausando rotación: { isRotating: false, spinActive: false, btnText: '▶️ Reanudar Rotación' }
+Ajuste de escala a 1.2x: { scaleAttr: { x: 1.2, y: 1.2, z: 1.2 }, scaleStorage: 1.2, interactions: 4 }
+✓ PRUEBA 3 SUPERADA: Botón de rotación y ajuste de escala responden con precisión.
+
+>>> 4. Verificando persistencia tras recargar la página...
+Estado restaurado tras recarga: {
+  storageColor: '#a78bfa',
+  objetoColor: '#a78bfa',
+  storageScale: 1.2,
+  objetoScale: { x: 1.2, y: 1.2, z: 1.2 },
+  displayInteractions: '4',
+  displayScale: '1.2x'
+}
+✓ PRUEBA 4 SUPERADA: Todos los atributos y métricas sobreviven intactos a la recarga de página.
+
+>>> 5. Verificando botón de Restablecer Estado Original...
+Estado tras restablecer: { color: '#38bdf8', scale: 1, isRotating: true }
+✓ PRUEBA 5 SUPERADA: Restablecimiento completo y fluido.
+
+>>> 6. Verificando ausencia de excepciones JavaScript...
+Excepciones no controladas: 0
+✓ PRUEBA 6 SUPERADA: Consola limpia con 0 errores no controlados.
+
+======================================================
+¡TODAS LAS 6 PRUEBAS DE A-FRAME SUPERADAS AL 100%!
+======================================================
+```
+
+### C. Problemas Encontrados y Soluciones Aplicadas
+- **Precisión de punto flotante en cálculo de escala:** En JavaScript, sumas decimales repetidas (`1.0 + 0.1 + 0.1`) producían `1.2000000000000002`. Se corrigió en `applyScale()` formateando y acotando mediante `parseFloat(parsed.toFixed(1))` para asegurar que tanto en atributos 3D como en `localStorage` el valor se guarde normalizado a un solo decimal.
+
+### D. Verificación de Preservación del Proyecto
+- `storage.js`, `main.js`, `futbol.js`, `game.js`: **Sin modificaciones.**
+- Puntuaciones, récords y claves existentes de LocalStorage: **Intactos y preservados.**
+- Pruebas de regresión: 10/10 pruebas de persistencia y 205 enlaces locales verificados con **0 enlaces rotos**.
+
+---
+
+## 📷 11. Actividad 13: Ampliación a Realidad Aumentada con Cámara (AR.js + Marcador Hiro)
+
+### A. Registro de Archivos Creados y Modificados
+| Archivo | Tipo | Descripción Técnica |
+|---|---|---|
+| `ar-camara.html` | **Creado** | Página dedicada para Realidad Aumentada basada en cámara real. Escena A-Frame 1.3.0 + AR.js 3.4.5 con marcador `<a-marker preset="hiro">`, entidad `#objeto-producto-ar`, HUD superpuesto, modal del patrón Hiro y banner de contingencia para errores de cámara. |
+| `js/ar-camara.js` | **Creado** | Controlador AR. Registra componente `spin-control`, gestiona eventos `markerFound` y `markerLost`, interacción directa táctil/clic, selector de colores, slider/botones de escala, rotación, reset, persistencia aislada en `petpixel_ar_camara` y liberación limpia del stream de video (`releaseCameraStream()`). |
+| `css/ar-camara.css` | **Creado** | Hoja de estilos para el HUD AR con glassmorphism, badge dinámico de estado de seguimiento (pulso ámbar buscando / verde fijado), controles táctiles ergonómicos, modal de marcador Hiro y diseño responsive móvil. |
+| `assets/imagenes/marcador-hiro.png` | **Creado** | Imagen oficial de alta resolución del patrón de marcador Hiro de AR.js para visualización en pantalla o descarga e impresión. |
+| `ar-experiencia.html` | **Modificado** | Incorporación de botón destacado `📷 Activar Cámara AR` en el menú superior para navegación fluida hacia el modo de cámara. |
+| `arcade.html` | **Modificado** | Inclusión de enlace directo hacia el Modo Realidad Aumentada en la tarjeta principal de la Zona Arcade. |
+| `vercel.json` | **Modificado** | Actualización de la directiva `Permissions-Policy` a `"fullscreen=(self), autoplay=(self), camera=(self)"` para habilitar el uso seguro de la cámara en despliegues HTTPS de producción. |
+| `MANUAL_EDUCATIVO.md` | **Modificado** | Incorporación de la Sección 12 con la fundamentación de visión artificial en la web, AR.js, marcador Hiro, eventos de tracking, gestión de hardware y políticas de seguridad. |
+| `evidencias/actividad-aframe/README.md` | **Modificado** | Ampliación de la guía de evidencias para incluir las capturas del modo cámara AR física. |
+
+### B. Pruebas Automatizadas en Navegador Real (Chrome Headless CDP)
+Se implementó y ejecutó la suite `test_ar_camara.js` (puerto HTTP 4846, Chrome 130+ con flags de simulación de medios `--use-fake-ui-for-media-stream` y `--use-fake-device-for-media-stream`):
+
+```text
+======================================================
+ INICIANDO AUDITORÍA AUTOMATIZADA: MODO AR CÁMARA (AR.JS) 
+======================================================
+
+[1/7] Navegando a ar-camara.html...
+[2/7] Verificando elementos estructurales A-Frame y AR.js...
+[PASS] Prueba 1: Escena <a-scene> existe con atributo embedded y configuración AR
+[PASS] Prueba 2: Marcador <a-marker preset="hiro"> configurado con id marcador-hiro
+[PASS] Prueba 3: Artefacto cuántico 3D #objeto-producto-ar anclado dentro del marcador Hiro
+[PASS] Prueba 4: <a-entity camera> presente para el renderizado espacial
+[PASS] Prueba 5: Modal de ayuda con imagen del marcador Hiro presente en el DOM
+[PASS] Prueba 6: Banner de contingencia para errores de cámara presente
+[3/7] Verificando controlador JavaScript y persistencia inicial...
+[PASS] Prueba 7: Controlador global window.PetPixelARCamara instanciado correctamente
+  Estado inicial en LocalStorage: null
+[4/7] Probando selector de color y persistencia...
+[PASS] Prueba 8: Color modificado exitosamente: #38bdf8 -> #a78bfa
+[PASS] Prueba 9: Color guardado en LocalStorage bajo 'petpixel_ar_camara': #a78bfa
+[5/7] Probando escala, botón de rotación y reset...
+[PASS] Prueba 10: Escala incrementada correctamente (+0.1): 0.6 -> 0.7
+[PASS] Prueba 11: Escala persistida en LocalStorage: 0.7
+[PASS] Prueba 12: Conmutación de rotación espacial funcional (true -> false)
+[PASS] Prueba 13: Botón de restablecimiento restaura color #38bdf8, escala 0.6 y rotación activa
+[6/7] Simulando eventos markerFound/markerLost y apertura de modal...
+[PASS] Prueba 14: Inicia en estado "searching" esperando detección
+[PASS] Prueba 15: markerFound actualiza tracking badge a estado "found"
+[PASS] Prueba 16: markerLost restaura tracking badge a estado "searching"
+[PASS] Prueba 17: Botón "Ver Marcador" despliega el modal interactivo
+[PASS] Prueba 18: Botón de cierre oculta el modal
+[7/7] Probando liberación de streams de cámara...
+[PASS] Prueba 19: Función releaseCamera() se ejecuta limpiamente sin excepciones
+[PASS] Prueba 20: Aislamiento de persistencia: petpixel_ar_camara no corrompe petpixel_ar_showroom
+
+Errores de consola críticos encontrados: 0
+[PASS] Prueba 21: Cero excepciones JavaScript críticas en la consola
+
+======================================================
+ RESUMEN DE PRUEBAS: 21/21 SUPERADAS (100%)
+======================================================
+```
+
+### C. Estado de Verificación en Dispositivo Físico
+> [!NOTE]
+> **Clasificación de Detección Óptica Física:** **PENDIENTE DE COMPROBACIÓN FÍSICA EN DISPOSITIVO MÓVIL POR EL ESTUDIANTE**.
+> Si bien todos los componentes de software, scripts, eventos de ciclo de vida (`markerFound`/`markerLost`), persistencia y renderizado superaron el 100% de las pruebas automatizadas en Chrome headless, la detección óptica de una hoja de papel o pantalla física real mediante el sensor de cámara móvil debe ser comprobada manualmente por el estudiante siguiendo la guía de evidencias.
+
+### D. Verificación de Preservación e Integridad Global
+- `storage.js`, `main.js`, `futbol.js`, `game.js`: **100% Intactos y preservados.**
+- Showroom 3D (`ar-experiencia.html`): **6/6 Pruebas superadas (100%).**
+- Persistencia del portafolio: **10/10 Pruebas superadas (100%).**
+- Enlaces y referencias locales en 16 documentos HTML: **0 enlaces o scripts rotos.**
+
+
+
 
 
 

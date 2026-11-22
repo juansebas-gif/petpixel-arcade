@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Showroom 3D interactivo de PetPixel Indie Game Studio desarrollado con A-Frame 1.5.0, manipulación del DOM y persistencia en LocalStorage.">
+    <meta name="author" content="Juan Sebastian Peñaranda Acosta">
+    <title>PetPixel | Showroom 3D Interactivo (A-Frame)</title>
+    
+    <!-- Fuentes Web -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <!-- Estilos de la Experiencia 3D y HUD 2D -->
+    <link rel="stylesheet" href="css/ar-experiencia.css">
+
+    <!-- Librería A-Frame 1.5.0 -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+    <!-- Script Controlador de la Experiencia -->
+    <script src="js/ar-app.js"></script>
+</head>
+
+<body>
+
+    <!-- ====================================================================
+         ESCENA TRIDIMENSIONAL A-FRAME
+         ==================================================================== -->
+    <a-scene 
+        cursor="rayOrigin: mouse" 
+        raycaster="objects: .clickable"
+        renderer="antialias: true; colorManagement: true; alpha: true;"
+        loading-screen="dotsColor: #38bdf8; backgroundColor: #050811">
+
+        <!-- Iluminación de la Escena -->
+        <a-light type="ambient" color="#1e1b4b" intensity="0.8"></a-light>
+        <a-light type="directional" position="1 4 2" color="#ffffff" intensity="0.65" shadow="cast: true;"></a-light>
+        <a-light type="point" position="-2.5 3 -2" color="#38bdf8" intensity="1.6" distance="12"></a-light>
+        <a-light type="point" position="2.5 2.5 -2.5" color="#fb7185" intensity="1.4" distance="12"></a-light>
+        <a-light type="point" position="0 -0.5 -3" color="#7c3aed" intensity="1.2" distance="6"></a-light>
+
+        <!-- Cielo Cósmico Oscuro -->
+        <a-sky color="#050811"></a-sky>
+
+        <!-- Suelo y Rejilla Cyberpunk -->
+        <a-plane position="0 0 -3" rotation="-90 0 0" width="30" height="30" 
+                 material="color: #080d1a; roughness: 0.8; metalness: 0.2;"></a-plane>
+        
+        <!-- Pedestal Holográfico -->
+        <a-entity id="pedestal-holografico" position="0 0 -3">
+            <!-- Base cilíndrica inferior -->
+            <a-cylinder position="0 0.06 0" radius="1.3" height="0.12" 
+                        material="color: #0f172a; metalness: 0.85; roughness: 0.25;"></a-cylinder>
+            <!-- Anillo exterior neón -->
+            <a-ring position="0 0.125 0" rotation="-90 0 0" radius-inner="1.15" radius-outer="1.26" 
+                    material="color: #7c3aed; side: double; emissive: #7c3aed; emissiveIntensity: 0.6;"></a-ring>
+            <!-- Anillo interior pulsante -->
+            <a-ring position="0 0.126 0" rotation="-90 0 0" radius-inner="0.65" radius-outer="0.75" 
+                    material="color: #38bdf8; side: double; emissive: #38bdf8; emissiveIntensity: 0.8;"></a-ring>
+            <!-- Luz guía del pedestal -->
+            <a-cylinder position="0 0.1 0" radius="0.9" height="0.04" 
+                        material="color: #1e293b; metalness: 0.9; roughness: 0.2;"></a-cylinder>
+        </a-entity>
+
+        <!-- ================================================================
+             OBJETO TRIDIMENSIONAL PRINCIPAL (Requisitos: id, position, clickable)
+             ================================================================ -->
+        <a-entity 
+            id="objeto-producto" 
+            class="clickable" 
+            position="0 1.2 -3" 
+            geometry="primitive: octahedron; radius: 0.85;"
+            material="color: #38bdf8; metalness: 0.75; roughness: 0.25;"
+            shadow="cast: true;">
+
+            <!-- Núcleo cuántico interior iluminado -->
+            <a-dodecahedron 
+                class="accent-core" 
+                radius="0.32" 
+                position="0 0 0" 
+                material="color: #38bdf8; metalness: 0.9; roughness: 0.15; emissive: #38bdf8; emissiveIntensity: 0.35;">
+            </a-dodecahedron>
+
+            <!-- Anillo orbital exterior 1 (inclinado a 75°) -->
+            <a-ring 
+                radius-inner="1.18" 
+                radius-outer="1.26" 
+                rotation="75 35 0" 
+                material="color: #a78bfa; side: double; metalness: 0.8; roughness: 0.2; opacity: 0.9;">
+            </a-ring>
+
+            <!-- Anillo orbital exterior 2 (inclinado a 30°) -->
+            <a-ring 
+                radius-inner="1.38" 
+                radius-outer="1.45" 
+                rotation="30 80 45" 
+                material="color: #fb7185; side: double; metalness: 0.8; roughness: 0.2; opacity: 0.85;">
+            </a-ring>
+
+            <!-- Satélites de datos en órbita -->
+            <a-sphere position="1.3 0 0" radius="0.08" material="color: #facc15; metalness: 0.9; roughness: 0.1;"></a-sphere>
+            <a-sphere position="-1.3 0 0" radius="0.08" material="color: #34d399; metalness: 0.9; roughness: 0.1;"></a-sphere>
+        </a-entity>
+
+        <!-- Partículas suspendidas decorativas en el espacio -->
+        <a-entity position="0 1.2 -3">
+            <a-sphere position="-1.8 1.4 -0.5" radius="0.04" material="color: #38bdf8; emissive: #38bdf8;"></a-sphere>
+            <a-sphere position="1.9 1.6 0.4" radius="0.05" material="color: #fb7185; emissive: #fb7185;"></a-sphere>
+            <a-sphere position="-1.2 2.2 0.8" radius="0.03" material="color: #a78bfa; emissive: #a78bfa;"></a-sphere>
+            <a-sphere position="1.4 -0.4 -0.6" radius="0.04" material="color: #facc15; emissive: #facc15;"></a-sphere>
+        </a-entity>
+
+        <!-- ================================================================
+             CÁMARA Y CURSOR / RAYCASTER (Requisito: position="0 1.6 0")
+             ================================================================ -->
+        <a-entity camera position="0 1.6 0" look-controls="pointerLockEnabled: false" wasd-controls="acceleration: 20">
+            <!-- Retículo interactivo con raycaster restringido a .clickable -->
+            <a-cursor 
+                id="cursor-camara" 
+                color="#38bdf8" 
+                fuse="false"
+                raycaster="objects: .clickable"
+                animation__click="property: scale; startEvents: click; from: 0.1 0.1 0.1; to: 1 1 1; dur: 150">
+            </a-cursor>
+        </a-entity>
+
+    </a-scene>
+
+    <!-- ====================================================================
+         INTERFAZ 2D SUPERPUESTA (HUD FLOTANTE DE CONTROL)
+         ==================================================================== -->
+    <div class="hud-overlay">
+
+        <!-- Barra Superior del HUD -->
+        <header class="hud-topbar">
+            <div class="hud-brand">
+                <span style="font-size: 1.3rem;">🎮</span>
+                <div>
+                    <h1 class="hud-title">PetPixel 3D Showroom</h1>
+                    <div style="display: flex; gap: 0.4rem; align-items: center; margin-top: 0.15rem;">
+                        <span class="hud-badge">A-Frame 1.5.0</span>
+                        <span style="font-size: 0.72rem; color: var(--text-muted);">WebXR Spatial</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
+                <a href="ar-camara.html" class="btn-back btn-ar-mode" style="border-color: rgba(250, 204, 21, 0.6); color: #facc15;" title="Activar Realidad Aumentada con cámara del dispositivo">
+                    📷 Activar Cámara AR
+                </a>
+                <a href="arcade.html" class="btn-back" title="Regresar a la Zona Arcade">
+                    ← Volver al Arcade
+                </a>
+            </nav>
+        </header>
+
+        <!-- Notificación Toast -->
+        <div id="ar-toast" class="ar-toast">¡Interacción Registrada!</div>
+
+        <!-- Panel Lateral Flotante de Controles -->
+        <aside class="hud-controls-panel" aria-label="Controles del Showroom 3D">
+            <div class="panel-header">
+                <h2 class="panel-title">🕹️ Consola de Control</h2>
+                <p class="panel-subtitle">Personaliza el artefacto cuántico en tiempo real</p>
+            </div>
+
+            <!-- Control 1: Selector de Color -->
+            <div class="control-group">
+                <label class="control-label">
+                    Color del Material:
+                    <span id="stat-last-color" class="value-highlight">#38BDF8</span>
+                </label>
+                <div id="palette-container" class="color-palette">
+                    <!-- Botones de color inyectados dinámicamente por ar-app.js -->
+                </div>
+            </div>
+
+            <!-- Control 2: Modificador de Escala -->
+            <div class="control-group">
+                <label class="control-label">
+                    Escala Tridimensional:
+                    <span id="scale-display" class="value-highlight">1.0x</span>
+                </label>
+                <div class="scale-slider-wrap">
+                    <button type="button" id="btn-scale-down" class="btn-scale-step" title="Reducir escala">-</button>
+                    <input type="range" id="scale-slider" class="scale-slider" min="0.5" max="2.0" step="0.1" value="1.0">
+                    <button type="button" id="btn-scale-up" class="btn-scale-step" title="Aumentar escala">+</button>
+                </div>
+            </div>
+
+            <!-- Control 3: Animación y Rotación -->
+            <div class="control-group">
+                <label class="control-label">Animación Espacial:</label>
+                <div class="action-buttons">
+                    <button type="button" id="btn-rotation-toggle" class="btn-action btn-rotation">
+                        ⏸️ Pausar Rotación
+                    </button>
+                    <button type="button" id="btn-reset-all" class="btn-action btn-reset" title="Restablecer valores originales">
+                        🔄 Restablecer
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel de Métricas y Persistencia -->
+            <div class="hud-stats-card">
+                <div class="stat-row">
+                    <span class="stat-label">Interacciones:</span>
+                    <span id="stat-interactions" class="stat-val">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Última interacción:</span>
+                    <span id="stat-last-date" class="stat-val" style="font-size: 0.75rem;">Ninguna</span>
+                </div>
+                <div class="stat-row" style="margin-top: 0.2rem; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 0.3rem;">
+                    <span class="stat-label" style="font-size: 0.7rem; color: #a78bfa;">Persistencia:</span>
+                    <span style="font-size: 0.7rem; color: #34d399; font-weight: 700;">LocalStorage Activo</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Barra Inferior de Instrucciones y Ergonomía -->
+        <footer class="hud-footer-tip">
+            <span>💡 <strong>Interacción:</strong> Haz clic directamente en el artefacto 3D o usa los botones. Muévete con <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> y arrastra el ratón.</span>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
+

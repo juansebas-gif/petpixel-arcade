@@ -384,5 +384,169 @@ El script se enlaza mediante la etiqueta `<script>` en la raíz de `index.html`,
    - **Página Estática:** Su contenido, marcado y estilos son fijos. El servidor entrega los documentos HTML y CSS y el navegador los procesa de forma inmutable; la única manera de actualizar la información visual es realizando una recarga completa de la página (*page refresh*) o navegando hacia una nueva URL. Las respuestas visuales quedan limitadas a pseudo-clases CSS básicas como `:hover` o `:focus`.
    - **Página Interactiva:** Incorpora JavaScript para escuchar las acciones del usuario (pulsaciones, clics, entradas de texto) y modificar en tiempo real el árbol del DOM (textos con `textContent`, clases con `classList`, cálculos o inserciones de nodos). Esto permite una experiencia de aplicación web fluida, reactiva y dinámica sin recargas innecesarias.
 
+---
+
+## 🌐 11. Actividad 13: Experiencias 3D y Espaciales en la Web con A-Frame
+
+Esta sección documenta los fundamentos pedagógicos y técnicos de la integración de computación espacial tridimensional en **PetPixel Indie Game Studio**, mediante el archivo [`ar-experiencia.html`](file:///c:/Users/Acer/Desktop/pagina!!/ar-experiencia.html) y su controlador [`js/ar-app.js`](file:///c:/Users/Acer/Desktop/pagina!!/js/ar-app.js).
+
+### A. ¿Qué es A-Frame?
+**A-Frame** es un framework de código abierto basado en **three.js** y **WebGL** que permite construir experiencias tridimensionales, de Realidad Virtual (VR) y Realidad Aumentada (AR) directamente en el navegador utilizando código declarativo estilo HTML.
+- Transforma la complejidad matemática de matrices, vértices y shaders de Three.js en elementos comprensibles del DOM (`<a-scene>`, `<a-entity>`, `<a-box>`).
+- Es compatible con estándares abiertos de la W3C como **WebXR**, funcionando de forma transparente en computadores de escritorio, teléfonos móviles y visores de realidad extendida (Meta Quest, Apple Vision Pro).
+
+### B. Arquitectura Entity-Component-System (ECS)
+A diferencia de la programación orientada a objetos clásica basada en herencia, A-Frame implementa el patrón de desarrollo de videojuegos **ECS**:
+1. **Entity (Entidad):** Es un contenedor general vacío (`<a-entity>`). Por sí misma no tiene forma, física ni comportamiento; representa un objeto en el espacio tridimensional.
+2. **Component (Componente):** Módulo de datos y lógica reutilizable que se acopla a la entidad para otorgarle capacidades específicas (ej. `geometry`, `material`, `light`, `position`, `sound`, o componentes personalizados como `spin-control`).
+3. **System (Sistema):** Provee el alcance global, los servicios y la gestión de ciclo de vida para clases de componentes.
+
+### C. ¿Qué hacen `<a-scene>` y `<a-entity>`?
+- **`<a-scene>`:** Es el nodo raíz de cualquier mundo tridimensional. Inicializa el contexto WebGL, el bucle principal de renderizado (`requestAnimationFrame`), la cámara predeterminada, la gestión de luces, el motor de físicas y el lienzo (*canvas*) en el que se proyecta la escena.
+- **`<a-entity>`:** Es el bloque de construcción fundamental del árbol 3D. En la experiencia de PetPixel se utilizó para crear el artefacto central:
+  ```html
+  <a-entity id="objeto-producto" class="clickable"
+            position="0 1.2 -3"
+            geometry="primitive: octahedron; radius: 0.85;"
+            material="color: #38bdf8; metalness: 0.75; roughness: 0.25;">
+  </a-entity>
+  ```
+
+### D. Sistema de Coordenadas Tridimensionales
+A-Frame utiliza el sistema de coordenadas de **mano derecha** estándar de OpenGL/Three.js, donde las unidades equivalen a **metros reales**:
+- **Eje X (Horizontal):** Valores positivos hacia la derecha, negativos hacia la izquierda.
+- **Eje Y (Vertical):** Valores positivos hacia arriba, negativos hacia abajo (`1.2` sitúa el artefacto a la altura del pecho; `1.6` sitúa la cámara a la altura promedio de los ojos de una persona de pie).
+- **Eje Z (Profundidad):** Valores positivos salen de la pantalla hacia el espectador; valores negativos entran hacia el fondo del mundo virtual (`-3` ubica el objeto a 3 metros de distancia frente a la cámara).
+
+### E. Cámara y Raycasting (Detección de Objetos Interactivos)
+Para interactuar con entidades 3D en un entorno bidimensional (pantalla de ordenador o táctil de móvil), se utiliza la técnica de **Raycasting (Lanzamiento de Rayos)**:
+1. Se proyecta un rayo invisible desde la posición de la cámara (`position="0 1.6 0"`) a través del cursor en la dirección hacia donde apunta el usuario.
+2. **Optimización con `objects: .clickable`:** Para evitar calcular colisiones contra miles de polígonos del suelo, cielo o luces, el raycaster se configura con el filtro:
+   ```html
+   <a-cursor raycaster="objects: .clickable"></a-cursor>
+   ```
+   Esto garantiza que el motor únicamente compruebe intersecciones geométricas sobre entidades que contengan la clase `.clickable`, optimizando la tasa de cuadros por segundo (FPS).
+
+### F. Eventos y Modificación Dinámica con `setAttribute()`
+A-Frame traduce las colisiones del raycaster a eventos estándar del DOM como `'click'`, `'mouseenter'` y `'mouseleave'`:
+```javascript
+const objeto3D = document.querySelector('#objeto-producto');
+
+// Escuchar el impacto del rayo sobre el objeto
+objeto3D.addEventListener('click', function () {
+    // Modificar propiedades visuales del material
+    objeto3D.setAttribute('material', {
+        color: '#fb7185',
+        metalness: 0.75,
+        roughness: 0.25
+    });
+    
+    // Modificar escala tridimensional
+    objeto3D.setAttribute('scale', '1.2 1.2 1.2');
+});
+```
+
+### G. Persistencia con LocalStorage (`petpixel_ar_showroom`)
+Para garantizar que las preferencias del usuario no se pierdan al navegar o recargar, se diseñó un canal de persistencia desacoplado de los juegos de Arcade:
+- **Clave Exclusiva:** `petpixel_ar_showroom`.
+- **Estructura JSON:** Almacena `interactionCount`, `color`, `scale`, `isRotating` y `lastInteractionDate`.
+- Al iniciar `ar-app.js`, la función `loadStorageData()` recupera el estado previo y lo aplica con `setAttribute()` tan pronto como el evento `loaded` de `<a-scene>` confirma que el motor Three.js ha levantado el escenario.
+
+### H. Clarificación Técnica: Escena 3D Web vs Realidad Aumentada (AR)
+Es fundamental distinguir conceptualmente entre una **escena 3D Web interactiva** y una **experiencia de Realidad Aumentada**:
+- **Escena 3D Web (`ar-experiencia.html`):** Renderiza un mundo virtual computarizado completo con cielo cósmico, suelo cyberpunk e iluminación artificial mediante WebGL/Three.js. El usuario orbita e interactúa dentro de un espacio sintético controlado.
+- **Realidad Aumentada basada en Cámara (`ar-camara.html`):** Superpone los modelos 3D directamente sobre la señal de video del entorno físico capturada por la cámara del dispositivo, anclando los objetos mediante visión artificial sobre patrones fiduciales (marcador Hiro con AR.js). Ambas modalidades coexisten de forma complementaria en PetPixel.
+
+---
+
+## 📷 12. Ampliación a Realidad Aumentada Auténtica con Cámara (AR.js + Marcador Hiro)
+
+Para completar la experiencia inmersiva de PetPixel, se implementó el **Modo AR con Cámara** en [`ar-camara.html`](file:///c:/Users/Acer/Desktop/pagina!!/ar-camara.html), controlado por [`js/ar-camara.js`](file:///c:/Users/Acer/Desktop/pagina!!/js/ar-camara.js) y estilizado con [`css/ar-camara.css`](file:///c:/Users/Acer/Desktop/pagina!!/css/ar-camara.css).
+
+```
+                      ARQUITECTURA DUAL DE EXPERIENCIAS ESPACIALES
+┌─────────────────────────────────────────┐     ┌─────────────────────────────────────────┐
+│     MODO 1: SHOWROOM 3D ESPACIAL        │     │         MODO 2: MODO CÁMARA AR          │
+│        (ar-experiencia.html)            │     │            (ar-camara.html)             │
+├─────────────────────────────────────────┤     ├─────────────────────────────────────────┤
+│ • A-Frame 1.5.0 nativo                  │     │ • A-Frame 1.3.0 + AR.js 3.4.5           │
+│ • Lienzo WebGL completo (a-sky, plane)  │     │ • Video continuo de la cámara en vivo   │
+│ • Navegación WASD + Look-Controls       │     │ • Visión por computador (jsartoolkit5)  │
+│ • Retículo central y click raycaster    │     │ • Seguimiento óptico de Marcador Hiro   │
+│ • Persistencia: petpixel_ar_showroom    │     │ • Persistencia: petpixel_ar_camara      │
+│ • Sin acceso a hardware de cámara       │     │ • Liberación segura de MediaStream      │
+└─────────────────────────────────────────┘     └─────────────────────────────────────────┘
+```
+
+### A. ¿Qué es AR.js y cómo funciona el seguimiento óptico?
+**AR.js** es una biblioteca ligera y de alto rendimiento para Realidad Aumentada web. Utiliza internamente una compilación WebAssembly/JavaScript de **ARToolKit** (`jsartoolkit5`):
+1. **Captura de Fotogramas:** Accede a la cámara del dispositivo mediante `navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })` y proyecta el flujo en un elemento `<video id="arjs-video">`.
+2. **Binarización y Umbralización:** Cada cuadro de video se procesa para identificar contornos poligonales cerrados de alto contraste blanco y negro.
+3. **Identificación del Patrón Hiro:** El marcador **Hiro** posee un patrón asimétrico en su interior que permite al algoritmo determinar de inmediato su posición tridimensional `(X, Y, Z)` y su matriz de rotación `(Pitch, Yaw, Roll)` en el espacio real.
+4. **Proyección en el Escenario A-Frame:** AR.js calcula la matriz de transformación de la cámara virtual de A-Frame para que coincida exactamente con la posición y orientación del marcador físico:
+   ```html
+   <a-marker preset="hiro" id="marcador-hiro">
+       <!-- El artefacto 3D se ubica a 0.5 unidades por encima del marcador -->
+       <a-entity id="objeto-producto-ar" position="0 0.5 0" scale="0.6 0.6 0.6" ...></a-entity>
+   </a-marker>
+   ```
+
+### B. Ciclo de Vida del Marcador: Eventos `markerFound` y `markerLost`
+AR.js emite eventos específicos cuando el marcador entra o sale del campo de visión de la cámara:
+- **`markerFound`:** Se dispara cuando los algoritmos de visión identifican el marcador Hiro con suficiente confianza. En ese momento, el HUD actualiza el indicador a estado verde resplandeciente (`🎯 Marcador Hiro Detectado`) y muestra una notificación toast.
+- **`markerLost`:** Se dispara si el usuario retira la cámara del marcador o si la iluminación impide el rastreo. El objeto 3D se oculta automáticamente para evitar proyecciones fantasma y el indicador regresa a estado ámbar (`🔍 Buscando marcador Hiro...`).
+
+```javascript
+const marker = document.querySelector('#marcador-hiro');
+
+marker.addEventListener('markerFound', () => {
+    trackingBadge.className = 'tracking-badge found';
+    trackingText.textContent = 'Marcador Hiro Detectado';
+});
+
+marker.addEventListener('markerLost', () => {
+    trackingBadge.className = 'tracking-badge searching';
+    trackingText.textContent = 'Buscando marcador Hiro...';
+});
+```
+
+### C. Compatibilidad de Versiones: A-Frame 1.3.0 + AR.js 3.4.5
+Uno de los retos académicos más frecuentes en el desarrollo de Realidad Aumentada Web es la **incompatibilidad entre versiones de Three.js y AR.js**:
+- Versiones recientes de A-Frame (como 1.5.0) actualizan Three.js a versiones que modifican las firmas de proyección de matrices (`matrixWorldInverse`, `camera.projectionMatrix`), lo cual puede romper el renderizado de AR.js si no se utiliza una compilación empaquetada específica.
+- Para garantizar una estabilidad absoluta del 100% sin advertencias en consola, `ar-camara.html` utiliza **A-Frame 1.3.0** enlazado con **AR.js 3.4.5**, mientras que `ar-experiencia.html` se mantiene en **A-Frame 1.5.0**. Al ser páginas HTML completamente independientes, ninguna interfiere con la otra.
+
+### D. Gestión Limpia del Hardware de Cámara (`MediaStream`)
+Cuando un usuario interactúa con la cámara web, el navegador mantiene activa la luz o indicador de grabación de hardware, lo que consume batería y puede despertar sospechas de privacidad si no se detiene adecuadamente:
+- En `js/ar-camara.js` se implementó la función `releaseCameraStream()` que recorre todos los elementos de video, recupera su `srcObject` y ejecuta `.stop()` sobre cada una de las pistas (`MediaStreamTrack`):
+  ```javascript
+  function releaseCameraStream() {
+    const videos = document.querySelectorAll('video');
+    videos.forEach(video => {
+      if (video && video.srcObject) {
+        video.srcObject.getTracks().forEach(track => track.stop());
+        video.srcObject = null;
+      }
+    });
+  }
+  ```
+- Esta función se enlaza preventivamente a los eventos `beforeunload`, `pagehide` y al botón interactivo `← Volver al Showroom 3D`, garantizando que la cámara se apague al instante al abandonar la página.
+
+### E. Aislamiento de Persistencia (`petpixel_ar_camara`)
+Para evitar que las configuraciones de escala o color en el modo AR alteren las del showroom convencional, se asignaron claves independientes en `localStorage`:
+- **Showroom 3D:** Clave `petpixel_ar_showroom` (escala por defecto `1.0x` para habitación virtual).
+- **Modo Cámara AR:** Clave `petpixel_ar_camara` (escala por defecto `0.6x` optimizada para marcadores de tamaño mesa o sobre pantallas de portátiles).
+
+### F. Política de Seguridad y Permisos para Producción (Vercel HTTPS)
+Las APIs modernas de medios como `getUserMedia` exigen un contexto seguro (**Secure Context**):
+1. **Desarrollo local:** Funciona en `http://localhost` o `http://127.0.0.1`.
+2. **Producción:** Requiere protocolo **HTTPS**. Además, para permitir que los navegadores móviles otorguen permiso a la cámara en despliegues estáticos, se añadió la cabecera `camera=(self)` en `vercel.json`:
+   ```json
+   {
+     "key": "Permissions-Policy",
+     "value": "fullscreen=(self), autoplay=(self), camera=(self)"
+   }
+   ```
+
+
 
 
