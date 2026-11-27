@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-11-27T17:28:45.853Z",
+  "testedAt": "2026-11-27T17:35:46.203Z",
   "origin": "https://petpixel-arcade.vercel.app",
   "browser": "Chrome Headless/CDP",
   "routes": [
@@ -7,10 +7,20 @@
       "route": "/",
       "status": 200,
       "finalUrl": "https://petpixel-arcade.vercel.app/",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "permissions-policy": "fullscreen=(self), autoplay=(self), camera=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-vercel-id": "iad1::xngxt-1795800933723-06a6bcb4c2e2",
+        "x-vercel-cache": "HIT"
+      },
       "title": "PetPixel | Indie Game Studio - Inicio",
       "main": true,
       "theme": "dark",
-      "frames": 0,
+      "frames": [],
       "canvas": 0,
       "scene": false,
       "marker": false
@@ -19,10 +29,20 @@
       "route": "/blog",
       "status": 200,
       "finalUrl": "https://petpixel-arcade.vercel.app/blog",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "permissions-policy": "fullscreen=(self), autoplay=(self), camera=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-vercel-id": "iad1::vjp5s-1795800935194-b0e4258806a0",
+        "x-vercel-cache": "HIT"
+      },
       "title": "PetPixel | Blog de Desarrollo y Diseño",
       "main": true,
       "theme": "dark",
-      "frames": 0,
+      "frames": [],
       "canvas": 0,
       "scene": false,
       "marker": false
@@ -31,10 +51,20 @@
       "route": "/contacto",
       "status": 200,
       "finalUrl": "https://petpixel-arcade.vercel.app/contacto",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "permissions-policy": "fullscreen=(self), autoplay=(self), camera=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-vercel-id": "iad1::22kxf-1795800935959-ddc1bebf65e9",
+        "x-vercel-cache": "HIT"
+      },
       "title": "PetPixel | Contacto",
       "main": true,
       "theme": "dark",
-      "frames": 0,
+      "frames": [],
       "canvas": 0,
       "scene": false,
       "marker": false
@@ -43,10 +73,20 @@
       "route": "/arcade",
       "status": 200,
       "finalUrl": "https://petpixel-arcade.vercel.app/arcade",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "permissions-policy": "fullscreen=(self), autoplay=(self), camera=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-vercel-id": "iad1::tgb5l-1795800936455-3e369e0c39a4",
+        "x-vercel-cache": "HIT"
+      },
       "title": "PetPixel | Zona Arcade & Videojuegos",
       "main": true,
       "theme": "dark",
-      "frames": 0,
+      "frames": [],
       "canvas": 0,
       "scene": false,
       "marker": false
@@ -55,10 +95,27 @@
       "route": "/juegos/pong",
       "status": 200,
       "finalUrl": "https://petpixel-arcade.vercel.app/juegos/pong",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "permissions-policy": "fullscreen=(self), autoplay=(self), camera=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-vercel-id": "iad1::569bd-1795800936965-bc7618e1c3fb",
+        "x-vercel-cache": "HIT"
+      },
       "title": "PetPixel Arcade | Pong: Impossible",
       "main": true,
       "theme": null,
-      "frames": 1,
+      "frames": [
+        {
+          "src": "https://petpixel-arcade.vercel.app/pinpon/index.html",
+          "ready": "complete",
+          "gameCanvas": true,
+          "gameScript": true
+        }
+      ],
       "canvas": 0,
       "scene": false,
       "marker": false
@@ -67,10 +124,27 @@
       "route": "/juegos/futbol",
       "status": 200,
       "finalUrl": "https://petpixel-arcade.vercel.app/juegos/futbol",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "permissions-policy": "fullscreen=(self), autoplay=(self), camera=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-vercel-id": "iad1::4ddhh-1795800937639-69fcf1cd199e",
+        "x-vercel-cache": "HIT"
+      },
       "title": "PetPixel Arcade | Fútbol 2D Atari",
       "main": true,
       "theme": null,
-      "frames": 1,
+      "frames": [
+        {
+          "src": "https://petpixel-arcade.vercel.app/futbol%202d%20atari/futbol.html",
+          "ready": "complete",
+          "gameCanvas": true,
+          "gameScript": true
+        }
+      ],
       "canvas": 0,
       "scene": false,
       "marker": false
@@ -79,10 +153,20 @@
       "route": "/juegos/space-race",
       "status": 200,
       "finalUrl": "https://petpixel-arcade.vercel.app/juegos/space-race",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "permissions-policy": "fullscreen=(self), autoplay=(self), camera=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-vercel-id": "iad1::t874z-1795800938256-eff3569c5b91",
+        "x-vercel-cache": "HIT"
+      },
       "title": "Space Race: Overdrive | PetPixel Arcade",
       "main": true,
       "theme": "dark",
-      "frames": 0,
+      "frames": [],
       "canvas": 1,
       "scene": false,
       "marker": false
@@ -91,10 +175,20 @@
       "route": "/ar-experiencia",
       "status": 200,
       "finalUrl": "https://petpixel-arcade.vercel.app/ar-experiencia",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "permissions-policy": "fullscreen=(self), autoplay=(self), camera=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-vercel-id": "iad1::xvz78-1795800939330-2182013ed9bc",
+        "x-vercel-cache": "HIT"
+      },
       "title": "PetPixel | Showroom 3D Interactivo (A-Frame)",
       "main": true,
       "theme": "dark",
-      "frames": 0,
+      "frames": [],
       "canvas": 1,
       "scene": true,
       "marker": false
@@ -103,10 +197,20 @@
       "route": "/ar-camara",
       "status": 200,
       "finalUrl": "https://petpixel-arcade.vercel.app/ar-camara",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "permissions-policy": "fullscreen=(self), autoplay=(self), camera=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-vercel-id": "iad1::79dln-1795800941172-f06714202929",
+        "x-vercel-cache": "HIT"
+      },
       "title": "PetPixel | Modo Realidad Aumentada (AR.js + Hiro)",
       "main": true,
       "theme": "dark",
-      "frames": 0,
+      "frames": [],
       "canvas": 1,
       "scene": true,
       "marker": true
@@ -125,13 +229,35 @@
     "status": 200,
     "contentType": "image/vnd.microsoft.icon"
   },
-  "consoleErrors": [
-    "Refused to apply style from 'https://petpixel-arcade.vercel.app/visual.css' because its MIME type ('text/plain') is not a supported stylesheet MIME type, and strict MIME checking is enabled.",
-    "Refused to execute script from 'https://petpixel-arcade.vercel.app/game.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
-  ],
-  "resourceErrors": [
-    "404 https://petpixel-arcade.vercel.app/game.js",
-    "Failed to load resource: the server responded with a status of 404 ()"
-  ],
+  "infrastructure": {
+    "addresses": [
+      {
+        "address": "64.29.17.195",
+        "family": 4
+      },
+      {
+        "address": "216.198.79.195",
+        "family": 4
+      }
+    ],
+    "tls": {
+      "authorized": true,
+      "authorizationError": null,
+      "protocol": "TLSv1.3",
+      "subject": {
+        "CN": "*.vercel.app"
+      },
+      "issuer": {
+        "C": "US",
+        "O": "Google Trust Services",
+        "CN": "WR1"
+      },
+      "validFrom": "Oct 31 11:46:10 2026 GMT",
+      "validTo": "Jan 29 11:46:09 2027 GMT",
+      "fingerprint256": "B7:80:BC:CE:A3:10:43:38:B0:F1:DF:B6:18:D1:61:31:04:D8:0C:3B:A1:27:E1:9D:C9:30:7F:2C:9C:56:DF:C4"
+    }
+  },
+  "consoleErrors": [],
+  "resourceErrors": [],
   "failures": []
 }

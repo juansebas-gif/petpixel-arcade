@@ -731,3 +731,29 @@ No se modificaron las mecánicas de Pong ni de Fútbol, sus claves/historiales, 
 
 
 
+
+## 16. Fase 4 — Publicación y auditoría de producción (27-11-2026)
+
+### Publicación y corrección descubierta en producción
+
+- Remoto confirmado: `https://github.com/juansebas-gif/petpixel-arcade.git`, rama `main`; la rama local estaba alineada con `origin/main` antes de publicar y no se usó force push.
+- Commit inicial: `5a79b0e` (`feat: preparar PetPixel para tercer previo`), push confirmado.
+- La primera prueba Chrome/CDP de producción recorrió nueve URLs y descubrió que `/juegos/pong` cargaba su iframe `/pinpon/index.html`, pero Vercel normalizaba esa página a `/pinpon`. Los paths relativos `visual.css` y `game.js` se resolvían entonces como `/visual.css` y `/game.js` y generaban dos 404/MIME errors.
+- Corrección: `/pinpon/visual.css` y `/pinpon/game.js`. Commit `fcdeb6d` (`fix: carga Pong con rutas limpias de Vercel`), push confirmado. El smoke test posterior comprobó que el iframe contiene `#gameCanvas`, el script se carga, las nueve rutas responden 200 y consola/recursos no contienen errores. También verificó tema/persistencia y favicon.
+- Evidencia del defecto inicial: `tests/evidence/fase-4/production-smoke-before-fix.json`. El resultado posterior al arreglo de Pong está en `production-smoke-results.json`, con cuatro capturas reales del dominio (ambos temas, 1440 y 390 px).
+
+### Auditoría Nu y corrección HTML de Arcade
+
+- Las páginas publicadas `/`, `/blog`, `/contacto`, `/ar-experiencia` y `/ar-camara` tuvieron 0 errores y 0 advertencias en Nu; `/arcade` informó 3 errores: cierre sobrante de `main`, cierre sobrante de `div` y salto de nivel `h1` a `h3`.
+- Nu GET devolvió HTTP 429 después de varias consultas. Se empleó su endpoint oficial POST, enviándole el HTML descargado directamente de producción; resultados originales en `tests/evidence/fase-4/w3c-production-results.json`.
+- Se eliminó el bloque `<aside>` duplicado y sus dos cierres sobrantes en `arcade.html`, el encabezado Perfil pasó a `h2` y se conservó su estilo mediante `.profile-info h2`. Nu oficial POST en la copia local resultó en 0 errores y 0 advertencias. El ajuste semántico de Arcade queda incluido en el siguiente commit autorizado y su resultado definitivo se verificará en producción después del push.
+
+### Pruebas y evidencia de infraestructura observada
+
+- Antes de la corrección semántica de Arcade, después de corregir Pong: suites locales repetidas con `node tests/run-tests.cjs` (12/12), `node tests/space-race-unit.cjs` (15/15), `node tests/browser-tests.cjs` (78/78), `node --check tests/production-smoke.cjs` y `git diff --check` sin hallazgos.
+- La prueba de producción (`node tests/production-smoke.cjs`) dio HTTP 200 para portada, blog, contacto, arcade, Pong, Fútbol, Space Race, showroom y AR cámara; confirmó tema oscuro inicial, cambio a claro, persistencia en recarga/navegación, canvas/juego en iframes, escena y marcador, favicon 200, y cero errores CDP de consola/red.
+- DNS devolvió IPv4 `64.29.17.195` y `216.198.79.195` en la última medición. TLS fue autorizado por Node sobre TLS 1.3; certificado `*.vercel.app`, emisor Google Trust Services WR1, vigente del 31-10-2026 al 29-01-2027. Vercel respondió `X-Vercel-Cache: HIT`, identificadores `X-Vercel-Id`, HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy` estricta y `Permissions-Policy` con cámara permitida para el mismo origen.
+- GitHub API no expuso registros de deployments para este repositorio. El push fue seguido por las rutas corregidas en Vercel; sin acceso al panel no se obtuvo el build ID/commit SHA firmado por Vercel. El SHA remoto se verificará mediante `git ls-remote`.
+- Lighthouse/PageSpeed API devolvió HTTP 429; la interfaz PageSpeed respondió 200 pero no produjo auditoría con puntuaciones. No se registran métricas Lighthouse ni se afirma superar 85.
+
+La prueba AR headless confirma código, escena, marcador y HUD, pero no concede cámara: el reconocimiento óptico con marcador físico sigue pendiente. La recepción del formulario tampoco se comprobó como backend. No se crearon proyectos ni se cambió el dominio Vercel.

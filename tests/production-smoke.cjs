@@ -6,6 +6,8 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const net = require('node:net');
+const tls = require('node:tls');
+const dns = require('node:dns').promises;
 const { spawn } = require('node:child_process');
 
 const origin = 'https://petpixel-arcade.vercel.app';
@@ -26,6 +28,20 @@ function freePort() {
     server.once('error', reject);
     server.listen(0, '127.0.0.1', () => { const { port } = server.address(); server.close(() => resolve(port)); });
   });
+}
+
+async function inspectTlsAndDns() {
+  const addresses = await dns.lookup('petpixel-arcade.vercel.app', { all: true });
+  const certificate = await new Promise((resolve, reject) => {
+    const socket = tls.connect({ host: 'petpixel-arcade.vercel.app', port: 443, servername: 'petpixel-arcade.vercel.app' }, () => {
+      const cert = socket.getPeerCertificate();
+      resolve({ authorized: socket.authorized, authorizationError: socket.authorizationError || null, protocol: socket.getProtocol(), subject: cert.subject, issuer: cert.issuer, validFrom: cert.valid_from, validTo: cert.valid_to, fingerprint256: cert.fingerprint256 });
+      socket.end();
+    });
+    socket.setTimeout(15000, () => { socket.destroy(new Error('Timeout TLS')); });
+    socket.once('error', reject);
+  });
+  return { addresses, tls: certificate };
 }
 
 class CdpPage {
@@ -124,7 +140,8 @@ async function main() {
       const finalUrl = response.url;
       await page.navigate(finalUrl);
       const detail = await page.evaluate(`({title:document.title, main:!!document.querySelector('main,[role="main"],a-scene'), theme:document.documentElement.dataset.theme||null, frames:Array.from(document.querySelectorAll('iframe')).map(frame=>{try{const doc=frame.contentDocument;return {src:frame.src,ready:doc?.readyState,gameCanvas:!!doc?.querySelector('#gameCanvas,#game-canvas'),gameScript:!!Array.from(doc?.scripts||[]).find(script=>{const url=decodeURIComponent(script.src);return url.includes('/pinpon/game.js')||url.includes('/futbol 2d atari/js/futbol.js')})}}catch{return {src:frame.src,accessible:false}}}), canvas:document.querySelectorAll('canvas').length, scene:!!document.querySelector('a-scene'), marker:!!document.querySelector('a-marker[type="barcode"],a-marker[value="0"],a-marker[preset="hiro"]')})`);
-      routeResults.push({ route, status: response.status, finalUrl, ...detail });
+      const selectedHeaders = Object.fromEntries(['content-type', 'strict-transport-security', 'permissions-policy', 'referrer-policy', 'x-content-type-options', 'x-frame-options', 'x-vercel-id', 'x-vercel-cache'].map((name) => [name, response.headers.get(name)]).filter(([, value]) => value));
+      routeResults.push({ route, status: response.status, finalUrl, headers: selectedHeaders, ...detail });
       if (!response.ok) failures.push(`${route} devolvió HTTP ${response.status}`);
       if (!detail.title) failures.push(`${route} no tiene title`);
       if ((route === '/juegos/pong' || route === '/juegos/futbol') && !detail.frames.some((frame) => frame.gameCanvas && frame.gameScript)) failures.push(`${route} no cargó su juego dentro del iframe`);
@@ -157,10 +174,12 @@ async function main() {
 
     const favicon = await fetch(`${origin}/favicon.ico`, { method: 'HEAD' });
     if (!favicon.ok) failures.push(`favicon devolvió HTTP ${favicon.status}`);
+    const infrastructure = await inspectTlsAndDns();
     const result = {
       testedAt: new Date().toISOString(), origin, browser: 'Chrome Headless/CDP',
       routes: routeResults, theme: { button: themeButton, lightToggle: lightTheme, afterReload: reloaded, afterNavigation: navigated },
       favicon: { status: favicon.status, contentType: favicon.headers.get('content-type') },
+      infrastructure,
       consoleErrors: [...new Set(consoleErrors)], resourceErrors: [...new Set(resourceErrors)], failures
     };
     fs.mkdirSync(evidenceDir, { recursive: true });

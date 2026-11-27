@@ -693,3 +693,17 @@ La medición de Space Race en la suite se ejecutó en Chrome con SwiftShader (`s
 El runner de referencias y sintaxis no es un validador oficial W3C. No se encontró instalado `html-validate`, `vnu`, Lighthouse, Playwright ni Puppeteer; no se instaló ninguna dependencia. El DNS externo tampoco resolvió `petpixel-arcade.vercel.app` en esta sesión. En consecuencia, quedan sin verificar los estados actuales de HTTPS/TLS, DNS, cabeceras efectivas del despliegue y CI/CD remoto, además de validación oficial W3C y Lighthouse móvil. La carga de CDN y el seguimiento de marcador en móvil dependen de red y dispositivo.
 
 
+
+## 16. Publicación y validaciones de producción — Fase 4
+
+### Rutas limpias de Vercel en Pong
+
+Vercel tiene `cleanUrls: true`: la URL pública `/pinpon/index.html` puede quedar como `/pinpon`. En esa URL, el navegador resuelve un recurso relativo como `game.js` desde la raíz del dominio, no desde la carpeta física `pinpon`. Por eso la página del juego ahora referencia `/pinpon/visual.css` y `/pinpon/game.js` con rutas absolutas desde la raíz. El iframe del runner conserva su URL y aislamiento originales, y el motor de Pong no cambia.
+
+El script `tests/production-smoke.cjs` automatiza Chrome Headless/CDP contra `https://petpixel-arcade.vercel.app`. Verifica las rutas públicas, títulos y landmarks, carga el canvas y el script del juego dentro de los iframes de Pong y Fútbol, alterna el tema, comprueba LocalStorage después de recargar/navegar, revisa favicon y recolecta errores de consola/red. También captura pantallas de portada en escritorio y móvil, resuelve DNS y registra certificado TLS y cabeceras HTTP. Ejecutar con `node tests/production-smoke.cjs`; requiere Chrome local y acceso de red al dominio publicado, no instala paquetes.
+
+### Semántica de Arcade
+
+La publicación produjo tres diagnósticos Nu en `/arcade`: dos cierres duplicados de `main`/`div` y un `h3` que saltaba desde el único `h1`. Se retiró el bloque de filosofía repetido que había quedado después de los scripts, junto con sus cierres sobrantes, y el título de Perfil se convirtió en `h2`. El selector visual correspondiente cambió de `.profile-info h3` a `.profile-info h2`, para conservar la presentación. Esta edición no modifica los controles ni el almacenamiento Arcade.
+
+Antes de enviar esta corrección, la copia local de Arcade dio 0 errores y 0 advertencias en Nu, y las suites estática (12), Space Race (15) y Chrome/CDP local (78) pasaron. La prueba final contra la URL pública y el validador Nu posterior al nuevo despliegue se registrarán en `tests/evidence/fase-4/`. Las validaciones previas al arreglo se conservan como evidencia histórica; no se presentan como resultado final.

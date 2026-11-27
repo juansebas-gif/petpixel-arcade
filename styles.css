@@ -1200,7 +1200,7 @@ video::-webkit-media-controls-volume-control-hover-background {
   box-shadow: var(--shadow-glow);
 }
 
-.profile-info h3 {
+.profile-info h2 {
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--text-light);

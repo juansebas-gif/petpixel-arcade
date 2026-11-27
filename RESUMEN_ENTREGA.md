@@ -115,3 +115,15 @@ El reporte reproducible completo y la fecha de ejecución están en [`tests/evid
 6. Confirmar en la consola de Vercel que el remoto, rama de producción, variables y último build coincidan con GitHub. No se revisaron credenciales ni panel remoto.
 
 No se hizo commit, push, despliegue, ZIP final ni PDF académico. La implementación de mecánicas de Space Race queda cerrada conforme a la aprobación manual del estudiante.
+
+## 9. Fase 4 — Publicación y auditoría de producción
+
+El remoto confirmado es `https://github.com/juansebas-gif/petpixel-arcade.git`, rama `main`. Se publicaron `5a79b0e` (funcionalidades, pruebas y documentos) y `fcdeb6d` (arreglo de rutas de Pong encontrado por CDP). El push de ambos se confirmó. La URL definitiva sigue siendo https://petpixel-arcade.vercel.app/.
+
+Chrome Headless/CDP comprobó nueve rutas públicas con HTTP 200, tema oscuro inicial, alternancia y persistencia clara tras recargar y navegar, juegos en iframes, canvas de Space Race, escena A-Frame, estructura AR.js/marcador Hiro, favicon y consola/red sin errores después de `fcdeb6d`. Evidencias fechadas: `tests/evidence/fase-4/production-smoke-results.json`, cuatro PNG de ambos temas en 1440 y 390, y `production-smoke-before-fix.json` que conserva el defecto original de Pong.
+
+Nu oficial validó inicialmente seis páginas publicadas: cinco sin errores ni advertencias y Arcade con tres errores semánticos. La corrección local de Arcade ya quedó a 0 errores/0 advertencias; la revalidación Nu del HTML desplegado tras el commit correctivo queda pendiente. Los resultados iniciales constan en `tests/evidence/fase-4/w3c-production-results.json`.
+
+DNS observado: `64.29.17.195`, `216.198.79.195`; TLS 1.3 autorizado, certificado `*.vercel.app` de Google Trust Services WR1 (31-10-2026 a 29-01-2027). Respuestas de Vercel expusieron HSTS, Permissions-Policy con cámara same-origin, Referrer-Policy, X-Content-Type-Options y X-Frame-Options. No se halló deployment metadata en la API pública de GitHub, por lo que no se obtuvo el build ID/SHA desde Vercel; el cambio del dominio después de cada push se verificó por respuesta y contenido.
+
+PageSpeed/Lighthouse no entregó puntuaciones: API 429 y la interfaz web devolvió el shell sin el reporte. No se afirma un resultado académico de rendimiento. Pendientes: PageSpeed con cuota disponible, cámara/Hiro física, gestos/teléfono, prueba manual del receptor del formulario y confirmación del deployment desde el panel Vercel. No generar aún ZIP/PDF.

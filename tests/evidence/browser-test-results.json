@@ -1,7 +1,7 @@
 {
-  "testedAt": "2026-11-27T17:32:24.755Z",
+  "testedAt": "2026-11-27T17:40:22.086Z",
   "browser": "Chrome/158.0.8127.88",
-  "localOrigin": "http://127.0.0.1:58297",
+  "localOrigin": "http://127.0.0.1:55568",
   "viewportWidths": [
     360,
     390,
@@ -41,7 +41,7 @@
     {
       "name": "Chrome real cargó la portada local",
       "status": "PASS",
-      "detail": "Chrome/158.0.8127.88; http://127.0.0.1:58297"
+      "detail": "Chrome/158.0.8127.88; http://127.0.0.1:55568"
     },
     {
       "name": "favicon.ico se sirve desde el origen local",
@@ -181,7 +181,7 @@
     {
       "name": "Responsive /ar-camara.html 768px",
       "status": "PASS",
-      "detail": "{\"width\":768,\"screen\":768,\"visualViewport\":768,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"scene\":768,\"canvas\":768,\"document\":768,\"body\":768,\"themeButton\":true,\"main\":true,\"offenders\":[]}"
+      "detail": "{\"width\":768,\"screen\":768,\"visualViewport\":768,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"scene\":768,\"canvas\":768,\"document\":768,\"body\":768,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"A-SCENE\",\"id\":\"main-content\",\"classes\":\"\",\"left\":64,\"right\":832,\"width\":768},{\"tag\":\"CANVAS\",\"id\":\"\",\"classes\":\"a-canvas\",\"left\":64,\"right\":832,\"width\":768}]}"
     },
     {
       "name": "Responsive /index.html 1024px",
@@ -341,7 +341,7 @@
     {
       "name": "Showroom persiste métricas tras interacción del HUD",
       "status": "PASS",
-      "detail": "{\"color\":\"#38bdf8\",\"scale\":1.1,\"isRotating\":true,\"interactionCount\":1,\"lastInteractionDate\":\"2026-11-27T17:32:06.842Z\"}"
+      "detail": "{\"color\":\"#38bdf8\",\"scale\":1.1,\"isRotating\":true,\"interactionCount\":1,\"lastInteractionDate\":\"2026-11-27T17:40:03.376Z\"}"
     },
     {
       "name": "Carga estructural de AR.js y marcador Hiro",
@@ -351,7 +351,7 @@
     {
       "name": "Interfaz AR persiste métricas del HUD sin conceder cámara",
       "status": "PASS",
-      "detail": "{\"color\":\"#38bdf8\",\"scale\":0.7,\"isRotating\":true,\"interactionCount\":1,\"lastInteractionDate\":\"2026-11-27T17:32:10.391Z\"}"
+      "detail": "{\"color\":\"#38bdf8\",\"scale\":0.7,\"isRotating\":true,\"interactionCount\":1,\"lastInteractionDate\":\"2026-11-27T17:40:08.229Z\"}"
     },
     {
       "name": "No se autorizó el uso de cámara física",
@@ -376,32 +376,32 @@
     {
       "name": "El avión vuela y actualiza velocidad/distancia con delta time",
       "status": "PASS",
-      "detail": "{\"mode\":\"playing\",\"distance\":11.729419151965752,\"speed\":27.153123549516597,\"integrity\":3,\"obstacles\":2}"
+      "detail": "{\"mode\":\"playing\",\"distance\":10.323415522059264,\"speed\":27.12391079093853,\"integrity\":3,\"obstacles\":2}"
     },
     {
       "name": "Mide FPS del vuelo local sin aplicar un umbral inventado",
       "status": "PASS",
-      "detail": "{\"fps\":13.4,\"renderer\":{\"frame\":39,\"calls\":14,\"triangles\":6894,\"points\":0,\"lines\":78,\"geometries\":13,\"textures\":0},\"quality\":{\"renderer\":\"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\"softwareFallback\":true,\"pixelRatio\":0.65}}"
+      "detail": "{\"fps\":13.4,\"renderer\":{\"frame\":38,\"calls\":14,\"triangles\":6894,\"points\":0,\"lines\":78,\"geometries\":13,\"textures\":0},\"quality\":{\"renderer\":\"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\"softwareFallback\":true,\"pixelRatio\":0.65}}"
     },
     {
       "name": "Overdrive supera al crucero en al menos 80%, consume energía y expande el FOV",
       "status": "PASS",
-      "detail": "{\"overdrive\":true,\"energy\":84.79999999999995,\"speed\":60.57651628202072,\"fov\":93.9511859662672,\"normalSpeed\":28.058973854536365,\"ratio\":2.16}"
+      "detail": "{\"overdrive\":true,\"energy\":82.89999999999995,\"speed\":60.90612752344232,\"fov\":94.51391616133245,\"normalSpeed\":28.022874671716313,\"ratio\":2.17}"
     },
     {
       "name": "Escape pausa y detiene el avance",
       "status": "PASS",
-      "detail": "{\"mode\":\"paused\",\"distance\":72.01618832373948,\"overlay\":true}"
+      "detail": "{\"mode\":\"paused\",\"distance\":72.14928198984563,\"overlay\":true}"
     },
     {
       "name": "La brecha aparece como portal visible y activo en la escena Three.js",
       "status": "PASS",
-      "detail": "{\"stage\":\"Portal de brecha\",\"active\":true,\"visible\":true,\"z\":-64.55782071616754}"
+      "detail": "{\"stage\":\"Portal de brecha\",\"active\":true,\"visible\":true,\"z\":-64.40969036096692}"
     },
     {
       "name": "Atravesar el portal inicia la dimensión y activa la recompensa",
       "status": "PASS",
-      "detail": "{\"stage\":\"Brecha dimensional\",\"active\":false,\"visible\":false,\"energy\":86.41300000000001,\"bonusScore\":250}"
+      "detail": "{\"stage\":\"Brecha dimensional\",\"active\":false,\"visible\":false,\"energy\":86.46620000000001,\"bonusScore\":250}"
     },
     {
       "name": "Near Miss y protección contra recompensa duplicada en Chrome",
@@ -416,12 +416,12 @@
     {
       "name": "El control táctil mueve el avión en el renderer móvil",
       "status": "PASS",
-      "detail": "{\"mode\":\"playing\",\"x\":3.997599999999991}"
+      "detail": "{\"mode\":\"playing\",\"x\":3.9967999999999884}"
     },
     {
       "name": "Movimiento reducido conserva Overdrive sin expansión de FOV",
       "status": "PASS",
-      "detail": "{\"enabled\":true,\"fov\":69.15226692715846,\"overdrive\":true}"
+      "detail": "{\"enabled\":true,\"fov\":69.10985907210853,\"overdrive\":true}"
     },
     {
       "name": "Sin excepciones ni errores de consola JavaScript",
