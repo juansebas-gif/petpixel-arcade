@@ -121,6 +121,7 @@ async function main() {
   ], { stdio: 'ignore', windowsHide: true });
   let page;
   const routeResults = [];
+  let productionFormValidation = null;
   try {
     const endpoint = `http://127.0.0.1:${port}/json`;
     let targets;
@@ -145,6 +146,21 @@ async function main() {
       if (!response.ok) failures.push(`${route} devolvió HTTP ${response.status}`);
       if (!detail.title) failures.push(`${route} no tiene title`);
       if ((route === '/juegos/pong' || route === '/juegos/futbol') && !detail.frames.some((frame) => frame.gameCanvas && frame.gameScript)) failures.push(`${route} no cargó su juego dentro del iframe`);
+      if (route === '/contacto') {
+        productionFormValidation = await page.evaluate(`(() => {
+          const form = document.querySelector('form.contact-form-bs');
+          if (!form) return { found: false };
+          const emptyRejected = !form.checkValidity();
+          document.querySelector('#nombre').value = 'Prueba PetPixel';
+          document.querySelector('#correo').value = 'prueba@example.com';
+          document.querySelector('#telefono').value = '+573001234567';
+          document.querySelector('#tipo_servicio').value = 'desarrollo_juegos';
+          document.querySelector('#mensaje').value = 'Prueba automatizada local de validación del formulario.';
+          document.querySelector('#acepto_terminos').checked = true;
+          return { found: true, emptyRejected, validAccepted: form.checkValidity(), submitted: false };
+        })()`);
+        if (!productionFormValidation.found || !productionFormValidation.emptyRejected || !productionFormValidation.validAccepted) failures.push(`Validación del formulario de producción incorrecta: ${JSON.stringify(productionFormValidation)}`);
+      }
     }
 
     await page.command('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
@@ -178,6 +194,7 @@ async function main() {
     const result = {
       testedAt: new Date().toISOString(), origin, browser: 'Chrome Headless/CDP',
       routes: routeResults, theme: { button: themeButton, lightToggle: lightTheme, afterReload: reloaded, afterNavigation: navigated },
+      formValidation: productionFormValidation,
       favicon: { status: favicon.status, contentType: favicon.headers.get('content-type') },
       infrastructure,
       consoleErrors: [...new Set(consoleErrors)], resourceErrors: [...new Set(resourceErrors)], failures

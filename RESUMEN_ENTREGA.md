@@ -86,9 +86,9 @@ Los namespaces son separados para evitar borrar datos de otros juegos al actuali
 
 ## 6. Infraestructura de publicación
 
-`vercel.json` configura `cleanUrls: true`, `trailingSlash: false`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin` y `Permissions-Policy` para fullscreen, autoplay y cámara dentro del mismo origen. `assets/*` recibe cache de un día con stale-while-revalidate de siete días. El repositorio local apunta al remoto GitHub indicado arriba y el árbol comprobado tenía `main` en `c12fcda`; no se publicaron cambios en esta auditoría.
+`vercel.json` configura `cleanUrls: true`, `trailingSlash: false`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin` y `Permissions-Policy` para fullscreen, autoplay y cámara dentro del mismo origen. `assets/*` recibe cache de un día con stale-while-revalidate de siete días. El repositorio local apunta al remoto GitHub confirmado indicado arriba. Los commits de publicación funcional están listados en la sección 9.
 
-El dominio publicado se esperaba en Vercel con HTTPS y capacidad de cámara del mismo origen; la sesión **no pudo resolver DNS** para `petpixel-arcade.vercel.app`, por lo que no verificó certificado, cabeceras de respuesta, rutas de producción, configuración del proyecto remoto ni pipelines CI/CD. El archivo de Vercel no demuestra por sí mismo que GitHub esté conectado o que el último build haya pasado.
+El dominio `petpixel-arcade.vercel.app` respondió por HTTPS. Se observaron DNS, TLS 1.3 válido, cabeceras y el contenido de rutas limpias después de cada push. GitHub API no expuso registros de deployment; la asociación a un SHA de Vercel sigue por confirmar desde su panel.
 
 ## 7. Resultados de la auditoría local
 
@@ -98,32 +98,31 @@ El dominio publicado se esperaba en Vercel con HTTPS y capacidad de cámara del 
 | `node tests/space-race-unit.cjs` | 15/15 | Física, delta, velocidad, Overdrive, rutas, portal, Near Miss, combo, colisión y persistencia. |
 | `node tests/browser-tests.cjs` | 78/78 | Chrome 158 Headless/CDP, cinco anchos, temas, formulario, persistencia de resultados/métricas, rutas limpias, pausas y escenas/juegos. |
 | Contraste calculado en navegador | AA en muestras probadas | Cuerpo, tarjeta y botón Pong; blanco sobre botón 8.02:1 en ambos temas. No constituye una auditoría completa de todos los nodos WCAG. |
-| W3C oficial / Lighthouse móvil | No ejecutado | No estaban disponibles localmente y no se instalaron herramientas. |
-| Producción / HTTPS / DNS | No verificado | Fallo de resolución DNS desde el entorno; el fetch directo de la herramienta web tampoco fue accesible. |
+| Nu HTML Checker oficial (producción) | 6 páginas: 0 errores, 0 advertencias | JSON fechado en `tests/evidence/fase-4/w3c-production-final.json`. |
+| Lighthouse/PageSpeed móvil | Pendiente | API respondió 429; no se obtuvieron puntuaciones. |
+| Producción / Chrome/CDP | 9/9 rutas HTTP 200; 0 errores de consola/red | Temas/persistencia, formulario validado sin envío, juegos, A-Frame, AR.js, favicon; TLS/DNS/cabeceras observados. |
 
 El total ejecutado con las suites actuales es **105 casos** (12 estáticos + 15 unitarios + 78 Chrome/CDP). Se conservan los 90 casos preexistentes y se suman 15 casos de esta auditoría.
 
-El reporte reproducible completo y la fecha de ejecución están en [`tests/evidence/browser-test-results.json`](tests/evidence/browser-test-results.json). El inventario de imágenes de esta auditoría está en [`tests/evidence/fase-3/INVENTARIO.md`](tests/evidence/fase-3/INVENTARIO.md). La medición breve SwiftShader fue 15.9 FPS (software), por debajo del objetivo académico de 60; no se extrapola a GPU física y no se cambió la calidad que el estudiante ya probó fluida en hardware.
+El reporte reproducible completo y la fecha de ejecución están en [`tests/evidence/browser-test-results.json`](tests/evidence/browser-test-results.json). El inventario de imágenes de esta auditoría está en [`tests/evidence/fase-3/INVENTARIO.md`](tests/evidence/fase-3/INVENTARIO.md). La ejecución local más reciente de Chrome Headless midió 13.4 FPS con SwiftShader (software), por debajo del objetivo de 60; no se extrapola a GPU física y no se cambió la calidad que el estudiante probó fluida en hardware.
 
 ## 8. Limitaciones y pruebas humanas pendientes
 
-1. Probar HTTPS, DNS, certificado, cabeceras efectivas, enlaces y redireccionamiento/rutas limpias sobre producción cuando la URL sea accesible.
-2. Ejecutar validador oficial Nu HTML Checker/W3C y Lighthouse móvil, guardando informe completo y versión del reporte.
-3. Probar cámara AR desde teléfono en HTTPS, aceptar permiso y reconocer el marcador Hiro físico; validar fin del stream al cerrar/cambiar de vista.
-4. Probar teclado/mando y gestos táctiles en dispositivos, además de sesiones prolongadas de los juegos para inspeccionar memoria/FPS real.
-5. En contacto, verificar la entrega real del mensaje: el formulario actualmente valida campos, pero el `action="#"` no conecta con un receptor y no se confirmó que el contenido llegue a una bandeja.
-6. Confirmar en la consola de Vercel que el remoto, rama de producción, variables y último build coincidan con GitHub. No se revisaron credenciales ni panel remoto.
+1. Lighthouse móvil/PageSpeed: la API oficial devolvió HTTP 429 y la interfaz no produjo puntuaciones; repetir cuando haya cuota disponible.
+2. Probar cámara AR desde un teléfono HTTPS, autorizar permiso y reconocer un marcador Hiro físico. Chrome Headless verificó la escena/controlador, pero no tuvo permiso de cámara.
+3. Probar teclado y gestos táctiles en dispositivos físicos y hacer partidas largas para medir GPU y uso de memoria real.
+4. Validar la recepción de mensajes del formulario: la prueba solo confirmó validación de campos; `action="#"` no confirma envío a una bandeja.
+5. Revisar el panel de Vercel para verificar el build ID/SHA del deployment; el contenido actualizado se confirmó por respuesta del dominio y `git ls-remote`, pero la API pública de GitHub no mostró deployments.
 
-No se hizo commit, push, despliegue, ZIP final ni PDF académico. La implementación de mecánicas de Space Race queda cerrada conforme a la aprobación manual del estudiante.
-
+No generar aún ZIP/PDF académico.
 ## 9. Fase 4 — Publicación y auditoría de producción
 
-El remoto confirmado es `https://github.com/juansebas-gif/petpixel-arcade.git`, rama `main`. Se publicaron `5a79b0e` (funcionalidades, pruebas y documentos) y `fcdeb6d` (arreglo de rutas de Pong encontrado por CDP). El push de ambos se confirmó. La URL definitiva sigue siendo https://petpixel-arcade.vercel.app/.
+El remoto confirmado es `https://github.com/juansebas-gif/petpixel-arcade.git`, rama `main`. Se publicaron `5a79b0e` (funcionalidades, pruebas y documentos), `fcdeb6d` (arreglo de rutas de Pong encontrado por CDP) y `a1f5081` (HTML semántico de Arcade). Los tres pushes se confirmaron; SHA actual `a1f508112682ab7e749732fc588ff44cbbf6209f`. La URL definitiva sigue siendo https://petpixel-arcade.vercel.app/.
 
-Chrome Headless/CDP comprobó nueve rutas públicas con HTTP 200, tema oscuro inicial, alternancia y persistencia clara tras recargar y navegar, juegos en iframes, canvas de Space Race, escena A-Frame, estructura AR.js/marcador Hiro, favicon y consola/red sin errores después de `fcdeb6d`. Evidencias fechadas: `tests/evidence/fase-4/production-smoke-results.json`, cuatro PNG de ambos temas en 1440 y 390, y `production-smoke-before-fix.json` que conserva el defecto original de Pong.
+Chrome Headless/CDP comprobó nueve rutas públicas con HTTP 200, tema oscuro inicial, alternancia y persistencia clara tras recargar y navegar, juegos en iframes, canvas de Space Race, escena A-Frame, estructura AR.js/marcador Hiro, favicon y consola/red sin errores después de `a1f5081`. Evidencias fechadas e inventariadas en `tests/evidence/fase-4/INVENTARIO.md`: `production-smoke-results.json`, cuatro PNG de producción en ambos temas a 1440 y 390 px, y `production-smoke-before-fix.json` que conserva el defecto original de Pong.
 
-Nu oficial validó inicialmente seis páginas publicadas: cinco sin errores ni advertencias y Arcade con tres errores semánticos. La corrección local de Arcade ya quedó a 0 errores/0 advertencias; la revalidación Nu del HTML desplegado tras el commit correctivo queda pendiente. Los resultados iniciales constan en `tests/evidence/fase-4/w3c-production-results.json`.
+Nu oficial validó inicialmente seis páginas publicadas: cinco sin errores ni advertencias y Arcade con tres errores semánticos. La corrección local y el HTML desplegado de Arcade dieron 0 errores/0 advertencias después del commit `a1f5081`. El resultado final de las seis páginas está en `tests/evidence/fase-4/w3c-production-final.json`. Los resultados iniciales constan en `tests/evidence/fase-4/w3c-production-results.json`.
 
 DNS observado: `64.29.17.195`, `216.198.79.195`; TLS 1.3 autorizado, certificado `*.vercel.app` de Google Trust Services WR1 (31-10-2026 a 29-01-2027). Respuestas de Vercel expusieron HSTS, Permissions-Policy con cámara same-origin, Referrer-Policy, X-Content-Type-Options y X-Frame-Options. No se halló deployment metadata en la API pública de GitHub, por lo que no se obtuvo el build ID/SHA desde Vercel; el cambio del dominio después de cada push se verificó por respuesta y contenido.
 
-PageSpeed/Lighthouse no entregó puntuaciones: API 429 y la interfaz web devolvió el shell sin el reporte. No se afirma un resultado académico de rendimiento. Pendientes: PageSpeed con cuota disponible, cámara/Hiro física, gestos/teléfono, prueba manual del receptor del formulario y confirmación del deployment desde el panel Vercel. No generar aún ZIP/PDF.
+PageSpeed/Lighthouse no entregó puntuaciones: API 429 y la interfaz web devolvió el shell sin el reporte. No se afirma un resultado académico de rendimiento. Pendientes: PageSpeed con cuota disponible, cámara/Hiro física, gestos/teléfono, prueba manual del receptor del formulario y confirmación del deployment desde el panel Vercel (no se expuso el SHA/build ID firmado por la API pública). No generar aún ZIP/PDF.

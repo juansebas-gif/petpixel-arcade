@@ -1,0 +1,50 @@
+{
+  "testedAt": "2026-11-27T17:45:20.958Z",
+  "source": "HTML descargado directamente desde producción y validado por Nu oficial vía POST",
+  "origin": "https://petpixel-arcade.vercel.app",
+  "validator": "https://validator.w3.org/nu/?out=json",
+  "pages": [
+    {
+      "route": "/",
+      "status": 200,
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "route": "/blog",
+      "status": 200,
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "route": "/contacto",
+      "status": 200,
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "route": "/arcade",
+      "status": 200,
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "route": "/ar-experiencia",
+      "status": 200,
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "route": "/ar-camara",
+      "status": 200,
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-11-27T17:35:46.203Z",
+  "testedAt": "2026-11-27T17:46:47.024Z",
   "origin": "https://petpixel-arcade.vercel.app",
   "browser": "Chrome Headless/CDP",
   "routes": [
@@ -14,7 +14,7 @@
         "referrer-policy": "strict-origin-when-cross-origin",
         "x-content-type-options": "nosniff",
         "x-frame-options": "SAMEORIGIN",
-        "x-vercel-id": "iad1::xngxt-1795800933723-06a6bcb4c2e2",
+        "x-vercel-id": "iad1::scwjs-1795801595553-5fa4d2d9e2c7",
         "x-vercel-cache": "HIT"
       },
       "title": "PetPixel | Indie Game Studio - Inicio",
@@ -36,7 +36,7 @@
         "referrer-policy": "strict-origin-when-cross-origin",
         "x-content-type-options": "nosniff",
         "x-frame-options": "SAMEORIGIN",
-        "x-vercel-id": "iad1::vjp5s-1795800935194-b0e4258806a0",
+        "x-vercel-id": "iad1::xcj99-1795801596480-f79b48eef350",
         "x-vercel-cache": "HIT"
       },
       "title": "PetPixel | Blog de Desarrollo y Diseño",
@@ -58,7 +58,7 @@
         "referrer-policy": "strict-origin-when-cross-origin",
         "x-content-type-options": "nosniff",
         "x-frame-options": "SAMEORIGIN",
-        "x-vercel-id": "iad1::22kxf-1795800935959-ddc1bebf65e9",
+        "x-vercel-id": "iad1::hjcwf-1795801596918-95e20c554e81",
         "x-vercel-cache": "HIT"
       },
       "title": "PetPixel | Contacto",
@@ -80,7 +80,7 @@
         "referrer-policy": "strict-origin-when-cross-origin",
         "x-content-type-options": "nosniff",
         "x-frame-options": "SAMEORIGIN",
-        "x-vercel-id": "iad1::tgb5l-1795800936455-3e369e0c39a4",
+        "x-vercel-id": "iad1::776jg-1795801597433-86cec5edbbec",
         "x-vercel-cache": "HIT"
       },
       "title": "PetPixel | Zona Arcade & Videojuegos",
@@ -102,7 +102,7 @@
         "referrer-policy": "strict-origin-when-cross-origin",
         "x-content-type-options": "nosniff",
         "x-frame-options": "SAMEORIGIN",
-        "x-vercel-id": "iad1::569bd-1795800936965-bc7618e1c3fb",
+        "x-vercel-id": "iad1::97cjs-1795801597938-8dd4c7838d06",
         "x-vercel-cache": "HIT"
       },
       "title": "PetPixel Arcade | Pong: Impossible",
@@ -131,7 +131,7 @@
         "referrer-policy": "strict-origin-when-cross-origin",
         "x-content-type-options": "nosniff",
         "x-frame-options": "SAMEORIGIN",
-        "x-vercel-id": "iad1::4ddhh-1795800937639-69fcf1cd199e",
+        "x-vercel-id": "iad1::hjcwf-1795801598599-bb246ecd6bd8",
         "x-vercel-cache": "HIT"
       },
       "title": "PetPixel Arcade | Fútbol 2D Atari",
@@ -160,7 +160,7 @@
         "referrer-policy": "strict-origin-when-cross-origin",
         "x-content-type-options": "nosniff",
         "x-frame-options": "SAMEORIGIN",
-        "x-vercel-id": "iad1::t874z-1795800938256-eff3569c5b91",
+        "x-vercel-id": "iad1::dshlt-1795801599347-430c5b4d667d",
         "x-vercel-cache": "HIT"
       },
       "title": "Space Race: Overdrive | PetPixel Arcade",
@@ -182,7 +182,7 @@
         "referrer-policy": "strict-origin-when-cross-origin",
         "x-content-type-options": "nosniff",
         "x-frame-options": "SAMEORIGIN",
-        "x-vercel-id": "iad1::xvz78-1795800939330-2182013ed9bc",
+        "x-vercel-id": "iad1::mqzht-1795801600455-972f67bead6f",
         "x-vercel-cache": "HIT"
       },
       "title": "PetPixel | Showroom 3D Interactivo (A-Frame)",
@@ -204,7 +204,7 @@
         "referrer-policy": "strict-origin-when-cross-origin",
         "x-content-type-options": "nosniff",
         "x-frame-options": "SAMEORIGIN",
-        "x-vercel-id": "iad1::79dln-1795800941172-f06714202929",
+        "x-vercel-id": "iad1::qhmfb-1795801601882-e15da7154506",
         "x-vercel-cache": "HIT"
       },
       "title": "PetPixel | Modo Realidad Aumentada (AR.js + Hiro)",
@@ -225,6 +225,12 @@
     "afterReload": "light",
     "afterNavigation": "light"
   },
+  "formValidation": {
+    "found": true,
+    "emptyRejected": true,
+    "validAccepted": true,
+    "submitted": false
+  },
   "favicon": {
     "status": 200,
     "contentType": "image/vnd.microsoft.icon"
@@ -232,11 +238,11 @@
   "infrastructure": {
     "addresses": [
       {
-        "address": "64.29.17.195",
+        "address": "216.198.79.67",
         "family": 4
       },
       {
-        "address": "216.198.79.195",
+        "address": "64.29.17.67",
         "family": 4
       }
     ],
