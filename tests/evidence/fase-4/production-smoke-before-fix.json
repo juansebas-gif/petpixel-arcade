@@ -1,0 +1,137 @@
+{
+  "testedAt": "2026-11-27T17:28:45.853Z",
+  "origin": "https://petpixel-arcade.vercel.app",
+  "browser": "Chrome Headless/CDP",
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "finalUrl": "https://petpixel-arcade.vercel.app/",
+      "title": "PetPixel | Indie Game Studio - Inicio",
+      "main": true,
+      "theme": "dark",
+      "frames": 0,
+      "canvas": 0,
+      "scene": false,
+      "marker": false
+    },
+    {
+      "route": "/blog",
+      "status": 200,
+      "finalUrl": "https://petpixel-arcade.vercel.app/blog",
+      "title": "PetPixel | Blog de Desarrollo y Diseño",
+      "main": true,
+      "theme": "dark",
+      "frames": 0,
+      "canvas": 0,
+      "scene": false,
+      "marker": false
+    },
+    {
+      "route": "/contacto",
+      "status": 200,
+      "finalUrl": "https://petpixel-arcade.vercel.app/contacto",
+      "title": "PetPixel | Contacto",
+      "main": true,
+      "theme": "dark",
+      "frames": 0,
+      "canvas": 0,
+      "scene": false,
+      "marker": false
+    },
+    {
+      "route": "/arcade",
+      "status": 200,
+      "finalUrl": "https://petpixel-arcade.vercel.app/arcade",
+      "title": "PetPixel | Zona Arcade & Videojuegos",
+      "main": true,
+      "theme": "dark",
+      "frames": 0,
+      "canvas": 0,
+      "scene": false,
+      "marker": false
+    },
+    {
+      "route": "/juegos/pong",
+      "status": 200,
+      "finalUrl": "https://petpixel-arcade.vercel.app/juegos/pong",
+      "title": "PetPixel Arcade | Pong: Impossible",
+      "main": true,
+      "theme": null,
+      "frames": 1,
+      "canvas": 0,
+      "scene": false,
+      "marker": false
+    },
+    {
+      "route": "/juegos/futbol",
+      "status": 200,
+      "finalUrl": "https://petpixel-arcade.vercel.app/juegos/futbol",
+      "title": "PetPixel Arcade | Fútbol 2D Atari",
+      "main": true,
+      "theme": null,
+      "frames": 1,
+      "canvas": 0,
+      "scene": false,
+      "marker": false
+    },
+    {
+      "route": "/juegos/space-race",
+      "status": 200,
+      "finalUrl": "https://petpixel-arcade.vercel.app/juegos/space-race",
+      "title": "Space Race: Overdrive | PetPixel Arcade",
+      "main": true,
+      "theme": "dark",
+      "frames": 0,
+      "canvas": 1,
+      "scene": false,
+      "marker": false
+    },
+    {
+      "route": "/ar-experiencia",
+      "status": 200,
+      "finalUrl": "https://petpixel-arcade.vercel.app/ar-experiencia",
+      "title": "PetPixel | Showroom 3D Interactivo (A-Frame)",
+      "main": true,
+      "theme": "dark",
+      "frames": 0,
+      "canvas": 1,
+      "scene": true,
+      "marker": false
+    },
+    {
+      "route": "/ar-camara",
+      "status": 200,
+      "finalUrl": "https://petpixel-arcade.vercel.app/ar-camara",
+      "title": "PetPixel | Modo Realidad Aumentada (AR.js + Hiro)",
+      "main": true,
+      "theme": "dark",
+      "frames": 0,
+      "canvas": 1,
+      "scene": true,
+      "marker": true
+    }
+  ],
+  "theme": {
+    "button": true,
+    "lightToggle": {
+      "theme": "light",
+      "stored": "light"
+    },
+    "afterReload": "light",
+    "afterNavigation": "light"
+  },
+  "favicon": {
+    "status": 200,
+    "contentType": "image/vnd.microsoft.icon"
+  },
+  "consoleErrors": [
+    "Refused to apply style from 'https://petpixel-arcade.vercel.app/visual.css' because its MIME type ('text/plain') is not a supported stylesheet MIME type, and strict MIME checking is enabled.",
+    "Refused to execute script from 'https://petpixel-arcade.vercel.app/game.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+  ],
+  "resourceErrors": [
+    "404 https://petpixel-arcade.vercel.app/game.js",
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "failures": []
+}
