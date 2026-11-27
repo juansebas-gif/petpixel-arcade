@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Space Race: Overdrive</title>
+  <desc id="desc">Avión espacial neón volando hacia una brecha dimensional sobre Drakaria.</desc>
+  <defs>
+    <linearGradient id="space" x2="1" y2="1"><stop stop-color="#080b1e"/><stop offset=".55" stop-color="#241344"/><stop offset="1" stop-color="#071f34"/></linearGradient>
+    <radialGradient id="portal"><stop stop-color="#e9ffff"/><stop offset=".2" stop-color="#65ffed"/><stop offset=".52" stop-color="#7f41ff" stop-opacity=".8"/><stop offset="1" stop-color="#7f41ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ship" x2="0" y2="1"><stop stop-color="#e7ffff"/><stop offset=".5" stop-color="#71eaff"/><stop offset="1" stop-color="#7349d8"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#space)"/>
+  <g fill="#b5f9ff" opacity=".8"><circle cx="80" cy="100" r="2"/><circle cx="192" cy="245" r="2"/><circle cx="318" cy="76" r="1.5"/><circle cx="690" cy="108" r="2"/><circle cx="841" cy="252" r="1.5"/><circle cx="759" cy="427" r="2"/><circle cx="106" cy="430" r="1.4"/></g>
+  <ellipse cx="743" cy="244" rx="178" ry="182" fill="url(#portal)"/>
+  <ellipse cx="743" cy="244" rx="108" ry="145" fill="none" stroke="#70ffe5" stroke-width="8" opacity=".82" filter="url(#glow)"/>
+  <path d="M0 440 235 360 475 407 735 337 960 373v167H0Z" fill="#261445" opacity=".7"/>
+  <path d="m0 500 960-220M120 540l568-200m204 200L420 393" stroke="#8c43ff" stroke-width="3" opacity=".52"/>
+  <g stroke="#61f1ff" stroke-width="5" opacity=".8"><path d="M95 133h180M168 182h135M393 120h108M72 320h180M556 78h80M480 470h155"/></g>
+  <g transform="translate(380 270)" filter="url(#glow)">
+    <path d="m0-143 24 107 176 90-11 24-157-31 14 97-46 36-46-36 14-97-157 31-11-24 176-90Z" fill="url(#ship)" stroke="#d8ffff" stroke-width="5"/>
+    <path d="M-25 112h50l-25 91Z" fill="#ff5caa"/><path d="M-8 115h16l-8 116Z" fill="#74fbff"/>
+    <ellipse cy="-54" rx="19" ry="33" fill="#fff" opacity=".85"/>
+  </g>
+  <text x="50" y="78" fill="#f2f6ff" font-family="Arial,sans-serif" font-weight="800" font-size="30" letter-spacing="5">SPACE RACE</text>
+  <text x="52" y="112" fill="#6ff4ff" font-family="Arial,sans-serif" font-weight="700" font-size="16" letter-spacing="7">OVERDRIVE</text>
+</svg>

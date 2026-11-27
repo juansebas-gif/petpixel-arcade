@@ -541,6 +541,189 @@ Errores de consola críticos encontrados: 0
 - Persistencia del portafolio: **10/10 Pruebas superadas (100%).**
 - Enlaces y referencias locales en 16 documentos HTML: **0 enlaces o scripts rotos.**
 
+## 🎨 12. Fase 1: temas, accesibilidad y navegación (27-11-2026)
+
+### Alcance implementado
+
+- Se creó `theme.js` para inicialización temprana, alternancia, actualización de etiquetas/iconos y guardado/sincronización de `petpixel_theme_preference`.
+- Se creó `theme.css` con tokens de color reutilizables para el tema oscuro predeterminado y el tema claro, estilos de foco, botón de tema y ajustes de legibilidad/responsive.
+- Se integraron script, CSS, skip link, landmark principal y botón accesible en `index.html`, `blog.html`, `contacto.html`, `arcade.html`, `ar-experiencia.html` y `ar-camara.html`.
+- En `contacto.html` se adaptó el patrón telefónico al RegExp Unicode `v` usado por navegadores Chrome actuales; la validación nativa rechaza campos incompletos.
+- En `css/ar-camara.css` se acotó el ancho de la escena/canvas a viewport móvil usando `svw` cuando se soporta. No se modificó el estilo de `#arjs-video`, la cámara, el sistema de marcadores ni la lógica/mecánicas de juegos.
+- Se mantuvieron las 11 pruebas anteriores de `tests/run-tests.cjs`; se añadió `tests/browser-tests.cjs`, un servidor local reproducible `tests/server.cjs` y evidencias en `tests/evidence/`.
+
+### Diagnóstico, errores y soluciones
+
+1. La primera comprobación nativa del formulario encontró que el guion sin escape dentro del patrón telefónico producía `SyntaxError` en el motor RegExp `v` reciente. Se cambió el patrón a `[+0-9\\s\\-]{7,18}` y se repitió la validación en Chrome.
+2. La prueba real en el ancho 360 px encontró desbordamiento del distintivo de presupuesto. Se permitió su ajuste de línea.
+3. La matriz responsive detectó desbordamiento de 2 px en la navegación a 1024 px. Se redujo el espacio entre enlaces con una regla adaptable.
+4. La cámara AR producía un canvas de 640 px en viewport de 360 px. Se limitaron las dimensiones de escena y canvas con `100svw`/`100svh` en móviles, respetando el vídeo generado por AR.js.
+5. La prueba inicial del teclado enfocaba el botón por script; se sustituyó por una comprobación real de Tab y Enter, incluyendo foco visible.
+6. El servidor de prueba no entrega un `/favicon.ico` y Chrome lo solicita automáticamente, con una respuesta HTTP 404. No ocasiona excepción JavaScript; la página sí enlaza el recurso SVG existente. Se registra como incidencia de recurso, no como fallo de la suite.
+
+### Pruebas automatizadas ejecutadas localmente
+
+- `node tests/run-tests.cjs`: **11 pruebas superadas**; análisis local de referencias/sintaxis registrado por el runner.
+- `node --check tests/browser-tests.cjs`: sintaxis correcta.
+- `node tests/browser-tests.cjs`: **51 superadas, 0 fallidas**, Chrome Headless **158.0.8127.88**, servidor `127.0.0.1` efímero. No se instaló ninguna dependencia.
+- Responsive: las seis páginas (`index`, blog, contacto, arcade, showroom y cámara AR) se comprobaron a 360, 390, 768, 1024 y 1920 px: **30/30** sin desbordamiento horizontal del documento/cuerpo. La tabla del historial conserva desplazamiento interno en móvil.
+- Temas: oscuro predeterminado, alternancia, persistencia tras recarga y navegación a blog; foco real con Tab y activación con Enter.
+- Contraste calculado con colores computados en ambos temas: botón Pong 8.02:1; título de tarjeta 14.63:1 (oscuro) y 16.27:1 (claro); texto principal 17.48:1 (oscuro) y 14.83:1 (claro). Los valores medidos cumplen AA para texto normal.
+- Formulario: campos vacíos inválidos, entrada válida aceptada y control deslizante actualizado con etiqueta de presupuesto.
+- Juegos/AR: iframe, API y canvas de Pong/Fútbol presentes; escena, raycaster, objeto, marcador Hiro, controlador y scripts de AR.js cargados.
+- Errores JavaScript registrados: **0**. Recurso automático `/favicon.ico`: HTTP 404, documentado arriba.
+- Se generaron cuatro capturas locales reales en `tests/evidence/`: tema oscuro/claro, portada a 360 y 1920 px. `tests/evidence/browser-test-results.json` conserva versión de navegador, métricas y resultados.
+
+### Verificaciones pendientes y límite del entorno
+
+- **Pendiente física:** no se concedió acceso a cámara. Debe probarse desde HTTPS en un teléfono con permiso de cámara y marcador Hiro impreso o en otra pantalla. La carga estructural local no prueba seguimiento óptico.
+- **Pendiente:** validación W3C oficial nueva y Lighthouse móvil nuevo. No se atribuyen a esta implementación cifras históricas de producción. En esta sesión no había validador W3C/Lighthouse local; no se descargaron herramientas ni se generó evidencia ficticia.
+- La alternativa al bloqueo anterior de Computer Use fue inspeccionar el servidor de pruebas y conducir el Chrome instalado de forma directa con CDP y WebSocket nativo de Node. No se usó Computer Use para averiguar URL. La dirección efímera se lee del propio servidor y se registra en el JSON.
+
+### Comandos para reproducir
+
+```sh
+node tests/run-tests.cjs
+node tests/browser-tests.cjs
+```
+
+El navegador debe estar instalado. Si no está en una ruta detectada, configura `CHROME_BIN` con la ruta al ejecutable Chrome y vuelve a ejecutar la segunda orden. Las pruebas son locales y no despliegan ni modifican producción.
+
+## 🚀 13. Fase 2: Space Race: Overdrive (27-11-2026)
+
+### Cambios implementados
+
+- `juegos/space-race.html`: nueva página del juego, integración del tema Fase 1, HUD accesible, overlay de estados, enlaces Arcade y controles de teclado/táctiles.
+- `juegos/space-race/engine.js`: simulador sin dependencia visual, velocidad/distance/energía/integridad/score, delta capado a 50 ms, carriles con rutas abiertas, pool de 36 obstáculos, colisión barrida y transición de brecha.
+- `juegos/space-race/app.mjs`: escena Three.js 0.170.0/WebGL, avión original construido con geometrías 3D, Drakaria/BLM, brecha dimensional, aros y rocas instanciados, cámara/FOV, estelas, entrada, HUD, pausa, ciclo de visibilidad, escala de rasterizado adaptativa y liberación de recursos.
+- `juegos/space-race/persistence.js`: récord e historial (máximo 30) bajo clave independiente `petpixel_space_race_records`.
+- `juegos/space-race/space-race.css`: estilo HUD y controles responsive; tema claro cambia el marco/controles exteriores y conserva oscura la escena espacial.
+- `assets/imagenes/preview-space-race.svg`: ilustración vectorial de la tarjeta.
+- `arcade.html` y `styles.css`: tarjeta jugable y métrica de Space Race; no se cambió el historial existente de fútbol/Pong.
+- `tests/server.cjs`: MIME `text/javascript` para `.mjs`, necesario para la carga válida del módulo desde el servidor estático local.
+- `tests/space-race-unit.cjs`: nueve pruebas de la simulación y almacenamiento.
+- `tests/browser-tests.cjs`: se conservaron las 51 comprobaciones heredadas y se añadieron nueve comprobaciones de integración/renderer/tema/controles/FPS/tacto. El informe y las capturas se guardan en `tests/evidence/`.
+- `MANUAL_EDUCATIVO.md`: nueva sección 14 con arquitectura, ejes, geometría del avión, delta, velocidad, colisiones, pooling, memoria y persistencia.
+
+No se modificaron las mecánicas de Pong ni de Fútbol, sus claves/historiales, la cámara AR, `vercel.json`, ni se añadieron dependencias npm. El módulo Three.js se fija a la versión 0.170.0 por CDN; sin conexión y sin caché no carga el renderer.
+
+### Errores y correcciones
+
+1. La primera ejecución CDP rechazó `app.mjs` por MIME `application/octet-stream`. `tests/server.cjs` ahora entrega `text/javascript; charset=utf-8` a módulos `.mjs`.
+2. La inicialización del pool de Three.js necesitaba instancias `THREE.Color` para `InstancedMesh.setColorAt`; se corrigió la tipificación.
+3. El material de `GridHelper` puede ser un arreglo; el cambio visual de escenario ahora maneja uno o varios materiales.
+4. Una prueba de selector CDP de la tarjeta usó comillas CSS anidadas incorrectamente; el selector se simplificó y la suite se repitió.
+5. La medición inicial bajo SwiftShader fue 13.7 FPS y el entorno de rasterizado por software era el límite. Se agruparon obstáculos y aros con `InstancedMesh` (22 a 14 draw calls medidos) y se redujo la relación de píxeles a 0.65 únicamente al detectar SwiftShader/llvmpipe. Última medición CDP: **17.5 FPS**, aún inferior a 60 FPS en este entorno; no se atribuye a GPU física.
+6. La prueba de pausa evidenció que debía cancelarse el frame pendiente además de poner el engine en estado pausado; la pausa ahora cancela RAF, actualiza el texto accesible del botón y reanudar reinicia el reloj.
+
+### Resultados reproducibles locales
+
+- `node tests/run-tests.cjs`: **11/11** superadas; 22 archivos HTML, 278 referencias locales comprobadas por el runner y sintaxis de 10 archivos `.js`.
+- `node tests/space-race-unit.cjs`: **9/9** superadas: delta cap, aceleración, Overdrive y recuperación, rutas alcanzables, colisión barrida, derrota/reinicio, pausa, brecha y aislamiento LocalStorage.
+- `node --check juegos/space-race/app.mjs`, `engine.js`, `persistence.js`, `tests/browser-tests.cjs`: sin errores de sintaxis.
+- `node tests/browser-tests.cjs`: **60/60** en Chrome Headless **158.0.8127.88** con WebGL SwiftShader; incluye las 51 pruebas preexistentes, WebGL/Three real, tarjeta/reporte, alternancia de tema, movimiento, Overdrive/consumo/FOV, pausa, controles táctiles simulados por eventos CDP, FPS y errores JavaScript (0).
+- Benchmark registrado a 1280×800, renderer `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)`, escala de píxeles 0.65: **17.5 FPS**. Es medición automatizada local de Chrome por software. No alcanza el objetivo de 60 FPS en este entorno y no representa un móvil/GPU física.
+- Capturas locales auténticas de menú, vuelo y vuelo con viewport táctil 390 px, junto a `browser-test-results.json`, dentro de `tests/evidence/`. El tema del marco alternó claro/oscuro; la escena WebGL se mantuvo con estética espacial.
+- `git diff --check` se ejecutó; reportó avisos de conversión LF/CRLF de Git en archivos previos y modificados, no errores de whitespace funcional. Sin commit, push ni despliegue.
+
+### Pendiente de verificación
+
+- **Dispositivo físico:** no se midieron FPS en GPU/móvil real, ni se validaron gestos táctiles con hardware real.
+- **Partida larga / balance:** pruebas de colisión y derrota/reinicio son deterministas en el simulador; se recomienda una sesión manual más larga para ajustar dificultad, cambios de ruta y duración de brecha.
+- **Producción:** no hubo despliegue ni se comparó el CDN o rendimiento de Vercel. La URL local final se facilita en la entrega para revisión presencial.
+- No se instaló Lighthouse ni un validador HTML; esta fase no aporta un resultado nuevo de esas auditorías.
+- El puerto 4173 estaba ocupado y no respondía a la conexión local, por lo que `tests/server.cjs` admite un puerto CLI (`node tests/server.cjs 4174`). En 4174 se verificaron por HTTP portada y juego con **200**, y el módulo `.mjs` con `text/javascript; charset=utf-8`.
+
+## 🚀 14. Fase 2.1: Game Feel y profundidad jugable (27-11-2026)
+
+### Auditoría previa y balance
+
+- Se inspeccionó el estado existente antes de implementar: crucero máximo 54, inicio 18, Overdrive ×1.72, aceleración de respuesta 2.8, drenaje 34/s, recuperación 13/s y FOV 69°→88°. Las estelas solo aparecían sobre 34 unidades/s.
+- La brecha era un anillo visual fijo en z=-75 que se hacía visible tras cambiar de escenario por distancia; no estaba atada a la posición del avión ni verificaba entrada. La etapa dimensional empezaba sin atravesar un portal real.
+- Los parámetros nuevos están concentrados en `BALANCE` de `juegos/space-race/engine.js`. Inicio 27, crucero máximo 72, crecimiento 0.025/distancia, aceleración normal 4.2, aceleración Overdrive 7.2, factor Overdrive 2.15, drenaje 38/s, recuperación 14/s, freno ×0.56, factor de brecha ×1.24 y delta máximo 0.05 s. Espaciado de filas: max(22 unidades, 0.9 s × velocidad); obstáculos aparecen en z=-92.
+- La brecha inicial se anuncia a 105 unidades; después cada 360. El portal aparece en z=-68, se mueve en el espacio del juego y requiere atravesar una abertura elíptica de 5.4 × 2.35. Una entrada recompensa 24 de energía, 250 puntos, velocidad ×1.24 durante 80 unidades. Un fallo vuelve a Drakaria sin premio.
+- Near Miss usa segmento barrido entre las posiciones anterior y actual; el obstáculo da puntos/energía una sola vez al cruzar el plano, suma combo y multiplica el bono desde ×1 hasta ×3 en pasos de 0.25. La colisión reinicia el combo. La bandera por obstáculo se limpia al reciclar su slot.
+
+### Archivos modificados en esta fase
+
+- `juegos/space-race/engine.js`: parámetros centralizados, progresión por distancia, filas de patrones con dos carriles libres alcanzables, velocidad/energía, portal móvil con alineación e interpolación de cruce, Near Miss, combo y colisión reiniciadora. También se corrigió la aparición duplicada de fila en el primer frame al asignar el primer `nextSpawnAt` después de la fila inicial.
+- `juegos/space-race/app.mjs`: portal de escena enlazado al estado y coordenada z reales, efectos de motor, estelas más largas/dinámicas, 18 motas reutilizando slots del pool de obstáculos, FOV progresivo (69°–78° crucero y objetivo 96° Overdrive; 69° fijo en movimiento reducido), inclinación y seguimiento suave de cámara, HUD/toasts para eventos, getters de observación para CDP.
+- `juegos/space-race.html` y `juegos/space-race/space-race.css`: estadística de combo y color destacado cuando suma; foco visible reforzado. No se alteró la malla del avión ni los mandos.
+- `tests/space-race-unit.cjs`: casos para velocidad, entrada y pérdida de brecha, Near Miss y no duplicación, multiplicador/reset, colisión barrida a velocidad extrema, pasos temporales 30/60 FPS y rutas con tier alto.
+- `tests/browser-tests.cjs`: pruebas Chrome/CDP para Overdrive medible, portal real visible y entrada, Near Miss único; continúan las pruebas heredadas de páginas, Pong, fútbol, AR y tema. No se agregaron dependencias.
+- `MANUAL_EDUCATIVO.md`: explicación de arquitectura, valores, decisión de balance, cálculo de casi-impacto, portal, niveles, efectos económicos y limitaciones de las pruebas.
+
+### Errores, ajustes y resultados
+
+- La primera prueba unitaria luego de elevar la velocidad inicial falló porque aún esperaba un desplazamiento menor a 1.1 unidades en 50 ms. El límite de tiempo no había cambiado: con velocidad inicial 27, la distancia teórica correcta ahora es 1.35. Se corrigió la aserción para comprobar el límite a partir de `BALANCE.initialSpeed` y `BALANCE.maxDelta`.
+- La primera ejecución integrada con 100 puntos obtuvo 14.3 FPS; con 36 puntos en malla separada midió 15.8 FPS y 15 llamadas de dibujo. Para suprimir la llamada adicional, se pasó a 18 motas en los slots inactivos del `InstancedMesh` existente. La última ejecución completa de Chrome headless midió 14.3 FPS, 14 llamadas y 6,894 triángulos frente al baseline de 16.7 FPS, 14 llamadas y 6,894 triángulos. Resolución de prueba 1280×800, escala 0.65, `ANGLE ... SwiftShader`; la ventana de medición es ~1.3 s. La diferencia observada en esas dos muestras es -2.4 FPS (~14.4%); las repeticiones de esta versión variaron entre 14.2 y 15.8 FPS. El conteo de primitivas/drawcalls es igual al baseline, pero la ejecución headless fluctúa y no permite atribuir la diferencia a una GPU física. Se informa el dato sin extrapolarlo al computador del estudiante.
+- `node tests/space-race-unit.cjs`: **15/15** después de validar el retorno de brecha y progresión de patrones.
+- `node tests/browser-tests.cjs`: **64/64** en Chrome Headless 158.0.8127.88, cero excepciones JavaScript. Incluye regresiones de juegos 2D, A-Frame/AR.js, tema, portal, Near Miss, controles táctiles simulados y movimiento reducido. `node tests/space-race-unit.cjs`: **15/15**; `node tests/run-tests.cjs`: **11/11**.
+- Una ejecución aislada de `--space-race-only` completó sus aserciones pero Windows rechazó eliminar el perfil temporal con `EPERM`; `browser-tests.cjs` ahora reintenta la limpieza hasta seis veces. Una repetición aislada posterior falló al establecer una conexión CDP temporal antes de comenzar las pruebas. La ejecución completa siguiente sí terminó **64/64** y exitosa; ese es el resultado final en el informe.
+- Las mediciones previas se guardan en `tests/evidence/space-race-phase-2-1-before.json`; el reporte actual y capturas se guardan con la suite en `tests/evidence/`. Captura de portal, menú y vuelo son evidencia local de Chrome, no de producción.
+- No se hizo commit, push ni despliegue. No se inició el juego de aviones distinto (no es el alcance de esta fase).
+
+### Pendiente de verificación física
+
+- La reproducción en móvil físico, estabilidad de 60 FPS en GPU dedicada/integrada, lectura del piloto y el balance de una sesión larga requieren una nueva prueba manual. El servidor local de revisión se mantiene en `http://127.0.0.1:4174/juegos/space-race.html`.
+
+## 15. Fase 3 — Auditoría integral previa a producción (27-11-2026)
+
+### Estado inicial y alcance
+
+- Repositorio comprobado: remoto local `https://github.com/juansebas-gif/petpixel-arcade.git`; rama `main` en `c12fcda`. No se ejecutaron comandos de commit, push o deploy en esa fase.
+- Se preservó el código funcional previo, incluida la aprobación manual del estudiante sobre el game feel de Space Race 2.1.
+- Configuración inspeccionada: `vercel.json` usa `cleanUrls`, `trailingSlash: false`, cabeceras básicas de seguridad, permisos de cámara para mismo origen y caché para `/assets/*`.
+- La auditoría remota quedó limitada: `curl.exe -I --connect-timeout 3 --max-time 8 https://petpixel-arcade.vercel.app/` terminó con `curl: (6) Could not resolve host`. Por esa condición no se comprobaron el certificado/TLS, DNS actual, cabeceras publicadas, rutas del deploy ni el estado CI/CD de GitHub↔Vercel.
+
+### Cambios funcionales contenidos
+
+- `favicon.ico` (nuevo): ICO estático 16×16, 1150 bytes. Atiende el 404 de la petición implícita del navegador. Se sirve desde raíz y no necesita regla dinámica Vercel.
+- `pinpon/game.js`: `render()` retorna si Pong está fuera de la partida o pausado, evitando repintado de canvas en menú/fin/pausa. Un listener `visibilitychange` limpia teclas y pausa la partida activa; al volver se exige pulsar reanudar.
+- `futbol 2d atari/js/futbol.js`: el loop omite `draw()` mientras está pausado o terminado; `togglePause()` pinta una vez el cartel requerido. Un listener `visibilitychange` limpia las teclas, pausa la partida activa al ocultarla y no la reanuda automáticamente.
+- `futbol 2d atari/js/futbol.js`: `FutbolGame.getState().isOver` ahora corresponde a `gameState.isMatchOver`. La prueba de interfaz descubrió que el inspector consultaba `gameState.isOver` (inexistente) y devolvía `undefined` al finalizar; corregido sin cambiar fin de partida ni puntuación.
+- `tests/browser-tests.cjs`: reintenta hasta 12 veces los endpoints HTTP de CDP durante el arranque, puede escribir capturas en subcarpetas y prueba `/favicon.ico`, ambas variantes de fútbol, inicio/pausa de Pong, carga A-Frame/AR.js y eventos `visibilitychange`. Las capturas actuales se separan en `tests/evidence/fase-3/`; la lista JSON incluye solo PNG de esa carpeta.
+- `tests/run-tests.cjs`: añade validación de la cabecera y dimensiones de ICO.
+- `MANUAL_EDUCATIVO.md`: sección 15 explica los cambios, ciclo de vida, método de prueba y límites.
+- `RESUMEN_ENTREGA.md`: inventario de arquitectura, navegación, páginas, funciones, componentes, persistencia, infraestructura, resultados y pendientes académicos.
+- `tests/evidence/fase-3/INVENTARIO.md`: lista las capturas y qué requiere evidencia física.
+
+### Errores durante la auditoría y solución
+
+1. Una ejecución del runner falló antes de abrir pestaña CDP con `TypeError: fetch failed`. Se añadió `fetchWithRetry()` para el breve intervalo de inicialización. El endpoint respondió en las ejecuciones completas posteriores.
+2. El primer recorrido CDP encontró la discrepancia `isOver` al comprobar el botón FINALIZAR; se corrigió el campo de observación al indicador real `isMatchOver`. La repetición confirmó finalización con marcador.
+3. Chrome 158 no ofrece el comando `Emulation.setPageVisibilityState` esperado por CDP (`wasn't found`). Se eliminó el comando no soportado. El runner define temporalmente `document.hidden`, envía un `visibilitychange`, comprueba pausa y restaura el getter nativo. Esta es una prueba automatizada del manejador/evento, **no** una prueba de cambiar realmente a otra pestaña física.
+4. El acceso externo al dominio no resolvió DNS y el entorno carecía de `lighthouse`, `html-validate`, `vnu`, Playwright y Puppeteer locales. No se instalaron paquetes ni se inventaron reportes W3C/Lighthouse.
+
+### Pruebas ejecutadas en el estado final
+
+**Automatizadas locales:**
+
+- `node tests/run-tests.cjs`: **12/12**. Reconoce 22 HTML, comprueba 278 referencias locales, sintaxis de 10 scripts, temas, contraste representativo y favicon.
+- `node tests/space-race-unit.cjs`: **15/15**, sin cambios en los casos de motor.
+- `node tests/browser-tests.cjs`: **78/78**, Chrome Headless 158.0.8127.88 y CDP, origen efímero `http://127.0.0.1:56961` en el último resultado. Incluyó 30 combinaciones de 6 páginas × 5 anchos (360/390/768/1024/1920), seis rutas limpias locales, cambio/persistencia de tema, foco/teclado, formulario, ambos modos de Fútbol, inicio/pausa/finalización/persistencia de Fútbol y Pong, pausa por evento de visibilidad simulado, métricas persistidas de ambas interfaces AR, A-Frame/raycaster, carga AR.js/marcador, Space Race/WebGL, Overdrive, pausa, brecha, Near Miss único, controles táctiles simulados y movimiento reducido. Resultado: `consoleErrors: []`, `resourceErrors: []`.
+- Ratios calculados desde estilos computados en Chrome: texto del cuerpo 17.48:1 oscuro y 14.83:1 claro; título representativo de tarjeta Pong 14.63:1 y 16.27:1; botón Pong 8.02:1 en ambos temas. Es una muestra, no escaneo de todos los componentes.
+- El botón de formulario rechaza vacío, acepta valores sintácticamente válidos y actualiza el presupuesto. El formulario tiene `action="#"` y no existe un receptor; la llegada de consultas no se probó y el formulario no se debe describir como sistema de envío conectado.
+- Space Race registró en este Chrome **15.9 FPS** durante ventana breve, renderer `SwiftShader`, software fallback, pixel ratio 0.65, 14 draw calls y 6,894 triángulos. Es métrica del software renderer local solamente; no se degradó la escena, dada la prueba manual satisfactoria del estudiante.
+- `node --check` sobre los JS/CJS modificados y `git diff --check`: sin errores. Git mostró avisos de normalización LF/CRLF, no errores de whitespace.
+- Las rutas limpias `/`, `/blog`, `/contacto`, `/arcade`, `/ar-experiencia` y `/ar-camara` devolvieron páginas tituladas correctamente en el servidor local. No prueba el enrutamiento de producción.
+- Después de finalizar una partida automatizada, `petpixel_arcade_data` reflejó un partido y una entrada de historial de Fútbol, y un partido/una victoria de Pong. Un botón de escala incrementó `interactionCount` y escribió datos en `petpixel_ar_showroom` y `petpixel_ar_camara` (la cámara no se concedió). El motor aislado sigue probando persistencia de `petpixel_space_race_records`.
+- Las 12 pruebas estáticas, 15 de motor y 78 CDP suman **105**. Las 90 pruebas previas se conservan y se añadieron una prueba estática del ICO y 14 comprobaciones CDP. Todas las pruebas vigentes son reproducibles con los tres comandos en `RESUMEN_ENTREGA.md`. El reporte `tests/evidence/browser-test-results.json` registra 78/78 y lista capturas de esta fase bajo `tests/evidence/fase-3/`.
+
+**Verificación humana/no automatizada:**
+
+- El estudiante confirma manualmente la fluidez de Space Race 2.1 en su hardware; esta auditoría no vuelve a afirmar esa prueba como medición propia.
+- No se probó cámara AR física ni permiso real en HTTPS. Headless cargó la estructura A-Frame, marcador Hiro y controlador; no hay stream de video con cámara denegada.
+- Los eventos de pestaña oculta se simularon dentro del documento, no cambiando la pestaña de Windows. La interacción táctil fue mediante eventos CDP, no dedo/dispositivo físico.
+- No se midieron partidas de larga duración, uso de memoria sostenido, Lighthouse móvil, validación oficial W3C ni producción.
+
+### Inventario de evidencia y siguientes acciones
+
+- Capturas locales recientes: temas oscuro/claro de portada en 360/1920 y de Blog/Contacto/A-Frame/AR en 1920; Arcade, menú/partida Pong, selector/modos fútbol, showroom, interfaz AR, Space Race en menú/vuelo/brecha y vista móvil. Inventario: `tests/evidence/fase-3/INVENTARIO.md`.
+- Prioridad próxima: ejecutar W3C Nu Checker y Lighthouse móvil para los archivos locales; guardar resultados originales y resolver los errores concretos, si aparecen.
+- Después: verificación desde red accesible de DNS/HTTPS/cabeceras y consola Vercel/GitHub; prueba física de cámara/Hiro y controles; validar recepción real del formulario antes de presentar contacto como funcional.
+- No hubo commit, push, deploy, ZIP ni PDF en esta fase.
+
 
 
 

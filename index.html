@@ -8,13 +8,18 @@
         content="PetPixel - Indie Game Studio. Estudio independiente dedicado al diseño y desarrollo de videojuegos y experiencias interactivas por Juan Sebastian Peñaranda Acosta.">
     <meta name="author" content="Juan Sebastian Peñaranda Acosta">
     <title>PetPixel | Indie Game Studio - Inicio</title>
+    <script src="theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="icon" type="image/svg+xml" href="assets/imagenes/preview-futbol.svg">
 </head>
 
 <body>
+
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
     <header class="site-header">
         <div class="header-container">
@@ -33,12 +38,13 @@
                 <li><a href="arcade.html" class="nav-link">Arcade</a></li>
                 <li><a href="contacto.html" class="nav-link">Contacto</a></li>
                 <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar a tema claro" aria-pressed="false" title="Cambiar a tema claro"><span data-theme-icon aria-hidden="true">☀️</span><span class="visually-hidden" data-theme-label>Cambiar a tema claro</span></button></li>
             </ul>
         </nav>
     </header>
 
     <div class="layout-container">
-        <main class="main-content">
+        <main id="main-content" class="main-content">
 
             <section id="inicio" class="content-section card-section hero-section">
                 <h2 class="section-title">Inicio</h2>

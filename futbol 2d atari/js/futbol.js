@@ -966,6 +966,8 @@ function togglePause() {
     if (!gameState.isRunning) return;
     gameState.isPaused = !gameState.isPaused;
     btnPause.textContent = gameState.isPaused ? "REANUDAR (ESPACIO)" : "PAUSA (ESPACIO)";
+    // Dibuja una sola vez el cartel de pausa; el loop evita repintarlo cada frame.
+    if (gameState.isPaused) draw();
 }
 
 function updateScoreboardDOM() {
@@ -988,7 +990,7 @@ function gameLoop(timestamp) {
     if (deltaTime < 0) deltaTime = 0;
 
     update(deltaTime);
-    draw();
+    if (!gameState.isPaused && !gameState.isMatchOver) draw();
 
     requestAnimationFrame(gameLoop);
 }
@@ -2185,6 +2187,13 @@ window.addEventListener("blur", () => {
     }
 });
 
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden && gameState.isRunning && !gameState.isPaused) {
+        for (const code in keys) keys[code] = false;
+        togglePause();
+    }
+});
+
 function resizeCanvasView() {
     const availableWidth = stageWrapper.clientWidth;
     const availableHeight = stageWrapper.clientHeight;
@@ -2362,7 +2371,7 @@ window.FutbolGame = {
         mode: gameState.mode,
         scoreBlue: gameState.scoreBlue,
         scoreOrange: gameState.scoreOrange,
-        isOver: gameState.isOver,
+        isOver: gameState.isMatchOver,
         isPaused: gameState.isPaused
     }),
     setScore: (blue, orange) => {

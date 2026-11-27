@@ -715,3 +715,29 @@ a-scene {
   }
 }
 
+/* AR.js puede crear el canvas a 640 px aunque el viewport móvil sea menor.
+   Limita el escenario y el canvas al viewport visual; el video #arjs-video
+   conserva sus reglas originales y no se redimensiona desde esta regla. */
+@supports (width: 100svw) {
+  @media (max-width: 768px) {
+    html,
+    body {
+      width: 100svw;
+      max-width: 100svw;
+    }
+
+    a-scene {
+      width: 100svw !important;
+      max-width: 100svw;
+      height: 100svh !important;
+      overflow: hidden;
+    }
+
+    a-scene canvas.a-canvas {
+      width: 100svw !important;
+      max-width: 100svw;
+      height: 100svh !important;
+    }
+  }
+}
+

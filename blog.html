@@ -8,13 +8,18 @@
         content="PetPixel Blog - Artículos educativos y reflexivos sobre desarrollo de videojuegos, game design, arte 2D y modelado 3D.">
     <meta name="author" content="Juan Sebastian Peñaranda Acosta">
     <title>PetPixel | Blog de Desarrollo y Diseño</title>
+    <script src="theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="blog.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="icon" type="image/svg+xml" href="assets/imagenes/preview-futbol.svg">
 </head>
 
 <body>
+
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
     <header class="site-header">
         <div class="header-container">
@@ -33,6 +38,7 @@
                 <li><a href="arcade.html" class="nav-link">Arcade</a></li>
                 <li><a href="contacto.html" class="nav-link">Contacto</a></li>
                 <li><a href="blog.html" class="nav-link active" aria-current="page">Blog</a></li>
+                <li><button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar a tema claro" aria-pressed="false" title="Cambiar a tema claro"><span data-theme-icon aria-hidden="true">☀️</span><span class="visually-hidden" data-theme-label>Cambiar a tema claro</span></button></li>
             </ul>
         </nav>
     </header>
@@ -40,7 +46,7 @@
     <div class="blog-container">
         <div class="blog-layout">
 
-            <main class="main-content">
+            <main id="main-content" class="main-content">
                 <section id="articulos" class="articles-section">
                     <h2 class="section-title">Artículos Recientes</h2>
 

@@ -8,13 +8,18 @@
         content="Zona Arcade de PetPixel - Disfruta de nuestros videojuegos web interactivos: Fútbol 2D Atari con 10 personajes y Pong: Impossible con 30 trampas absurdas.">
     <meta name="author" content="Juan Sebastian Peñaranda Acosta">
     <title>PetPixel | Zona Arcade & Videojuegos</title>
+    <script src="theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="icon" type="image/svg+xml" href="assets/imagenes/preview-futbol.svg">
 </head>
 
 <body>
+
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
     <header class="site-header">
         <div class="header-container">
@@ -33,12 +38,13 @@
                 <li><a href="arcade.html" class="nav-link active" aria-current="page">Arcade</a></li>
                 <li><a href="contacto.html" class="nav-link">Contacto</a></li>
                 <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar a tema claro" aria-pressed="false" title="Cambiar a tema claro"><span data-theme-icon aria-hidden="true">☀️</span><span class="visually-hidden" data-theme-label>Cambiar a tema claro</span></button></li>
             </ul>
         </nav>
     </header>
 
     <div class="layout-container">
-        <main class="main-content">
+        <main id="main-content" class="main-content">
 
             <!-- 1. Perfil del Jugador e Identidad Local -->
             <section id="perfil-jugador" class="player-profile-card">
@@ -154,6 +160,35 @@
                         </div>
                     </article>
 
+                    <!-- TARJETA 3: SPACE RACE OVERDRIVE -->
+                    <article class="arcade-game-card card-space-race">
+                        <div class="arcade-preview-wrap">
+                            <img src="assets/imagenes/preview-space-race.svg" alt="Avión futurista de Space Race volando hacia una brecha luminosa" class="arcade-preview-img" loading="lazy">
+                            <div class="arcade-preview-overlay">
+                                <span class="arcade-tag tag-cyan">3D WebGL</span>
+                                <span class="arcade-tag tag-gold">Overdrive</span>
+                            </div>
+                        </div>
+                        <div class="arcade-card-content">
+                            <div class="arcade-tags">
+                                <span class="arcade-tag tag-cyan">Three.js</span>
+                                <span class="arcade-tag">Vuelo endless</span>
+                                <span class="arcade-tag">Teclado / táctil</span>
+                            </div>
+                            <h3 class="arcade-title">Space Race: Overdrive</h3>
+                            <p class="arcade-desc">Pilota un avión espacial tridimensional por los cielos morados de Drakaria. Esquiva los escombros, gestiona la integridad de la nave y activa Overdrive para alcanzar la BLM.</p>
+                            <ul class="arcade-feature-list">
+                                <li>Vuelo libre lateral y vertical, velocidad creciente y obstáculos con rutas transitables.</li>
+                                <li>Overdrive con energía, campo de visión dinámico y estelas configurables.</li>
+                                <li>Brechas dimensionales con transición visual y recompensa de velocidad.</li>
+                            </ul>
+                            <div class="arcade-card-actions">
+                                <a href="juegos/space-race.html" class="btn btn-primary">▶ Jugar Space Race</a>
+                                <a href="juegos/space-race.html#flight-view" class="btn btn-secondary">Ver vuelo 3D</a>
+                            </div>
+                        </div>
+                    </article>
+
                 </div>
             </section>
 
@@ -218,6 +253,15 @@
                         <div class="stat-metric-meta" id="stat-pong-cheats-meta">
                             Base de datos desbloqueada
                         </div>
+                    </div>
+
+                    <div class="stat-metric-card card-metric-space-race">
+                        <div class="stat-metric-header">
+                            <span class="stat-metric-label">Space Race: Overdrive</span>
+                            <span class="stat-metric-icon" aria-hidden="true">✦</span>
+                        </div>
+                        <div class="stat-metric-val" id="stat-space-race-score">0 pts</div>
+                        <div class="stat-metric-meta" id="stat-space-race-meta">Sin vuelos guardados</div>
                     </div>
 
                 </div>
@@ -298,6 +342,7 @@
 
     <!-- Biblioteca de Almacenamiento Central y Controlador de UI -->
     <script src="storage.js"></script>
+    <script src="juegos/space-race/persistence.js"></script>
     <script>
         (function() {
             'use strict';
@@ -473,10 +518,10 @@
             <aside class="sidebar-aside card-section">
                 <h3 class="subsection-title">Laboratorio de Game Design en PetPixel</h3>
                 <blockquote class="quote-box">
-                    <p>"Nuestros juegos son prototipos 100% nativos para la web: sin dependencias pesadas, ejecutándose a 60 cuadros por segundo y diseñados para priorizar la diversión inmediata y la solidez mecánica."</p>
+                    <p>"Nuestros juegos son experiencias web con tecnologías adecuadas a cada idea, diseñadas para priorizar la diversión inmediata y la solidez mecánica."</p>
                 </blockquote>
                 <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.95rem;">
-                    Ambos proyectos funcionan de forma aislada e independiente, garantizando que el ciclo de actualización de físicas, eventos de teclado y motores de audio no interfieran con la navegación del portafolio.
+                    Las experiencias funcionan de forma aislada e independiente, garantizando que sus ciclos de actualización, eventos de control y motores gráficos no interfieran con la navegación del portafolio.
                 </p>
             </aside>
 
@@ -487,6 +532,19 @@
         <p>PetPixel — Indie Game Studio</p>
         <p>&copy; 2026 Juan Sebastian Peñaranda Acosta. Todos los derechos reservados.</p>
     </footer>
+
+    <script>
+        (function () {
+            const metrics = document.querySelector('#stat-space-race-score');
+            const meta = document.querySelector('#stat-space-race-meta');
+            if (!metrics || !meta || !window.SpaceRacePersistence) return;
+            const records = window.SpaceRacePersistence.read();
+            metrics.textContent = `${records.bestScore.toLocaleString('es-CO')} pts`;
+            meta.textContent = records.history.length
+                ? `${records.history.length} vuelos · ${records.maxSpeed.toFixed(0)} km/h · ${records.maxDistance.toFixed(0)} m`
+                : 'Sin vuelos guardados';
+        })();
+    </script>
 
 </body>
 

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Space Race: Overdrive, un juego arcade tridimensional de velocidad, vuelo y brechas dimensionales de PetPixel.">
+  <meta name="theme-color" content="#080b1c">
+  <title>Space Race: Overdrive | PetPixel Arcade</title>
+  <script src="../theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="space-race/space-race.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/imagenes/preview-pong.svg">
+  <script src="space-race/engine.js"></script>
+  <script src="space-race/persistence.js"></script>
+</head>
+<body class="space-race-page">
+  <a class="skip-link" href="#flight-view">Saltar al juego</a>
+  <main class="sr-shell" id="main-content">
+    <header class="sr-topbar">
+      <a class="sr-brand" href="../arcade.html"><span class="sr-brand-mark" aria-hidden="true">✦</span> PETPIXEL / SPACE RACE</a>
+      <div class="sr-top-actions">
+        <a class="sr-back" href="../arcade.html">← Arcade</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar a tema claro" aria-pressed="false" title="Cambiar a tema claro"><span data-theme-icon aria-hidden="true">☀️</span><span class="visually-hidden" data-theme-label>Cambiar a tema claro</span></button>
+      </div>
+    </header>
+
+    <section class="sr-game-frame" aria-label="Juego Space Race: Overdrive">
+      <div id="flight-view" aria-hidden="true"></div>
+      <div class="sr-hud" aria-live="off">
+        <div class="sr-hud-top">
+          <div class="sr-hud-cluster" aria-label="Estadísticas de vuelo">
+            <div class="sr-stat is-speed"><span class="sr-stat-label">Velocidad</span><strong id="hud-speed">18 km/h</strong></div>
+            <div class="sr-stat"><span class="sr-stat-label">Récord</span><strong id="hud-max-speed">18 km/h</strong></div>
+            <div class="sr-stat"><span class="sr-stat-label">Distancia</span><strong id="hud-distance">0 m</strong></div>
+            <div class="sr-stat"><span class="sr-stat-label">Puntos</span><strong id="hud-score">0</strong></div>
+            <div class="sr-stat sr-stat-combo"><span class="sr-stat-label">Combo</span><strong id="hud-combo">×1.00</strong></div>
+          </div>
+          <button type="button" id="pause-game" class="sr-pause" aria-label="Pausar la partida" title="Pausar (Escape)">Ⅱ</button>
+        </div>
+        <div class="sr-hud-bottom">
+          <div class="sr-bottom-left">
+            <div class="sr-gauge"><span class="sr-gauge-label">Integridad · <b id="hud-integrity">3 / 3</b></span><div class="sr-gauge-track" role="progressbar" aria-label="Integridad del avión" aria-valuemin="0" aria-valuemax="3"><div id="integrity-fill" class="sr-gauge-fill"></div></div></div>
+            <div class="sr-gauge"><span class="sr-gauge-label">Overdrive · <b id="hud-energy">100%</b></span><div class="sr-gauge-track" role="progressbar" aria-label="Energía Overdrive" aria-valuemin="0" aria-valuemax="100"><div id="energy-fill" class="sr-gauge-fill"></div></div></div>
+          </div>
+          <strong class="sr-stage" id="hud-stage" data-stage="drakaria">Drakaria</strong>
+        </div>
+      </div>
+      <div id="event-toast" class="sr-toast" role="status" aria-live="polite"></div>
+      <div id="game-overlay" class="sr-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" aria-describedby="overlay-copy">
+        <div class="sr-dialog">
+          <span class="sr-dialog-kicker">Vuelo de persecución · BLM</span>
+          <h1 id="overlay-title">SPACE RACE: OVERDRIVE</h1>
+          <p id="overlay-copy">Persigue la BLM a través de Drakaria. Esquiva los escombros, administra la energía y atraviesa brechas dimensionales para acelerar.</p>
+          <button type="button" id="overlay-action" class="sr-primary-action">Iniciar vuelo</button>
+        </div>
+      </div>
+      <div id="webgl-error" class="sr-error" role="alert" hidden><h2>Tu navegador no pudo iniciar WebGL</h2><p>Actualiza el navegador o habilita la aceleración gráfica para jugar esta experiencia 3D.</p></div>
+    </section>
+
+    <section class="sr-controls" aria-label="Controles y accesibilidad">
+      <p><strong>Vuelo:</strong> <kbd>W</kbd>/<kbd>S</kbd> vertical · <kbd>A</kbd>/<kbd>D</kbd> lateral · <kbd>Shift</kbd> Overdrive · <kbd>Espacio</kbd> frenar · <kbd>Esc</kbd> pausa.</p>
+      <div class="sr-touch" aria-label="Controles táctiles de dirección">
+        <button type="button" data-control="up" aria-label="Subir">▲</button>
+        <button type="button" data-control="left" aria-label="Mover a la izquierda">◀</button>
+        <button type="button" data-control="down" aria-label="Bajar">▼</button>
+        <button type="button" data-control="right" aria-label="Mover a la derecha">▶</button>
+      </div>
+      <div class="sr-touch-extra" aria-label="Controles táctiles de velocidad">
+        <button type="button" data-control="overdrive" aria-label="Activar Overdrive">⚡ OVERDRIVE</button>
+        <button type="button" data-control="brake" aria-label="Frenar">FRENAR</button>
+      </div>
+      <div class="sr-settings">
+        <label><input id="reduced-motion" type="checkbox"> Reducir efectos de movimiento</label>
+        <label><input id="camera-shake" type="checkbox"> Vibración suave</label>
+      </div>
+    </section>
+  </main>
+  <p class="sr-help">Juego 3D independiente. Los récords se guardan en este dispositivo. <a href="../arcade.html">Volver a PetPixel Arcade</a>.</p>
+  <script type="module" src="space-race/app.mjs"></script>
+</body>
+</html>

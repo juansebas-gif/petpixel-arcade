@@ -2135,7 +2135,7 @@
 
   // --- MOTOR DE RENDERIZADO VISUAL PROFESIONAL (SECCIONES 44-63) ---
   function render() {
-    if (currentScreen !== 'game') return;
+    if (currentScreen !== 'game' || isPaused || gameState === 'menu' || gameState === 'gameover') return;
 
     ctx.save();
     ctx.fillStyle = '#080810';
@@ -2525,6 +2525,13 @@
 
   window.addEventListener('blur', () => {
     keys.w = keys.s = keys.ArrowUp = keys.ArrowDown = false;
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden || currentScreen !== 'game' || isPaused) return;
+    keys.w = keys.s = keys.ArrowUp = keys.ArrowDown = false;
+    isPaused = true;
+    document.getElementById('pause-modal').classList.remove('hidden');
   });
 
   // GESTORES DE BOTONES UI

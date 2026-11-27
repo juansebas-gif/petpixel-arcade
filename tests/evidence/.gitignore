@@ -1,0 +1,10 @@
+# Conserva capturas de repeticiones anteriores solo en el equipo local.
+/portada-*.png
+/space-race-*.png
+/fase-3/space-race-*.png
+
+# Publica las cuatro capturas representativas de la ejecución CDP más reciente.
+!/fase-3/space-race-menu.png
+!/fase-3/space-race-flight.png
+!/fase-3/space-race-breach.png
+!/fase-3/space-race-mobile-flight.png

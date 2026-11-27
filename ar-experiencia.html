@@ -8,6 +8,7 @@
         content="Showroom 3D interactivo de PetPixel Indie Game Studio desarrollado con A-Frame 1.5.0, manipulación del DOM y persistencia en LocalStorage.">
     <meta name="author" content="Juan Sebastian Peñaranda Acosta">
     <title>PetPixel | Showroom 3D Interactivo (A-Frame)</title>
+    <script src="theme.js"></script>
     
     <!-- Fuentes Web -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +17,8 @@
     
     <!-- Estilos de la Experiencia 3D y HUD 2D -->
     <link rel="stylesheet" href="css/ar-experiencia.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="icon" type="image/svg+xml" href="assets/imagenes/preview-futbol.svg">
 
     <!-- Librería A-Frame 1.5.0 -->
     <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
@@ -26,10 +29,12 @@
 
 <body>
 
+    <a class="skip-link" href="#main-content">Saltar a la escena 3D</a>
+
     <!-- ====================================================================
          ESCENA TRIDIMENSIONAL A-FRAME
          ==================================================================== -->
-    <a-scene 
+    <a-scene id="main-content" role="main" aria-label="Escena tridimensional interactiva" tabindex="0"
         cursor="rayOrigin: mouse" 
         raycaster="objects: .clickable"
         renderer="antialias: true; colorManagement: true; alpha: true;"
@@ -154,6 +159,7 @@
                 <a href="arcade.html" class="btn-back" title="Regresar a la Zona Arcade">
                     ← Volver al Arcade
                 </a>
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar a tema claro" aria-pressed="false" title="Cambiar a tema claro"><span data-theme-icon aria-hidden="true">☀️</span><span class="visually-hidden" data-theme-label>Cambiar a tema claro</span></button>
             </nav>
         </header>
 

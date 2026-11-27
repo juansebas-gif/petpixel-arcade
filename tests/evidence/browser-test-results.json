@@ -1,0 +1,438 @@
+{
+  "testedAt": "2026-11-27T17:23:47.972Z",
+  "browser": "Chrome/158.0.8127.88",
+  "localOrigin": "http://127.0.0.1:51344",
+  "viewportWidths": [
+    360,
+    390,
+    768,
+    1024,
+    1920
+  ],
+  "screenshots": [
+    "fase-3\\ar-camara-dark-1920.png",
+    "fase-3\\ar-camara-light-1920.png",
+    "fase-3\\ar-experiencia-dark-1920.png",
+    "fase-3\\ar-experiencia-light-1920.png",
+    "fase-3\\arcade.png",
+    "fase-3\\blog-dark-1920.png",
+    "fase-3\\blog-light-1920.png",
+    "fase-3\\contacto-dark-1920.png",
+    "fase-3\\contacto-light-1920.png",
+    "fase-3\\futbol-dos-jugadores.png",
+    "fase-3\\futbol-menu.png",
+    "fase-3\\futbol-vs-ia.png",
+    "fase-3\\interfaz-ar-camara.png",
+    "fase-3\\pong-menu.png",
+    "fase-3\\pong-partida.png",
+    "fase-3\\portada-dark-1920.png",
+    "fase-3\\portada-dark-360.png",
+    "fase-3\\portada-light-1920.png",
+    "fase-3\\portada-light-360.png",
+    "fase-3\\showroom-aframe.png",
+    "fase-3\\space-race-breach.png",
+    "fase-3\\space-race-flight.png",
+    "fase-3\\space-race-menu.png",
+    "fase-3\\space-race-mobile-flight.png"
+  ],
+  "passed": 78,
+  "failed": 0,
+  "outcomes": [
+    {
+      "name": "Chrome real cargó la portada local",
+      "status": "PASS",
+      "detail": "Chrome/158.0.8127.88; http://127.0.0.1:51344"
+    },
+    {
+      "name": "favicon.ico se sirve desde el origen local",
+      "status": "PASS",
+      "detail": "{\"status\":200,\"type\":\"image/x-icon\",\"bytes\":1150}"
+    },
+    {
+      "name": "Tema oscuro predeterminado",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Alternancia oscura a clara y guardado",
+      "status": "PASS",
+      "detail": "{\"theme\":\"light\",\"stored\":\"light\",\"pressed\":\"true\",\"label\":\"Cambiar a tema oscuro\"}"
+    },
+    {
+      "name": "Persistencia después de recargar",
+      "status": "PASS",
+      "detail": "light"
+    },
+    {
+      "name": "Persistencia al navegar entre páginas",
+      "status": "PASS",
+      "detail": "/blog.html: light"
+    },
+    {
+      "name": "Alternancia con teclado y foco visible",
+      "status": "PASS",
+      "detail": "{\"focusStyle\":{\"focused\":true,\"visible\":true,\"outline\":\"solid\",\"width\":\"3px\"},\"keyboardTheme\":\"dark\"}"
+    },
+    {
+      "name": "Sin desbordamiento portada dark 360px",
+      "status": "PASS",
+      "detail": "{\"viewport\":360,\"document\":360,\"body\":360}"
+    },
+    {
+      "name": "Sin desbordamiento portada light 360px",
+      "status": "PASS",
+      "detail": "{\"viewport\":360,\"document\":360,\"body\":360}"
+    },
+    {
+      "name": "Sin desbordamiento portada dark 1920px",
+      "status": "PASS",
+      "detail": "{\"viewport\":1920,\"document\":1905,\"body\":1905}"
+    },
+    {
+      "name": "Sin desbordamiento portada light 1920px",
+      "status": "PASS",
+      "detail": "{\"viewport\":1920,\"document\":1905,\"body\":1905}"
+    },
+    {
+      "name": "Responsive /index.html 360px",
+      "status": "PASS",
+      "detail": "{\"width\":360,\"screen\":360,\"visualViewport\":360,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":360,\"body\":360,\"themeButton\":true,\"main\":true,\"offenders\":[]}"
+    },
+    {
+      "name": "Responsive /blog.html 360px",
+      "status": "PASS",
+      "detail": "{\"width\":360,\"screen\":360,\"visualViewport\":360,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":360,\"body\":360,\"themeButton\":true,\"main\":true,\"offenders\":[]}"
+    },
+    {
+      "name": "Responsive /contacto.html 360px",
+      "status": "PASS",
+      "detail": "{\"width\":360,\"screen\":360,\"visualViewport\":360,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":360,\"body\":360,\"themeButton\":true,\"main\":true,\"offenders\":[]}"
+    },
+    {
+      "name": "Responsive /arcade.html 360px",
+      "status": "PASS",
+      "detail": "{\"width\":360,\"screen\":360,\"visualViewport\":360,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":360,\"body\":360,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"TABLE\",\"id\":\"table-history-futbol\",\"classes\":\"arcade-table\",\"left\":62,\"right\":887,\"width\":825},{\"tag\":\"THEAD\",\"id\":\"\",\"classes\":\"\",\"left\":62,\"right\":887,\"width\":825},{\"tag\":\"TR\",\"id\":\"\",\"classes\":\"\",\"left\":62,\"right\":887,\"width\":825},{\"tag\":\"TH\",\"id\":\"\",\"classes\":\"\",\"left\":266,\"right\":418,\"width\":152},{\"tag\":\"TH\",\"id\":\"\",\"classes\":\"\",\"left\":418,\"right\":528,\"width\":109},{\"tag\":\"TH\",\"id\":\"\",\"classes\":\"\",\"left\":528,\"right\":674,\"width\":146},{\"tag\":\"TH\",\"id\":\"\",\"classes\":\"\",\"left\":674,\"right\":784,\"width\":110},{\"tag\":\"TH\",\"id\":\"\",\"classes\":\"\",\"left\":784,\"right\":887,\"width\":103}]}"
+    },
+    {
+      "name": "Responsive /ar-experiencia.html 360px",
+      "status": "PASS",
+      "detail": "{\"width\":360,\"screen\":360,\"visualViewport\":360,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"scene\":360,\"canvas\":360,\"document\":360,\"body\":360,\"themeButton\":true,\"main\":true,\"offenders\":[]}"
+    },
+    {
+      "name": "Responsive /ar-camara.html 360px",
+      "status": "PASS",
+      "detail": "{\"width\":360,\"screen\":360,\"visualViewport\":360,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"scene\":360,\"canvas\":360,\"document\":360,\"body\":360,\"themeButton\":true,\"main\":true,\"offenders\":[]}"
+    },
+    {
+      "name": "Responsive /index.html 390px",
+      "status": "PASS",
+      "detail": "{\"width\":390,\"screen\":390,\"visualViewport\":390,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":390,\"body\":390,\"themeButton\":true,\"main\":true,\"offenders\":[]}"
+    },
+    {
+      "name": "Responsive /blog.html 390px",
+      "status": "PASS",
+      "detail": "{\"width\":390,\"screen\":390,\"visualViewport\":390,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":390,\"body\":390,\"themeButton\":true,\"main\":true,\"offenders\":[]}"
+    },
+    {
+      "name": "Responsive /contacto.html 390px",
+      "status": "PASS",
+      "detail": "{\"width\":390,\"screen\":390,\"visualViewport\":390,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":390,\"body\":390,\"themeButton\":true,\"main\":true,\"offenders\":[]}"
+    },
+    {
+      "name": "Responsive /arcade.html 390px",
+      "status": "PASS",
+      "detail": "{\"width\":390,\"screen\":390,\"visualViewport\":390,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":390,\"body\":390,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"TABLE\",\"id\":\"table-history-futbol\",\"classes\":\"arcade-table\",\"left\":62,\"right\":887,\"width\":825},{\"tag\":\"THEAD\",\"id\":\"\",\"classes\":\"\",\"left\":62,\"right\":887,\"width\":825},{\"tag\":\"TR\",\"id\":\"\",\"classes\":\"\",\"left\":62,\"right\":887,\"width\":825},{\"tag\":\"TH\",\"id\":\"\",\"classes\":\"\",\"left\":266,\"right\":418,\"width\":152},{\"tag\":\"TH\",\"id\":\"\",\"classes\":\"\",\"left\":418,\"right\":528,\"width\":109},{\"tag\":\"TH\",\"id\":\"\",\"classes\":\"\",\"left\":528,\"right\":674,\"width\":146},{\"tag\":\"TH\",\"id\":\"\",\"classes\":\"\",\"left\":674,\"right\":784,\"width\":110},{\"tag\":\"TH\",\"id\":\"\",\"classes\":\"\",\"left\":784,\"right\":887,\"width\":103}]}"
+    },
+    {
+      "name": "Responsive /ar-experiencia.html 390px",
+      "status": "PASS",
+      "detail": "{\"width\":390,\"screen\":390,\"visualViewport\":390,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"scene\":390,\"canvas\":390,\"document\":390,\"body\":390,\"themeButton\":true,\"main\":true,\"offenders\":[]}"
+    },
+    {
+      "name": "Responsive /ar-camara.html 390px",
+      "status": "PASS",
+      "detail": "{\"width\":390,\"screen\":390,\"visualViewport\":390,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"scene\":390,\"canvas\":390,\"document\":390,\"body\":390,\"themeButton\":true,\"main\":true,\"offenders\":[]}"
+    },
+    {
+      "name": "Responsive /index.html 768px",
+      "status": "PASS",
+      "detail": "{\"width\":768,\"screen\":768,\"visualViewport\":768,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":768,\"body\":768,\"themeButton\":true,\"main\":true,\"offenders\":[]}"
+    },
+    {
+      "name": "Responsive /blog.html 768px",
+      "status": "PASS",
+      "detail": "{\"width\":768,\"screen\":768,\"visualViewport\":768,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":768,\"body\":768,\"themeButton\":true,\"main\":true,\"offenders\":[]}"
+    },
+    {
+      "name": "Responsive /contacto.html 768px",
+      "status": "PASS",
+      "detail": "{\"width\":768,\"screen\":768,\"visualViewport\":768,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":768,\"body\":768,\"themeButton\":true,\"main\":true,\"offenders\":[]}"
+    },
+    {
+      "name": "Responsive /arcade.html 768px",
+      "status": "PASS",
+      "detail": "{\"width\":768,\"screen\":768,\"visualViewport\":768,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":768,\"body\":768,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"TABLE\",\"id\":\"table-history-futbol\",\"classes\":\"arcade-table\",\"left\":62,\"right\":887,\"width\":825},{\"tag\":\"THEAD\",\"id\":\"\",\"classes\":\"\",\"left\":62,\"right\":887,\"width\":825},{\"tag\":\"TR\",\"id\":\"\",\"classes\":\"\",\"left\":62,\"right\":887,\"width\":825},{\"tag\":\"TH\",\"id\":\"\",\"classes\":\"\",\"left\":674,\"right\":784,\"width\":110},{\"tag\":\"TH\",\"id\":\"\",\"classes\":\"\",\"left\":784,\"right\":887,\"width\":103},{\"tag\":\"TBODY\",\"id\":\"history-tbody\",\"classes\":\"\",\"left\":62,\"right\":887,\"width\":825}]}"
+    },
+    {
+      "name": "Responsive /ar-experiencia.html 768px",
+      "status": "PASS",
+      "detail": "{\"width\":768,\"screen\":768,\"visualViewport\":768,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"scene\":768,\"canvas\":768,\"document\":768,\"body\":768,\"themeButton\":true,\"main\":true,\"offenders\":[]}"
+    },
+    {
+      "name": "Responsive /ar-camara.html 768px",
+      "status": "PASS",
+      "detail": "{\"width\":768,\"screen\":768,\"visualViewport\":768,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"scene\":768,\"canvas\":768,\"document\":768,\"body\":768,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"A-SCENE\",\"id\":\"main-content\",\"classes\":\"\",\"left\":64,\"right\":832,\"width\":768},{\"tag\":\"CANVAS\",\"id\":\"\",\"classes\":\"a-canvas\",\"left\":64,\"right\":832,\"width\":768}]}"
+    },
+    {
+      "name": "Responsive /index.html 1024px",
+      "status": "PASS",
+      "detail": "{\"width\":1024,\"screen\":800,\"visualViewport\":1009,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":1009,\"body\":1009,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"HEADER\",\"id\":\"\",\"classes\":\"site-header\",\"left\":0,\"right\":1009,\"width\":1009},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"header-container\",\"left\":24,\"right\":985,\"width\":961},{\"tag\":\"P\",\"id\":\"\",\"classes\":\"author-tagline\",\"left\":105,\"right\":905,\"width\":800},{\"tag\":\"NAV\",\"id\":\"\",\"classes\":\"main-nav\",\"left\":24,\"right\":985,\"width\":961},{\"tag\":\"UL\",\"id\":\"\",\"classes\":\"nav-list\",\"left\":24,\"right\":985,\"width\":961},{\"tag\":\"LI\",\"id\":\"\",\"classes\":\"\",\"left\":750,\"right\":854,\"width\":104},{\"tag\":\"A\",\"id\":\"\",\"classes\":\"nav-link\",\"left\":750,\"right\":854,\"width\":104},{\"tag\":\"LI\",\"id\":\"\",\"classes\":\"\",\"left\":861,\"right\":930,\"width\":70}]}"
+    },
+    {
+      "name": "Responsive /blog.html 1024px",
+      "status": "PASS",
+      "detail": "{\"width\":1024,\"screen\":800,\"visualViewport\":1009,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":1009,\"body\":1009,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"HEADER\",\"id\":\"\",\"classes\":\"site-header\",\"left\":0,\"right\":1009,\"width\":1009},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"header-container\",\"left\":24,\"right\":985,\"width\":961},{\"tag\":\"NAV\",\"id\":\"\",\"classes\":\"main-nav\",\"left\":24,\"right\":985,\"width\":961},{\"tag\":\"UL\",\"id\":\"\",\"classes\":\"nav-list\",\"left\":24,\"right\":985,\"width\":961},{\"tag\":\"LI\",\"id\":\"\",\"classes\":\"\",\"left\":799,\"right\":962,\"width\":163},{\"tag\":\"A\",\"id\":\"\",\"classes\":\"nav-link\",\"left\":799,\"right\":962,\"width\":163},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"blog-container\",\"left\":0,\"right\":1009,\"width\":1009},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"blog-layout\",\"left\":24,\"right\":985,\"width\":961}]}"
+    },
+    {
+      "name": "Responsive /contacto.html 1024px",
+      "status": "PASS",
+      "detail": "{\"width\":1024,\"screen\":800,\"visualViewport\":1009,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":1009,\"body\":1009,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"HEADER\",\"id\":\"\",\"classes\":\"site-header\",\"left\":0,\"right\":1009,\"width\":1009},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"header-container\",\"left\":24,\"right\":985,\"width\":961},{\"tag\":\"P\",\"id\":\"\",\"classes\":\"author-tagline\",\"left\":105,\"right\":905,\"width\":800},{\"tag\":\"NAV\",\"id\":\"\",\"classes\":\"main-nav\",\"left\":24,\"right\":985,\"width\":961},{\"tag\":\"UL\",\"id\":\"\",\"classes\":\"nav-list\",\"left\":24,\"right\":985,\"width\":961},{\"tag\":\"LI\",\"id\":\"\",\"classes\":\"\",\"left\":762,\"right\":867,\"width\":105},{\"tag\":\"A\",\"id\":\"\",\"classes\":\"nav-link active\",\"left\":762,\"right\":867,\"width\":105},{\"tag\":\"LI\",\"id\":\"\",\"classes\":\"\",\"left\":874,\"right\":943,\"width\":70}]}"
+    },
+    {
+      "name": "Responsive /arcade.html 1024px",
+      "status": "PASS",
+      "detail": "{\"width\":1024,\"screen\":800,\"visualViewport\":1009,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":1009,\"body\":1009,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"HEADER\",\"id\":\"\",\"classes\":\"site-header\",\"left\":0,\"right\":1009,\"width\":1009},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"header-container\",\"left\":24,\"right\":985,\"width\":961},{\"tag\":\"P\",\"id\":\"\",\"classes\":\"author-tagline\",\"left\":105,\"right\":905,\"width\":800},{\"tag\":\"NAV\",\"id\":\"\",\"classes\":\"main-nav\",\"left\":24,\"right\":985,\"width\":961},{\"tag\":\"UL\",\"id\":\"\",\"classes\":\"nav-list\",\"left\":24,\"right\":985,\"width\":961},{\"tag\":\"LI\",\"id\":\"\",\"classes\":\"\",\"left\":750,\"right\":854,\"width\":104},{\"tag\":\"A\",\"id\":\"\",\"classes\":\"nav-link\",\"left\":750,\"right\":854,\"width\":104},{\"tag\":\"LI\",\"id\":\"\",\"classes\":\"\",\"left\":861,\"right\":930,\"width\":70}]}"
+    },
+    {
+      "name": "Responsive /ar-experiencia.html 1024px",
+      "status": "PASS",
+      "detail": "{\"width\":1024,\"screen\":800,\"visualViewport\":1024,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"scene\":1024,\"canvas\":1024,\"document\":1024,\"body\":1024,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"A-SCENE\",\"id\":\"main-content\",\"classes\":\"\",\"left\":0,\"right\":1024,\"width\":1024},{\"tag\":\"CANVAS\",\"id\":\"\",\"classes\":\"a-canvas a-grab-cursor a-mouse-cursor-hover\",\"left\":0,\"right\":1024,\"width\":1024},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"hud-overlay\",\"left\":0,\"right\":1024,\"width\":1024},{\"tag\":\"HEADER\",\"id\":\"\",\"classes\":\"hud-topbar\",\"left\":19,\"right\":1005,\"width\":986},{\"tag\":\"NAV\",\"id\":\"\",\"classes\":\"\",\"left\":614,\"right\":1005,\"width\":390},{\"tag\":\"A\",\"id\":\"\",\"classes\":\"btn-back\",\"left\":798,\"right\":947,\"width\":149},{\"tag\":\"BUTTON\",\"id\":\"\",\"classes\":\"theme-toggle\",\"left\":957,\"right\":1005,\"width\":48},{\"tag\":\"SPAN\",\"id\":\"\",\"classes\":\"\",\"left\":968,\"right\":993,\"width\":25}]}"
+    },
+    {
+      "name": "Responsive /ar-camara.html 1024px",
+      "status": "PASS",
+      "detail": "{\"width\":1024,\"screen\":800,\"visualViewport\":1024,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"scene\":1024,\"canvas\":1024,\"document\":1024,\"body\":1024,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"A-SCENE\",\"id\":\"main-content\",\"classes\":\"\",\"left\":0,\"right\":1024,\"width\":1024},{\"tag\":\"CANVAS\",\"id\":\"\",\"classes\":\"a-canvas\",\"left\":0,\"right\":1024,\"width\":1024},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"a-enter-vr\",\"left\":-5,\"right\":1019,\"width\":1024},{\"tag\":\"BUTTON\",\"id\":\"\",\"classes\":\"a-enter-vr-button\",\"left\":961,\"right\":1019,\"width\":58},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"hud-overlay\",\"left\":0,\"right\":1024,\"width\":1024},{\"tag\":\"HEADER\",\"id\":\"\",\"classes\":\"hud-topbar\",\"left\":16,\"right\":1008,\"width\":992},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"hud-topbar-actions\",\"left\":680,\"right\":1008,\"width\":328},{\"tag\":\"BUTTON\",\"id\":\"btn-open-marker-modal\",\"classes\":\"btn-topbar btn-marker-help\",\"left\":680,\"right\":816,\"width\":136}]}"
+    },
+    {
+      "name": "Responsive /index.html 1920px",
+      "status": "PASS",
+      "detail": "{\"width\":1920,\"screen\":800,\"visualViewport\":1905,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":1905,\"body\":1905,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"HEADER\",\"id\":\"\",\"classes\":\"site-header\",\"left\":0,\"right\":1905,\"width\":1905},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"header-container\",\"left\":403,\"right\":1503,\"width\":1100},{\"tag\":\"H1\",\"id\":\"\",\"classes\":\"author-name\",\"left\":789,\"right\":1116,\"width\":326},{\"tag\":\"A\",\"id\":\"\",\"classes\":\"brand-link\",\"left\":857,\"right\":1116,\"width\":258},{\"tag\":\"P\",\"id\":\"\",\"classes\":\"author-tagline\",\"left\":553,\"right\":1353,\"width\":800},{\"tag\":\"NAV\",\"id\":\"\",\"classes\":\"main-nav\",\"left\":403,\"right\":1503,\"width\":1100},{\"tag\":\"UL\",\"id\":\"\",\"classes\":\"nav-list\",\"left\":403,\"right\":1503,\"width\":1100},{\"tag\":\"LI\",\"id\":\"\",\"classes\":\"\",\"left\":747,\"right\":869,\"width\":123}]}"
+    },
+    {
+      "name": "Responsive /blog.html 1920px",
+      "status": "PASS",
+      "detail": "{\"width\":1920,\"screen\":800,\"visualViewport\":1905,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":1905,\"body\":1905,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"HEADER\",\"id\":\"\",\"classes\":\"site-header\",\"left\":0,\"right\":1905,\"width\":1905},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"header-container\",\"left\":403,\"right\":1503,\"width\":1100},{\"tag\":\"H1\",\"id\":\"\",\"classes\":\"blog-title\",\"left\":751,\"right\":1154,\"width\":403},{\"tag\":\"A\",\"id\":\"\",\"classes\":\"brand-link\",\"left\":807,\"right\":1154,\"width\":347},{\"tag\":\"P\",\"id\":\"\",\"classes\":\"blog-tagline\",\"left\":769,\"right\":1136,\"width\":367},{\"tag\":\"NAV\",\"id\":\"\",\"classes\":\"main-nav\",\"left\":403,\"right\":1503,\"width\":1100},{\"tag\":\"UL\",\"id\":\"\",\"classes\":\"nav-list\",\"left\":403,\"right\":1503,\"width\":1100},{\"tag\":\"LI\",\"id\":\"\",\"classes\":\"\",\"left\":676,\"right\":840,\"width\":164}]}"
+    },
+    {
+      "name": "Responsive /contacto.html 1920px",
+      "status": "PASS",
+      "detail": "{\"width\":1920,\"screen\":800,\"visualViewport\":1905,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":1905,\"body\":1905,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"HEADER\",\"id\":\"\",\"classes\":\"site-header\",\"left\":0,\"right\":1905,\"width\":1905},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"header-container\",\"left\":403,\"right\":1503,\"width\":1100},{\"tag\":\"H1\",\"id\":\"\",\"classes\":\"author-name\",\"left\":789,\"right\":1116,\"width\":326},{\"tag\":\"A\",\"id\":\"\",\"classes\":\"brand-link\",\"left\":857,\"right\":1116,\"width\":258},{\"tag\":\"P\",\"id\":\"\",\"classes\":\"author-tagline\",\"left\":553,\"right\":1353,\"width\":800},{\"tag\":\"NAV\",\"id\":\"\",\"classes\":\"main-nav\",\"left\":403,\"right\":1503,\"width\":1100},{\"tag\":\"UL\",\"id\":\"\",\"classes\":\"nav-list\",\"left\":403,\"right\":1503,\"width\":1100},{\"tag\":\"LI\",\"id\":\"\",\"classes\":\"\",\"left\":765,\"right\":881,\"width\":116}]}"
+    },
+    {
+      "name": "Responsive /arcade.html 1920px",
+      "status": "PASS",
+      "detail": "{\"width\":1920,\"screen\":800,\"visualViewport\":1905,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"document\":1905,\"body\":1905,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"HEADER\",\"id\":\"\",\"classes\":\"site-header\",\"left\":0,\"right\":1905,\"width\":1905},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"header-container\",\"left\":403,\"right\":1503,\"width\":1100},{\"tag\":\"H1\",\"id\":\"\",\"classes\":\"author-name\",\"left\":789,\"right\":1116,\"width\":326},{\"tag\":\"A\",\"id\":\"\",\"classes\":\"brand-link\",\"left\":857,\"right\":1116,\"width\":258},{\"tag\":\"P\",\"id\":\"\",\"classes\":\"author-tagline\",\"left\":553,\"right\":1353,\"width\":800},{\"tag\":\"NAV\",\"id\":\"\",\"classes\":\"main-nav\",\"left\":403,\"right\":1503,\"width\":1100},{\"tag\":\"UL\",\"id\":\"\",\"classes\":\"nav-list\",\"left\":403,\"right\":1503,\"width\":1100},{\"tag\":\"LI\",\"id\":\"\",\"classes\":\"\",\"left\":746,\"right\":868,\"width\":123}]}"
+    },
+    {
+      "name": "Responsive /ar-experiencia.html 1920px",
+      "status": "PASS",
+      "detail": "{\"width\":1920,\"screen\":800,\"visualViewport\":1920,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"scene\":1920,\"canvas\":1920,\"document\":1920,\"body\":1920,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"A-SCENE\",\"id\":\"main-content\",\"classes\":\"\",\"left\":0,\"right\":1920,\"width\":1920},{\"tag\":\"CANVAS\",\"id\":\"\",\"classes\":\"a-canvas a-grab-cursor a-mouse-cursor-hover\",\"left\":0,\"right\":1920,\"width\":1920},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"a-enter-vr fullscreen\",\"left\":-20,\"right\":1900,\"width\":1920},{\"tag\":\"BUTTON\",\"id\":\"\",\"classes\":\"a-enter-vr-button\",\"left\":1842,\"right\":1900,\"width\":58},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"hud-overlay\",\"left\":0,\"right\":1920,\"width\":1920},{\"tag\":\"HEADER\",\"id\":\"\",\"classes\":\"hud-topbar\",\"left\":19,\"right\":1901,\"width\":1882},{\"tag\":\"NAV\",\"id\":\"\",\"classes\":\"\",\"left\":1510,\"right\":1901,\"width\":390},{\"tag\":\"A\",\"id\":\"\",\"classes\":\"btn-back btn-ar-mode\",\"left\":1510,\"right\":1684,\"width\":174}]}"
+    },
+    {
+      "name": "Responsive /ar-camara.html 1920px",
+      "status": "PASS",
+      "detail": "{\"width\":1920,\"screen\":800,\"visualViewport\":1920,\"visualScale\":1,\"viewportMeta\":\"width=device-width, initial-scale=1.0\",\"scene\":1920,\"canvas\":1920,\"document\":1920,\"body\":1920,\"themeButton\":true,\"main\":true,\"offenders\":[{\"tag\":\"A-SCENE\",\"id\":\"main-content\",\"classes\":\"\",\"left\":0,\"right\":1920,\"width\":1920},{\"tag\":\"CANVAS\",\"id\":\"\",\"classes\":\"a-canvas\",\"left\":0,\"right\":1920,\"width\":1920},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"a-enter-vr\",\"left\":-5,\"right\":1915,\"width\":1920},{\"tag\":\"BUTTON\",\"id\":\"\",\"classes\":\"a-enter-vr-button\",\"left\":1857,\"right\":1915,\"width\":58},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"hud-overlay\",\"left\":0,\"right\":1920,\"width\":1920},{\"tag\":\"HEADER\",\"id\":\"\",\"classes\":\"hud-topbar\",\"left\":16,\"right\":1904,\"width\":1888},{\"tag\":\"DIV\",\"id\":\"\",\"classes\":\"hud-topbar-actions\",\"left\":1576,\"right\":1904,\"width\":328},{\"tag\":\"BUTTON\",\"id\":\"btn-open-marker-modal\",\"classes\":\"btn-topbar btn-marker-help\",\"left\":1576,\"right\":1712,\"width\":136}]}"
+    },
+    {
+      "name": "Rutas limpias de Vercel encuentran sus páginas locales",
+      "status": "PASS",
+      "detail": "[{\"route\":\"/\",\"title\":\"PetPixel | Indie Game Studio - Inicio\"},{\"route\":\"/blog\",\"title\":\"PetPixel | Blog de Desarrollo y Diseño\"},{\"route\":\"/contacto\",\"title\":\"PetPixel | Contacto\"},{\"route\":\"/arcade\",\"title\":\"PetPixel | Zona Arcade & Videojuegos\"},{\"route\":\"/ar-experiencia\",\"title\":\"PetPixel | Showroom 3D Interactivo (A-Frame)\"},{\"route\":\"/ar-camara\",\"title\":\"PetPixel | Modo Realidad Aumentada (AR.js + Hiro)\"}]"
+    },
+    {
+      "name": "Contraste de textos, tarjeta y botón Pong dark",
+      "status": "PASS",
+      "detail": "{\"buttonRatio\":\"8.02\",\"bodyRatio\":\"17.48\",\"cardRatio\":\"14.63\",\"colors\":{\"theme\":\"dark\",\"button\":{\"fg\":\"rgb(255, 255, 255)\",\"bg\":\"rgb(159, 18, 57)\"},\"card\":{\"fg\":\"rgb(255, 255, 255)\",\"bg\":\"rgb(30, 41, 59)\"},\"body\":{\"fg\":\"rgb(241, 245, 249)\",\"bg\":\"rgb(11, 15, 25)\"}}}"
+    },
+    {
+      "name": "Contraste de textos, tarjeta y botón Pong light",
+      "status": "PASS",
+      "detail": "{\"buttonRatio\":\"8.02\",\"bodyRatio\":\"14.83\",\"cardRatio\":\"16.27\",\"colors\":{\"theme\":\"light\",\"button\":{\"fg\":\"rgb(255, 255, 255)\",\"bg\":\"rgb(159, 18, 57)\"},\"card\":{\"fg\":\"rgb(23, 32, 51)\",\"bg\":\"rgb(255, 255, 255)\"},\"body\":{\"fg\":\"rgb(23, 32, 51)\",\"bg\":\"rgb(245, 243, 255)\"}}}"
+    },
+    {
+      "name": "Formulario rechaza campos vacíos y muestra validación",
+      "status": "PASS",
+      "detail": "{\"valid\":false,\"marked\":true,\"nameLabel\":\"Nombre Completo *\",\"emailLabel\":\"Correo Electrónico *\"}"
+    },
+    {
+      "name": "Formulario acepta los campos válidos",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Slider de presupuesto actualiza su etiqueta",
+      "status": "PASS",
+      "detail": "Presupuesto estimado: $2.000.000 COP"
+    },
+    {
+      "name": "Carga del juego /juegos/futbol.html",
+      "status": "PASS",
+      "detail": "{\"frame\":true,\"loaded\":true,\"game\":true,\"canvas\":true}"
+    },
+    {
+      "name": "Fútbol inicia el modo contra IA",
+      "status": "PASS",
+      "detail": "{\"mode\":\"1P\",\"scoreBlue\":0,\"scoreOrange\":0,\"isOver\":false,\"isPaused\":false}"
+    },
+    {
+      "name": "Fútbol pausa la simulación",
+      "status": "PASS",
+      "detail": "{\"mode\":\"1P\",\"scoreBlue\":0,\"scoreOrange\":0,\"isOver\":false,\"isPaused\":true}"
+    },
+    {
+      "name": "Fútbol finaliza la partida con su control de interfaz",
+      "status": "PASS",
+      "detail": "{\"mode\":\"1P\",\"scoreBlue\":0,\"scoreOrange\":0,\"isOver\":true,\"isPaused\":false}"
+    },
+    {
+      "name": "Fútbol persiste el resultado recibido por postMessage",
+      "status": "PASS",
+      "detail": "{\"matches\":1,\"history\":1}"
+    },
+    {
+      "name": "Fútbol inicia el modo local de dos jugadores",
+      "status": "PASS",
+      "detail": "{\"mode\":\"2P\",\"scoreBlue\":0,\"scoreOrange\":0,\"isOver\":false,\"isPaused\":false}"
+    },
+    {
+      "name": "Fútbol responde a visibilitychange y espera reanudación",
+      "status": "PASS",
+      "detail": "{\"paused\":true,\"visible\":true,\"staysPaused\":true}"
+    },
+    {
+      "name": "Carga del juego /juegos/pong.html",
+      "status": "PASS",
+      "detail": "{\"frame\":true,\"loaded\":true,\"game\":true,\"canvas\":true}"
+    },
+    {
+      "name": "Pong inicia una partida desde su menú",
+      "status": "PASS",
+      "detail": "playing"
+    },
+    {
+      "name": "Pong expone pausa durante la partida",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Pong responde a visibilitychange y espera reanudación",
+      "status": "PASS",
+      "detail": "{\"paused\":true,\"visible\":true,\"staysPaused\":true}"
+    },
+    {
+      "name": "Pong persiste el resultado a través de su runner",
+      "status": "PASS",
+      "detail": "{\"matches\":1,\"wins\":1,\"lastId\":true}"
+    },
+    {
+      "name": "Carga del showroom A-Frame y su raycaster",
+      "status": "PASS",
+      "detail": "{\"aframe\":true,\"loaded\":true,\"object\":true,\"raycaster\":true}"
+    },
+    {
+      "name": "Showroom persiste métricas tras interacción del HUD",
+      "status": "PASS",
+      "detail": "{\"color\":\"#38bdf8\",\"scale\":1.1,\"isRotating\":true,\"interactionCount\":1,\"lastInteractionDate\":\"2026-11-27T17:23:29.235Z\"}"
+    },
+    {
+      "name": "Carga estructural de AR.js y marcador Hiro",
+      "status": "PASS",
+      "detail": "{\"aframe\":true,\"loaded\":true,\"marker\":true,\"controller\":true,\"videoRule\":false}"
+    },
+    {
+      "name": "Interfaz AR persiste métricas del HUD sin conceder cámara",
+      "status": "PASS",
+      "detail": "{\"color\":\"#38bdf8\",\"scale\":0.7,\"isRotating\":true,\"interactionCount\":1,\"lastInteractionDate\":\"2026-11-27T17:23:34.952Z\"}"
+    },
+    {
+      "name": "No se autorizó el uso de cámara física",
+      "status": "PASS",
+      "detail": "El navegador headless conserva su permiso predeterminado; tracking óptico real queda pendiente."
+    },
+    {
+      "name": "Arcade integra Space Race, récord y alternador de tema",
+      "status": "PASS",
+      "detail": "{\"card\":true,\"link\":\"juegos/space-race.html\",\"metric\":true,\"theme\":true}"
+    },
+    {
+      "name": "Three.js inicializa renderer WebGL y canvas 3D",
+      "status": "PASS",
+      "detail": "{\"game\":true,\"canvas\":true,\"webgl\":true,\"mode\":\"ready\"}"
+    },
+    {
+      "name": "Tema claro/oscuro también se conserva en la interfaz del juego",
+      "status": "PASS",
+      "detail": "{\"first\":{\"theme\":\"light\",\"background\":\"rgb(245, 243, 255)\"},\"second\":{\"theme\":\"dark\",\"background\":\"rgb(7, 10, 24)\"}}"
+    },
+    {
+      "name": "El avión vuela y actualiza velocidad/distancia con delta time",
+      "status": "PASS",
+      "detail": "{\"mode\":\"playing\",\"distance\":11.685312902911532,\"speed\":27.152179412333904,\"integrity\":3,\"obstacles\":2}"
+    },
+    {
+      "name": "Mide FPS del vuelo local sin aplicar un umbral inventado",
+      "status": "PASS",
+      "detail": "{\"fps\":14.9,\"renderer\":{\"frame\":40,\"calls\":14,\"triangles\":6894,\"points\":0,\"lines\":78,\"geometries\":13,\"textures\":0},\"quality\":{\"renderer\":\"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\"softwareFallback\":true,\"pixelRatio\":0.65}}"
+    },
+    {
+      "name": "Overdrive supera al crucero en al menos 80%, consume energía y expande el FOV",
+      "status": "PASS",
+      "detail": "{\"overdrive\":true,\"energy\":82.89999999999995,\"speed\":61.05801839342109,\"fov\":94.51459873557157,\"normalSpeed\":28.092743047412295,\"ratio\":2.17}"
+    },
+    {
+      "name": "Escape pausa y detiene el avance",
+      "status": "PASS",
+      "detail": "{\"mode\":\"paused\",\"distance\":75.02257738867041,\"overlay\":true}"
+    },
+    {
+      "name": "La brecha aparece como portal visible y activo en la escena Three.js",
+      "status": "PASS",
+      "detail": "{\"stage\":\"Portal de brecha\",\"active\":true,\"visible\":true,\"z\":-64.40183747618966}"
+    },
+    {
+      "name": "Atravesar el portal inicia la dimensión y activa la recompensa",
+      "status": "PASS",
+      "detail": "{\"stage\":\"Brecha dimensional\",\"active\":false,\"visible\":false,\"energy\":87.16480000000001,\"bonusScore\":250}"
+    },
+    {
+      "name": "Near Miss y protección contra recompensa duplicada en Chrome",
+      "status": "PASS",
+      "detail": "{\"first\":{\"combo\":1,\"multiplier\":1,\"bonusScore\":120,\"nearMisses\":1},\"duplicate\":{\"bonusScore\":120,\"nearMisses\":1}}"
+    },
+    {
+      "name": "Controles táctiles y layout móvil están disponibles",
+      "status": "PASS",
+      "detail": "{\"directions\":4,\"overdrive\":true,\"brake\":true,\"visible\":true,\"canvasWidth\":372,\"documentWidth\":390}"
+    },
+    {
+      "name": "El control táctil mueve el avión en el renderer móvil",
+      "status": "PASS",
+      "detail": "{\"mode\":\"playing\",\"x\":3.996799999999988}"
+    },
+    {
+      "name": "Movimiento reducido conserva Overdrive sin expansión de FOV",
+      "status": "PASS",
+      "detail": "{\"enabled\":true,\"fov\":69.12765921741688,\"overdrive\":true}"
+    },
+    {
+      "name": "Sin excepciones ni errores de consola JavaScript",
+      "status": "PASS",
+      "detail": "[]"
+    }
+  ],
+  "consoleErrors": [],
+  "resourceErrors": [],
+  "notes": [
+    "No se concedió permiso de cámara; la detección física del marcador requiere un teléfono real.",
+    "La FPS se mide en esta ejecución local de Chrome headless; no representa dispositivos móviles físicos ni producción."
+  ]
+}

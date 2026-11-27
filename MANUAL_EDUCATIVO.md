@@ -547,6 +547,149 @@ Las APIs modernas de medios como `getUserMedia` exigen un contexto seguro (**Sec
    }
    ```
 
+## 🎨 13. Fase 1: temas, accesibilidad y navegación
 
+Esta fase añade una preferencia visual compartida a las páginas principales y a las dos interfaces AR, sin cambiar las mecánicas de los videojuegos ni los elementos de vídeo de cámara. Se integró en `index.html`, `blog.html`, `contacto.html`, `arcade.html`, `ar-experiencia.html` y `ar-camara.html`.
+
+### A. Variables de color reutilizables (`theme.css`)
+
+`theme.css` define tokens CSS en `:root` para fondo, superficies, tarjetas, cabecera, controles de formulario, HUD, textos, colores de marca, bordes, sombras y foco. Los valores base representan el tema oscuro existente. El selector `html[data-theme="light"]` reemplaza los tokens con una paleta clara violeta, azul y blanca coherente con PetPixel. Los componentes y formularios consumen las mismas variables, de modo que ambos temas se mantienen legibles sin duplicar reglas por cada página.
+
+El archivo declara `color-scheme` para que los controles nativos del navegador acompañen el tema. Los estilos compartidos también ofrecen un control táctil de al menos 44 × 44 px, enlace para saltar al contenido y anillo de foco de 3 px. El color de texto de la tarjeta y el botón de Pong se ajustó para conservar contraste AA medido en Chrome. En el HUD AR se aplican variables a las capas de interfaz, pero las reglas no apuntan a `video`, `canvas` ni a la etiqueta `a-scene`; la imagen de cámara y el renderizador 3D quedan fuera del cambio de paleta.
+
+Para pantallas pequeñas, `theme.css` ajusta el espacio entre enlaces de navegación y permite que el indicador de presupuesto del formulario se divida en varias líneas. `css/ar-camara.css` usa unidades pequeñas de viewport cuando están disponibles para limitar la escena y el canvas al ancho del dispositivo; no altera las dimensiones ni el estilo del vídeo de cámara. El historial de marcadores de Arcade permanece en su contenedor desplazable.
+
+### B. Controlador (`theme.js`) y persistencia
+
+Cada una de las seis páginas carga `theme.js` de forma síncrona en el `<head>`, antes de las hojas de estilo. El controlador lee la clave independiente `petpixel_theme_preference` y establece `data-theme="dark"` o `data-theme="light"` sobre `<html>` antes del primer pintado. Así se evita mostrar brevemente el tema equivocado cuando hay una preferencia guardada. Si el navegador bloquea `localStorage`, la página mantiene el tema oscuro y la alternancia sigue funcionando durante la sesión actual.
+
+Al llegar `DOMContentLoaded`, el controlador localiza `[data-theme-toggle]`, actualiza su etiqueta accesible e icono y enlaza el evento de clic. El botón cambia el atributo del documento y guarda la preferencia. El icono de sol ofrece la acción de cambiar a claro cuando se está en oscuro; el icono de luna ofrece cambiar a oscuro cuando se está en claro. `aria-label`, `aria-pressed` y el texto visualmente oculto comunican estado y acción a tecnologías de asistencia. El evento `storage` sincroniza pestañas abiertas del mismo origen.
+
+El orden de carga es deliberado: el script solo hace una lectura pequeña y una asignación del atributo al inicio; el enlace del botón se realiza tras construir el DOM. No se añadió una biblioteca ni se modificó el almacenamiento de resultados de juegos o de métricas AR.
+
+### C. Semántica y navegación por teclado
+
+Las páginas cuentan con enlace de salto y landmark principal. Las interfaces AR identifican el `a-scene` existente como región principal con nombre y foco, conservando sus componentes A-Frame/AR.js. La página de cámara permite el zoom del navegador mediante su viewport. Los controles mantienen el foco visible y los botones tienen etiquetas; el script de contacto conserva la validación nativa, con un patrón telefónico compatible con las versiones actuales de Chrome.
+
+### D. Pruebas reproducibles
+
+Las pruebas no requieren dependencias npm nuevas. Desde la raíz del repositorio, ejecuta:
+
+```sh
+node tests/run-tests.cjs
+node tests/browser-tests.cjs
+```
+
+La primera orden ejecuta las 11 pruebas de regresión de tema, integración, almacenamiento, contraste, referencias locales y sintaxis. La segunda inicia el servidor local descrito en `tests/server.cjs`, localiza Chrome instalado (o la ruta indicada por `CHROME_BIN`) y lo conduce mediante Chrome DevTools Protocol (CDP) con la API `WebSocket` de Node. Prueba las seis páginas en anchos de 360, 390, 768, 1024 y 1920 px y escribe el informe JSON y capturas reales en `tests/evidence/`. Esta suite se limita al servidor local y no utiliza ni actualiza la versión desplegada.
+
+En la ejecución del 27 de noviembre de 2026, Chrome 158 completó 51 comprobaciones automatizadas con 0 fallos: alternancia y persistencia, teclado/foco, formulario y 30 combinaciones página/viewport sin desbordamiento del documento, además de carga de los juegos y estructuras A-Frame/AR.js. Los ratios medidos para el botón Pong y textos representativos superaron WCAG AA en los dos temas. Las cuatro capturas de portada corresponden a los temas oscuro/claro en 360 y 1920 px.
+
+La suite no concedió permiso de cámara: se comprobó la carga de las librerías, escena, marcador y controlador AR, no la detección óptica física ni la reproducción de un stream real. Tampoco se generó un informe nuevo del validador W3C ni de Lighthouse; no estaban disponibles en el entorno local sin instalar herramientas adicionales. El navegador hizo una petición automática a `/favicon.ico` que devolvió 404, mientras que la página enlaza el icono SVG del proyecto. El informe separa ese recurso de los errores JavaScript, de los que no se detectaron.
+
+## 🚀 14. Space Race: Overdrive — arquitectura del runner 3D
+
+El tercer título del Arcade se implementa en `juegos/space-race.html` y en la carpeta independiente `juegos/space-race/`. Three.js 0.170.0 se carga como módulo ES desde jsDelivr; el simulador (`engine.js`) no depende del DOM ni del renderer y puede probarse directamente con Node. `app.mjs` enlaza la simulación con WebGL, teclado, controles táctiles, HUD y ciclo de vida de la pestaña. `persistence.js` conserva las partidas en una clave independiente. `space-race.css` mantiene el tablero espacial, overlays y controles fuera de las hojas globales de las otras páginas.
+
+### A. Coordenadas tridimensionales y avión
+
+Three.js usa un sistema de ejes consistente: `x` mueve el avión a izquierda/derecha, `y` sube o baja y `z` apunta a lo largo del recorrido. La cámara se sitúa detrás y encima de la nave mirando hacia `-z`; el avión mira a `-z` y permanece cerca de la cámara. El mundo simula el avance desplazando obstáculos desde `z` negativo hacia la nave, en lugar de trasladar la cámara y cada malla del escenario en direcciones distintas.
+
+`makeShip()` construye el avión con geometrías primitivas y una malla propia para las alas: fuselaje cónico, morro, ala extendida, cabina y dos propulsores luminosos. Las geometrías y materiales se crean una vez. Al mover la nave, el grupo completo recibe su posición y una inclinación pequeña para comunicar el viraje. La silueta tiene ala, cuerpo longitudinal y dos motores y es una escena WebGL real, no una perspectiva simulada en 2D.
+
+El fondo de Drakaria usa niebla, suelo cuadriculado, aros concéntricos y la BLM como punto de fuga. La brecha se anuncia al alcanzar 105 unidades; un portal visible se acerca desde z=-68 y el simulador interpola la posición de la nave y del portal en el cruce del plano z=0. El jugador debe quedar dentro de una elipse de abertura de 5.4 por 2.35 unidades. Si la atraviesa, gana 24 de energía, 250 puntos, aceleración ×1.24 y 80 unidades de tramo dimensional; si la pierde, regresa a Drakaria sin premio. La siguiente oportunidad está separada 360 unidades.
+
+### B. Delta time, velocidad y puntuación
+
+`requestAnimationFrame` entrega la hora de cada frame. `app.mjs` calcula `delta = (ahora - frameAnterior) / 1000`, y `engine.js` lo limita a 0.05 segundos. Así las entradas, distancia, aceleración y animación no avanzan más de 50 ms por actualización si el navegador se detuvo un instante; esto también limita saltos después de una pausa o una tarea pesada.
+
+El balance vigente se centraliza en el objeto congelado `BALANCE` de `engine.js`: velocidad inicial 27, crucero máximo 72 unidades/s, ganancia 0.025 por unidad recorrida, aceleración normal 4.2, aceleración de Overdrive 7.2 y multiplicador de Overdrive 2.15. El consumo de energía es 38 puntos/s y la recuperación es 14 puntos/s; el freno aplica 0.56. El FOV responde progresivamente al crucero (69° hasta 78°) y al Overdrive (objetivo 96°). El HUD convierte unidades con el factor existente de `50 × 3.6`; esta escala es una convención arcade. `BALANCE.maxDelta` sigue limitando el paso de simulación a 0.05 s.
+
+La sensación de velocidad combina el movimiento de obstáculos y referencias del suelo, 18 motas próximas y 34 segmentos de estela reutilizados. Las motas se dibujan en los slots inactivos del mismo `InstancedMesh` de los obstáculos, usando geometrías ya cargadas, así no agregan una llamada de dibujo ni crean objetos por frame. Los motores crecen y aumentan su emisión con la velocidad; el FOV, la inclinación del avión y el seguimiento lateral/vertical de cámara responden gradualmente al estado. No se usa motion blur. La capa de partículas y las estelas se ocultan con la opción de movimiento reducido, que también mantiene fijo el FOV en 69°.
+
+Para presentar una velocidad arcade extrema, una unidad de simulación se calibra visualmente a 50 metros: el HUD convierte la velocidad con `50 × 3.6` a km/h y la distancia a metros. Es una escala ficticia del juego, no una medición física del avión. La puntuación combina distancia simulada e incremento de velocidad máxima; el HUD muestra velocidad actual, récord, distancia, puntos, integridad, energía y escenario.
+
+### C. Obstáculos, rutas y colisiones
+
+El simulador conserva un pool fijo de 36 obstáculos. Cada fila usa seis posiciones dispuestas en tres carriles horizontales y dos alturas. `spawnRow()` selecciona dos carriles libres que se pueden alcanzar desde la fila previa; ocupa hasta cuatro espacios y alterna tres patrones (`weave`, `split` y `crosswind`). `intensityTier` progresa cada 240 unidades, aumentando paulatinamente el bloqueo, sin cerrar la ruta. El intervalo de aparición es el mayor entre 22 unidades y el equivalente a 0.9 segundos según la velocidad actual. El pool reutiliza las mismas entidades sin crear y destruir mallas durante la partida.
+
+En el renderer, las posiciones visuales comparten geometría y material mediante `THREE.InstancedMesh`; las instancias inactivas se colapsan a escala cero. Los ocho aros del túnel también se representan con instancias. Esto reduce llamadas de dibujo y asignaciones de memoria. Las colisiones se resuelven con la distancia mínima entre el origen relativo del obstáculo antes y después del delta y el segmento de movimiento. Esta colisión barrida evita que una roca atraviese la nave cuando se acerca a velocidades altas. Un segundo de invulnerabilidad tras un impacto evita consumir toda la integridad en frames contiguos; tres impactos terminan el vuelo.
+
+### D. Controles, pausa y rendimiento
+
+W/S o flechas arriba/abajo cambian `y`; A/D o flechas izquierda/derecha cambian `x`; Shift solicita Overdrive, Espacio frena y Escape pausa. Los controles móviles son botones con eventos Pointer/Touch y liberan la entrada al soltar o cancelar el puntero. La pausa cancela el `requestAnimationFrame` pendiente; reanudar reinicia el reloj para que no se acumule delta. Si la pestaña pasa a segundo plano, el juego se pausa y se cancela el frame; al volver no intenta simular el tiempo oculto.
+
+El renderer desactiva antialias por defecto y limita la relación de píxeles. Si WebGL informa que el renderer es software (SwiftShader/llvmpipe), usa escala 0.65 para reducir el coste de rasterizado; en otros renderers permite hasta 1.0. `prefers-reduced-motion` activa por defecto la opción que quita estelas y vibración suave; ambas pueden controlarse en la interfaz. Antes de salir, se cancelan temporizadores/frames y se liberan las geometrías y materiales únicos de la escena.
+
+### E. Preferencias y récords sin sobrescritura
+
+`persistence.js` guarda puntuación más alta, velocidad máxima, distancia máxima e historial de las últimas 30 partidas bajo `petpixel_space_race_records`. No modifica `petpixel_arcade_data`, las claves heredadas de Pong, `petpixel_ar_showroom`, `petpixel_ar_camara` ni la preferencia `petpixel_theme_preference`. La página Arcade presenta el máximo de puntuación y métricas del historial independiente. Si LocalStorage no está disponible, la sesión sigue jugable; no se afirma que la partida se haya persistido.
+
+### F. Pruebas locales
+
+Desde la raíz del repositorio:
+
+```sh
+node tests/run-tests.cjs
+node tests/space-race-unit.cjs
+node tests/browser-tests.cjs
+```
+
+Para iniciar el servidor para una comprobación manual, usa `node tests/server.cjs 4174`. La raíz del portafolio queda en `http://127.0.0.1:4174/index.html` y el juego en `http://127.0.0.1:4174/juegos/space-race.html`. El puerto también se puede elegir con `PETPIXEL_TEST_PORT`; la suite CDP inicia su propia instancia efímera.
+
+`space-race-unit.cjs` cubre límite de delta, progresión de velocidad, consumo y recuperación de energía, rutas libres, colisión barrida, integridad/derrota/reinicio, brecha dimensional, pausa y aislamiento de persistencia. La suite CDP conserva las comprobaciones anteriores de Fase 1 y añade carga Three.js/WebGL, tema, movimiento real, Overdrive/FOV, pausa, controles táctiles, FPS y capturas. `tests/server.cjs` asigna MIME de módulo a `.mjs`; Chrome se arranca con WebGL/SwiftShader. Los PNG y el JSON se guardan en `tests/evidence/`.
+
+La matriz anterior a Fase 2.1 se conserva en `tests/evidence/space-race-phase-2-1-before.json`. La ejecución completa de Chrome 158 headless completó 64/64 comprobaciones del sitio y la simulación 15/15. La muestra corta de vuelo a 1280×800 en SwiftShader y escala 0.65 registró 14.3 FPS en la última repetición frente a 16.7 FPS en la línea base (una diferencia observada de 14.4%). Repeticiones de la versión actual variaron entre 14.2 y 15.8 FPS; renderer, llamadas de dibujo y triángulos finales fueron 14, 6,894 y los mismos de la línea base. La variación de este entorno de software y la medición de ~1.3 s impiden atribuir el cambio a una GPU real. Sigue por debajo de 60 FPS en SwiftShader y no representa una GPU física ni producción. La medición de un teléfono real sigue pendiente. Las capturas y `browser-test-results.json` registran la ejecución local final.
+
+Three.js llega de `https://cdn.jsdelivr.net/npm/three@0.170.0/`; el juego requiere conexión para cargar ese módulo mientras el navegador no lo tenga en caché. La detección óptica de AR no pertenece a esta fase.
+
+### G. Overdrive, brechas y Near Miss — Fase 2.1
+
+Los números de equilibrio están juntos en `BALANCE` para poder probar y ajustar el ritmo sin dispersar constantes. El acelerador normal interpola a un crucero que sube de 27 a 72 unidades/s; mantener Shift apunta a 2.15 veces ese crucero, con aceleración mayor (7.2 frente a 4.2). Al gastar energía a 38 puntos/s, el usuario decide cuánto mantener la ventaja; cuando suelta el botón, la reserva vuelve a 14 puntos/s. Una brecha exitosa añade brevemente otro factor de 1.24. Pruebas comparables con dos motores separados demuestran diferencia de velocidad; Chrome midió una razón aproximada 2.17 durante el segmento automatizado.
+
+El motor anuncia un portal delante de la nave, avanza su coordenada z con la misma velocidad que los obstáculos y resuelve el cruce interpolando el movimiento del portal y de la nave dentro del delta. La comprobación usa una elipse de abertura. De esta manera, una brecha requiere alineación y puede perderse; no se concede el premio por recorrer una distancia o cambiar el color. El cambio de escenario se refleja en paleta de Drakaria/dimensión. Un fallo no da premio y retorna al escenario normal.
+
+Para Near Miss, `update()` resuelve la separación mínima del segmento de movimiento barrido en cada frame. Solo cuando el obstáculo cruza el plano de la nave se revisa que la distancia quede entre el radio de colisión y el margen cercano. El identificador reutilizado de obstáculo guarda `nearMissAwarded`; al reciclarse se reinicia este seguro. La recompensa agrega `bonusScore`, energía, contador de combo y multiplicador. Una colisión (incluido impacto amortiguado por invulnerabilidad) restablece combo. El tiempo avanza con delta capado a 50 ms, por lo que el detector no depende de que el obstáculo caiga exactamente en un frame.
+
+El HUD muestra el combo y el toast comunica cada casi-impacto. Las 18 motas próximas, los segmentos de velocidad, el brillo/alargamiento de motores, el FOV y el seguimiento de cámara refuerzan Overdrive sin blur ni geometrías nuevas por frame. Las motas aprovechan slots libres del `InstancedMesh` que ya se dibuja; las referencias lejanas preexistentes (aros, cuadrícula y BLM) conservan el paralaje de fondo. «Reducir efectos de movimiento» elimina las motas y estelas y mantiene quieto el campo visual.
+
+La progresión aumenta `intensityTier` cada 240 unidades y alterna tres ordenamientos de los obstáculos. Cada fila conserva al menos dos carriles libres alcanzables desde la anterior; el intervalo se relaciona con velocidad para mantener cerca de 0.9 segundos entre patrones, con suelo de 22 unidades.
+
+## 🔎 15. Auditoría integral previa a producción (27-11-2026)
+
+Esta sección documenta el estado verificado del código local al cierre de la auditoría. Los resultados son de Chrome Headless sobre un servidor local; no equivalen a una auditoría de producción ni a una prueba en teléfono físico.
+
+### A. Ciclo de vida de juegos y pestañas ocultas
+
+Los tres juegos usan una cadena de `requestAnimationFrame` cada uno. Pong limita el delta a 33 ms; Fútbol usa `PHYSICS.MAX_DELTA`; Space Race limita el delta a 50 ms y cancela su frame pendiente cuando se pausa. Space Race ya escuchaba `visibilitychange` y detiene el vuelo al ocultar el documento.
+
+La auditoría encontró que Pong y Fútbol limpiaban o podían limpiar las teclas al perder foco, pero mantenían la partida activa con el documento oculto. Ambos controladores ahora escuchan `visibilitychange`: si existe una partida cuando la pestaña pasa a segundo plano, limpian todas las teclas y abren su estado de pausa. Al volver, el jugador debe reanudar explícitamente. No se cambian la física, los marcadores, la IA ni las reglas.
+
+Mientras Pong está pausado o en menú/fin, `render()` sale antes de pintar el Canvas. Fútbol pinta una vez el mensaje de pausa al entrar en ese estado y su loop evita repetir `draw()` durante la pausa y el fin. Los RAF siguen programándose, pero se reduce el trabajo de dibujo en pantallas estáticas. No se afirma que esta revisión pruebe fugas de memoria bajo sesiones de horas.
+
+### B. Interfaz de inspección de Fútbol
+
+`FutbolGame.getState()` entrega al runner de navegador un subconjunto acotado del estado. Su campo `isOver` ahora lee `gameState.isMatchOver`, que sí modifica `finishMatch()`. Antes consultaba una propiedad inexistente, devolviendo `undefined` pese a que el flujo de fin sí había funcionado. La corrección alinea observabilidad y estado interno, sin crear una mecánica.
+
+### C. Favicon y servidor de pruebas
+
+Se agregó `favicon.ico` de 16×16 a la raíz para cubrir la petición automática `/favicon.ico` observada como 404. Vercel puede servirlo estáticamente; no se necesita función de backend o regla especial de rutas. CDP comprobó HTTP 200, MIME `image/x-icon` y 1150 bytes en la ejecución local.
+
+El runner `tests/browser-tests.cjs` automatiza Chrome Headless con Chrome DevTools Protocol y `WebSocket` nativo de Node; no requiere Playwright ni Puppeteer. Chrome y el servidor `tests/server.cjs` se inician con puertos efímeros y un perfil temporal. `fetchWithRetry()` espera hasta 12 intentos (150 ms entre intentos) para conectar los endpoints HTTP de CDP y tolerar la breve carrera de arranque. Las capturas de esta fase se guardan separadamente en `tests/evidence/fase-3/`; los PNG históricos de `tests/evidence/` no se presentan como evidencia de la ejecución actual.
+
+Comandos reproducibles desde la raíz:
+
+```sh
+node tests/run-tests.cjs
+node tests/space-race-unit.cjs
+node tests/browser-tests.cjs
+```
+
+La suite de navegador incluye cambio y persistencia del tema, teclado/foco, contraste de componentes representativos, formulario, rutas, juegos y pausas, renderer Three.js y eventos de Near Miss/brecha, y carga del showroom y la estructura AR.js. La cámara física, seguimiento óptico de Hiro y controles táctiles físicos requieren persona/dispositivo; el navegador headless no simula una detección real.
+
+### D. Alcance y límites de medición
+
+La medición de Space Race en la suite se ejecutó en Chrome con SwiftShader (`softwareFallback: true`, `pixelRatio: 0.65`). El FPS de ese renderizador de software es diagnóstico local y no debe tomarse como desempeño de GPU física: el estudiante confirmó mediante prueba manual que el juego vuela fluido en su computador. No se bajó la calidad de Space Race en respuesta a SwiftShader.
+
+El runner de referencias y sintaxis no es un validador oficial W3C. No se encontró instalado `html-validate`, `vnu`, Lighthouse, Playwright ni Puppeteer; no se instaló ninguna dependencia. El DNS externo tampoco resolvió `petpixel-arcade.vercel.app` en esta sesión. En consecuencia, quedan sin verificar los estados actuales de HTTPS/TLS, DNS, cabeceras efectivas del despliegue y CI/CD remoto, además de validación oficial W3C y Lighthouse móvil. La carga de CDN y el seguimiento de marcador en móvil dependen de red y dispositivo.
 
 

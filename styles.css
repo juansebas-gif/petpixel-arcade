@@ -830,6 +830,15 @@ video::-webkit-media-controls-volume-control-hover-background {
   box-shadow: 0 10px 30px rgba(251, 113, 133, 0.25);
 }
 
+.card-space-race:hover {
+  border-color: #67eafa;
+  box-shadow: 0 10px 30px rgba(66, 220, 245, 0.22);
+}
+
+.card-metric-space-race .stat-metric-val {
+  color: #67eafa;
+}
+
 /* ==========================================================================
    ACTIVIDAD ACADÉMICA DOM: DESTACADO INTERACTIVO DE ARCADE EN INDEX.HTML
    ========================================================================== */
