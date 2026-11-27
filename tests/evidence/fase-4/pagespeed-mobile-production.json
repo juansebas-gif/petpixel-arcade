@@ -1,5 +1,4 @@
 {
-  "testedAt": "2026-11-27T17:47:20Z",
   "url": "https://petpixel-arcade.vercel.app/",
   "requestedTool": "Google PageSpeed Insights official API, strategy=mobile",
   "apiStatus": 429,
@@ -9,5 +8,7 @@
   "result": "No se obtuvieron categorías ni puntuaciones; no se infiere un valor.",
   "limitation": "La API respondió Too Many Requests. La interfaz web devolvió la aplicación sin un informe Lighthouse asociado.",
   "apiUrl": "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%2Fpetpixel-arcade.vercel.app%2F&strategy=mobile",
-  "interfaceUrl": "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fpetpixel-arcade.vercel.app%2F"
+  "interfaceUrl": "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fpetpixel-arcade.vercel.app%2F",
+  "attemptedOn": "2026-11-27",
+  "recordedAt": "2026-11-27T17:51:44Z"
 }
