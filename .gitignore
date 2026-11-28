@@ -52,3 +52,6 @@ yarn-error.log*
 Parcial1_JuanSebastian_Penaranda/
 videos/
 
+# Proyecto fuente con los GLB originales; la versión publicable está en space-race/
+SpaceRace_Visor3D/
+

@@ -712,7 +712,7 @@ a:hover {
 
 @media (min-width: 1024px) {
   .nav-list {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
   }
 
   .grid-container {

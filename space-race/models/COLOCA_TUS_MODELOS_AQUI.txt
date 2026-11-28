@@ -1,0 +1,13 @@
+Coloca aquí EXACTAMENTE estos tres archivos exportados desde Blender:
+
+  la_estrella.glb
+  hombre_sin_rostro_animado.glb
+  cyborg.glb
+
+IMPORTANTE:
+- El GLB del villano debe contener una Action exportada (60 fotogramas).
+- Exporta SOLO el personaje y, si está animado, su Armature.
+- Los GLB deben incorporar sus texturas. Un .gltf puede requerir archivos externos; mejor .glb.
+- Los otros dos personajes pueden permanecer estáticos.
+- Evita subir modelos con millones de triángulos si buscas 60 FPS en web.
+- Para verificar antes de publicar abre el sitio con INICIAR_WINDOWS.bat o un servidor HTTP.

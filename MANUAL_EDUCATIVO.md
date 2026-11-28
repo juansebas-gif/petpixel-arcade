@@ -707,3 +707,32 @@ El script `tests/production-smoke.cjs` automatiza Chrome Headless/CDP contra `ht
 La publicación produjo tres diagnósticos Nu en `/arcade`: dos cierres duplicados de `main`/`div` y un `h3` que saltaba desde el único `h1`. Se retiró el bloque de filosofía repetido que había quedado después de los scripts, junto con sus cierres sobrantes, y el título de Perfil se convirtió en `h2`. El selector visual correspondiente cambió de `.profile-info h3` a `.profile-info h2`, para conservar la presentación. Esta edición no modifica los controles ni el almacenamiento Arcade.
 
 Antes de enviar esta corrección, la copia local de Arcade dio 0 errores y 0 advertencias en Nu, y las suites estática (12), Space Race (15) y Chrome/CDP local (78) pasaron. Después del push de `a1f5081`, las seis páginas públicas dieron 0 errores y 0 advertencias en Nu; Chrome/CDP verificó las nueve rutas, los temas y los recursos de juegos sin errores de consola/red. Los resultados vigentes están en `tests/evidence/fase-4/w3c-production-final.json` y `production-smoke-results.json`; `INVENTARIO.md` describe las capturas. Las validaciones previas al arreglo se conservan como evidencia histórica y están claramente identificadas.
+
+---
+
+## 11. Visor 3D Space Race integrado en PetPixel
+
+La ruta `/space-race/` sirve una página independiente de exhibición para La Estrella, El Hombre Sin Rostro y el Cíborg. El visor conserva su propio `index.html`, `styles.css`, `app.js` y `models/`, dentro de `space-race/`; así mantiene aislados sus estilos y su escena Three.js del DOM y los juegos del portafolio. La configuración de import maps descarga Three.js 0.187.0 y sus complementos desde jsDelivr.
+
+La cámara usa OrbitControls para girar y hacer zoom. Los botones permiten ver los tres personajes, aislar uno, activar el giro automático, cambiar a wireframe y restablecer la cámara. GLTFLoader sustituye las figuras de demostración al encontrar `models/la_estrella.glb`, `models/hombre_sin_rostro_animado.glb` y `models/cyborg.glb`; el clip del segundo modelo se controla desde el panel de animación. También se puede cargar un GLB local durante la sesión.
+
+Los modelos se integraron inicialmente con sus nombres originales. Las cifras de esta fase inicial y la configuración LFS que se usó entonces están registradas en el historial técnico; la subsección 11.1 documenta los tamaños y la configuración vigentes después de Meshopt.
+
+Se añadió el enlace **Space Race 3D** a las navegaciones principales del portafolio y sus runners de juego. La ruta absoluta `/space-race/` permite volver desde cualquier nivel de carpetas. El menú puede envolver sus elementos en pantallas de escritorio para acomodar el nuevo enlace. `vercel.json` no necesita una regla adicional: el sitio publica archivos estáticos y la carpeta incluye un `index.html`; se conservaron intactas sus reglas y cabeceras.
+
+Para el estado actualizado de optimización y publicación, consulta la subsección siguiente.
+
+### 11.1. Meshopt, respaldo y validación web (27-11-2026)
+
+Los GLB originales se conservaron fuera del repositorio en `C:\Users\Acer\Desktop\SpaceRace_Visor3D-GLB-originales`. Las copias publicables conservan sus nombres y están en `space-race/models/`. Meshopt comprime los datos de geometría sin reducir triángulos; las texturas se convierten a WebP y se eliminan materiales idénticos redundantes. El `GLTFLoader` registra `MeshoptDecoder` antes de iniciar la carga de los modelos.
+
+| Modelo | Original (bytes) | Optimizado (bytes) | Reducción |
+| --- | ---: | ---: | ---: |
+| La Estrella | 298.378.948 | 34.386.224 | 88,48 % |
+| Hombre Sin Rostro animado | 14.047.904 | 2.154.072 | 84,67 % |
+| Cíborg | 196.511.020 | 43.957.684 | 77,63 % |
+| **Total** | **508.937.872** | **80.497.980** | **84,18 %** |
+
+Chrome local cargó los tres personajes, sus materiales/texturas y los 4.880.138 triángulos totales; se comprobó giro con arrastre, zoom, rotación automática, wireframe, aislamiento, vista conjunta, reinicio y reproducción/pausa del clip `Animation` de 2,5 s del villano. No se comprobó un teléfono físico. La consola no mostró errores; sí una advertencia de Three.js porque el código existente usa `THREE.Clock`, API obsoleta desde r183. El FPS observado localmente rondó 22–38 y no predice el rendimiento de cada dispositivo.
+
+Git no rastrea ningún GLB con LFS y los tres archivos actuales no tienen atributo `filter=lfs`; esta configuración no es necesaria para los modelos ya comprimidos. `SpaceRace_Visor3D/` queda excluida por `.gitignore` y `.vercelignore` para no incluir los originales duplicados en el repositorio o en una carga de CLI. Los GLB de publicación suman 80.497.980 bytes y cada uno está por debajo de 100 MB. La carga fuente estimada con los archivos del sitio y la integración supera 100 MB en conjunto; Vercel documenta ese límite para carga por CLI Hobby, así que publica mediante el Git conectado al proyecto PetPixel existente. No se verificó el panel, plan ni build de Vercel. No se necesita una regla nueva en `vercel.json`.

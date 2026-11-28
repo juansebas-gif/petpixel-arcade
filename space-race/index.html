@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1425" />
+  <meta name="description" content="Exhibición 3D interactiva de la tríada de personajes del universo Space Race: La Estrella, El Hombre Sin Rostro y el Cíborg." />
+  <title>Space Race — Tríada de personajes | Exhibición 3D</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a href="#inicio" class="brand" aria-label="Space Race, inicio">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span><strong>SPACE RACE</strong><small>CHARACTER ARCHIVE / 001</small></span>
+      </a>
+      <div class="toplinks">
+        <a href="#explorador">Explorador 3D</a>
+        <a href="#personajes">Personajes</a>
+        <span class="top-status"><span class="status-dot"></span> PROYECTO ACADÉMICO</span>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="intro" aria-labelledby="intro-title">
+        <div class="eyebrow"><span class="line"></span> UNIVERSO NARRATIVO / SPACE RACE</div>
+        <h1 id="intro-title">Tres personajes.<br/><em>Un universo en conflicto.</em></h1>
+        <p>Explora los protagonistas de <strong>Space Race</strong> en tiempo real. Gira los modelos, examina sus materiales y reproduce la actuación de El Hombre Sin Rostro.</p>
+        <div class="intro-meta"><span>03 / PERSONAJES</span><i></i><span>3D INTERACTIVO</span><i></i><span>GLB · THREE.JS</span></div>
+      </section>
+
+      <section class="explorer-section" id="explorador" aria-label="Explorador tridimensional">
+        <div class="section-line"><span>EXHIBICIÓN 3D</span><span>01 / ARCHIVO DE PERSONAJES</span></div>
+        <div class="explorer-grid">
+          <div class="viewport-panel">
+            <div class="viewport-bar">
+              <div><span class="green-pulse"></span><span>VISOR EN TIEMPO REAL</span></div>
+              <span id="fps-value" aria-live="off">-- FPS</span>
+            </div>
+            <div class="canvas-wrap" id="canvas-wrap">
+              <div id="webgl-root" aria-label="Visor tridimensional interactivo"></div>
+              <div class="scene-label" id="scene-label"><span>TRÍADA // VISIÓN GENERAL</span><small>ARRASTRA PARA GIRAR · RUEDA PARA ZOOM</small></div>
+              <div class="view-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="load-note" id="load-note" role="status">Cargando visor...</div>
+              <div class="canvas-error hidden" id="canvas-error" role="alert"></div>
+            </div>
+            <div class="toolbar" aria-label="Controles del visor">
+              <div class="toolbar-group">
+                <button type="button" class="tool-btn active" id="btn-all">Ver los tres</button>
+                <button type="button" class="tool-btn" id="btn-isolate" aria-pressed="false">Aislar seleccionado</button>
+                <button type="button" class="tool-btn" id="btn-rotate" aria-pressed="false">Giro automático</button>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="tool-btn" id="btn-wire" aria-pressed="false">Wireframe</button>
+                <button type="button" class="tool-btn icon-btn" id="btn-reset" title="Restablecer cámara" aria-label="Restablecer cámara">↺</button>
+              </div>
+            </div>
+            <div class="bottom-strip"><span>SPACE RACE / LABORATORIO VISUAL</span><span id="tri-count">0 TRIÁNGULOS CARGADOS</span></div>
+          </div>
+
+          <aside class="character-panel" id="personajes" aria-labelledby="panel-title">
+            <div class="panel-heading"><div><span class="eyebrow-small">REGISTRO // 001—003</span><h2 id="panel-title">La tríada</h2></div><span class="panel-count">03</span></div>
+            <p class="panel-intro">Selecciona un personaje para enfocar su modelo. Los archivos propios se cargan automáticamente desde <code>models/</code>.</p>
+            <div class="character-list">
+              <article class="character-card" data-id="hero">
+                <button type="button" class="character-select" data-select="hero" aria-label="Enfocar a La Estrella">
+                  <span class="card-num">01</span><span class="card-name"><strong>La Estrella</strong><small>EL HÉROE / EL ESPECTÁCULO</small></span><span class="card-symbol hero-symbol">✦</span>
+                </button>
+                <div class="character-desc">Poderoso y teatral. Su obsesión es alcanzar la misteriosa BLM que apareció en el universo.</div>
+                <div class="card-footer"><span class="model-state" id="state-hero">Buscando GLB...</span><label class="file-trigger" for="file-hero">Cargar GLB</label><input type="file" id="file-hero" accept=".glb,model/gltf-binary" /></div>
+              </article>
+              <article class="character-card" data-id="villain">
+                <button type="button" class="character-select" data-select="villain" aria-label="Enfocar a El Hombre Sin Rostro">
+                  <span class="card-num">02</span><span class="card-name"><strong>El Hombre Sin Rostro</strong><small>EL ANTAGONISTA / EL CÁLCULO</small></span><span class="card-symbol villain-symbol">◇</span>
+                </button>
+                <div class="character-desc">Una figura en gabardina que redistribuye sus propias capacidades. Metódico, inescrutable.</div>
+                <div class="card-footer"><span class="model-state" id="state-villain">Buscando GLB...</span><label class="file-trigger" for="file-villain">Cargar GLB</label><input type="file" id="file-villain" accept=".glb,model/gltf-binary" /></div>
+              </article>
+              <article class="character-card" data-id="cyborg">
+                <button type="button" class="character-select" data-select="cyborg" aria-label="Enfocar al Cíborg">
+                  <span class="card-num">03</span><span class="card-name"><strong>El Cíborg</strong><small>EL ALIADO / LA MÁQUINA</small></span><span class="card-symbol cyborg-symbol">⬡</span>
+                </button>
+                <div class="character-desc">Piernas y brazo mecánicos, mano desmontable y un cañón integrado en su pecho.</div>
+                <div class="card-footer"><span class="model-state" id="state-cyborg">Buscando GLB...</span><label class="file-trigger" for="file-cyborg">Cargar GLB</label><input type="file" id="file-cyborg" accept=".glb,model/gltf-binary" /></div>
+              </article>
+            </div>
+            <div class="animation-box">
+              <div class="animation-head"><span><span class="play-dot"></span> ANIMACIÓN DEL ANTAGONISTA</span><small id="clip-info">SIN CLIP</small></div>
+              <button type="button" id="btn-play" class="play-button" disabled><span id="play-icon">▶</span><span id="play-text">Esperando animación GLB</span></button>
+              <div class="anim-note" id="anim-note">La animación debe estar exportada dentro de <code>hombre_sin_rostro_animado.glb</code>.</div>
+            </div>
+            <p class="model-hint">Los personajes geométricos de ejemplo se sustituyen por tus modelos reales al colocar los archivos GLB en la carpeta o cargarlos aquí.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="technical" aria-labelledby="tech-title">
+        <div><span class="eyebrow-small">NOTAS DE PRODUCCIÓN</span><h2 id="tech-title">Pensado para tiempo real</h2></div>
+        <div class="tech-items"><div><strong>01</strong><span>Formato glTF binario: modelos, texturas y animaciones en un solo archivo.</span></div><div><strong>02</strong><span>Visor con controles Orbit, iluminación PBR y contador de FPS.</span></div><div><strong>03</strong><span>Exportación individual para comparar el coste de los tres personajes.</span></div></div>
+      </section>
+    </main>
+    <footer><span>SPACE RACE / PETPIXEL · PROYECTO DE MODELADO 3D</span><span>TRÍADA DE PERSONAJES — EXHIBICIÓN WEB</span></footer>
+  </div>
+</body>
+</html>

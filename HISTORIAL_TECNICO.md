@@ -757,3 +757,46 @@ No se modificaron las mecánicas de Pong ni de Fútbol, sus claves/historiales, 
 - Lighthouse/PageSpeed API devolvió HTTP 429; la interfaz PageSpeed respondió 200 pero no produjo auditoría con puntuaciones. `tests/evidence/fase-4/pagespeed-mobile-production.json` registra el bloqueo. No se registran métricas Lighthouse ni se afirma superar 85.
 
 La prueba AR headless confirma código, escena, marcador y HUD, pero no concede cámara: el reconocimiento óptico con marcador físico sigue pendiente. La recepción del formulario tampoco se comprobó como backend. No se crearon proyectos ni se cambió el dominio Vercel.
+
+---
+
+## Registro técnico — 27 de noviembre de 2026: visor Space Race 3D
+
+### Archivos añadidos y modificados
+
+- Se copió el visor estático a `space-race/`: `index.html`, `styles.css`, `app.js`, `README.md`, `INICIAR_WINDOWS.bat` y `models/`.
+- Se copiaron los tres modelos sin alterar geometría ni animaciones: `la_estrella.glb` (298.378.948 bytes), `hombre_sin_rostro_animado.glb` (14.047.904 bytes) y `cyborg.glb` (196.511.020 bytes). La suma es 508.937.872 bytes.
+- `.gitattributes`: los GLB bajo `space-race/models/` usan Git LFS. Esto evita guardar los dos archivos mayores de 100 MB como blobs Git normales. Para que Vercel los descargue al desplegar desde Git, hay que habilitar Git LFS en la configuración del proyecto.
+- Se añadieron enlaces `Space Race 3D` en la navegación de 13 páginas HTML, incluida la portada, blog, contacto, arcade y runners de juegos.
+- `styles.css`: el menú permite envolver elementos en pantallas de escritorio para acomodar el enlace.
+- `MANUAL_EDUCATIVO.md`: se añadieron arquitectura, controles, carga GLB y procedimiento de publicación.
+- `vercel.json` se revisó, parsea como JSON y no se modificó; sus encabezados, `cleanUrls` y `trailingSlash` siguen iguales. Con `trailingSlash: false`, Vercel puede normalizar `/space-race/` a `/space-race`.
+
+### Problema y solución
+
+Dos modelos exceden 100 MB: La Estrella (aprox. 284,6 MiB) y el Cíborg (aprox. 187,4 MiB). GitHub bloquea archivos mayores de 100 MiB en Git ordinario. Se configuró Git LFS en `.gitattributes`; Vercel documenta que puede descargar objetos LFS cuando la opción se habilita en Settings → Git. En el plan Hobby, el envío directo por CLI también tiene un límite de 100 MB por archivo, según los límites publicados por Vercel. No se hizo commit ni despliegue.
+
+### Verificaciones automatizadas ejecutadas
+
+- `node tests/space-race-unit.cjs`: 15/15 pruebas existentes de Space Race: Overdrive superadas. Esta suite cubre el juego existente, no renderiza el nuevo visor.
+- `node --check` sobre una copia temporal `.mjs` de `space-race/app.js`: salida 0.
+- Comprobación de navegación: enlace presente en 13/13 páginas seleccionadas.
+- Comprobación estática: 12/12 archivos de visor y páginas críticas existen; `vercel.json` parsea correctamente.
+- Git LFS: `git check-attr` reporta `filter=lfs`, `diff=lfs` y `merge=lfs` para cada GLB.
+- SHA-256: los tres GLB copiados coinciden con los originales.
+- `git diff --check`: salida 0; Git informó advertencias de conversión LF/CRLF del entorno Windows.
+- Prueba HTTP local con loopback: intentada, pero `fetch` terminó con `fetch failed` antes de recibir respuestas. No se considera una verificación de las rutas por HTTP.
+
+### Verificación manual / pendientes
+
+No se hizo verificación en navegador físico ni en un despliegue Vercel. Por ello quedan pendientes revisar el render WebGL, los materiales, controles de cámara, reproducción de la animación, y la carga de GLB desde el CDN de Three.js en navegador. Antes de publicar desde el proyecto Git conectado, habilita Git LFS en Vercel y confirma que el proveedor Git acepta la cuota total de 508.937.872 bytes de modelos LFS.
+
+### Actualización: compresión Meshopt y validación local (27-11-2026)
+
+- Se creó respaldo permanente de los tres GLB originales fuera del repositorio en `C:\Users\Acer\Desktop\SpaceRace_Visor3D-GLB-originales`; se verificó su hash antes de sustituir los archivos del visor.
+- Se conservaron los nombres de archivo en `space-race/models/` y se instalaron candidatos Meshopt validados. Los GLB pasan de 508.937.872 a 80.497.980 bytes en total (84,18 % menos). La Estrella: 298.378.948 → 34.386.224 bytes (88,48 %); Hombre Sin Rostro: 14.047.904 → 2.154.072 (84,67 %); Cíborg: 196.511.020 → 43.957.684 (77,63 %).
+- Se confirmó que `MeshoptDecoder` se configura en `GLTFLoader` antes de iniciar cualquier carga. Se preservaron 4.880.138 triángulos. El villano conserva esqueleto de 22 articulaciones y el clip `Animation` de 63 canales; también se deduplicó un material idéntico. Las texturas están empaquetadas como WebP.
+- Verificación automatizada: `node --check` de copia temporal `.mjs` de `space-race/app.js` terminó con código 0; el servidor local respondió HTTP 200 a `/space-race/`; se revisaron los atributos Git y `git lfs ls-files` no lista modelos.
+- Verificación visual en navegador real (Chrome local): los tres GLB cargaron y sus materiales/texturas fueron visibles; funcionaron arrastre de cámara, zoom, rotación automática, wireframe, aislar/restaurar personajes y reset. El control del villano alternó reproducción y pausa; el HUD indicó un clip de 2,5 s. No hubo errores de consola ni 404 de GLB. Se observó una advertencia por el uso existente de `THREE.Clock`, API obsoleta en Three.js r183. No se probó dispositivo físico.
+- `.gitignore` y `.vercelignore` excluyen `SpaceRace_Visor3D/`, que contiene copias fuente grandes; no se borró esa carpeta. `.gitattributes` no aplica LFS a los tres GLB y `git lfs ls-files` no lista objetos: LFS no es necesario para los modelos optimizados.
+- Los tres modelos suman 80.497.980 bytes; el conjunto de archivos fuente estimado del sitio rebasa 100 MB en total. Vercel publica ese límite de carga fuente por CLI para Hobby. El procedimiento recomendado es desplegar por el Git conectado al proyecto PetPixel existente; no se pudo verificar el panel, el plan ni el build de Vercel. No se hizo commit ni despliegue.
