@@ -4,12 +4,12 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
-// Space Race - visor de la tríada. Los archivos GLB se cargan de ./models/.
+// Space Race - visor de la tríada. Las rutas absolutas funcionan con cleanUrls de Vercel.
 // En ausencia de GLB, se muestran figuras DE DEMOSTRACIÓN (no son los modelos del estudiante).
 const MODELS = [
-  { id: 'hero', name: 'La Estrella', file: './models/la_estrella.glb', x: -3.2 },
-  { id: 'villain', name: 'El Hombre Sin Rostro', file: './models/hombre_sin_rostro_animado.glb', x: 0 },
-  { id: 'cyborg', name: 'El Cíborg', file: './models/cyborg.glb', x: 3.2 },
+  { id: 'hero', name: 'La Estrella', file: '/space-race/models/la_estrella.glb', x: -3.2 },
+  { id: 'villain', name: 'El Hombre Sin Rostro', file: '/space-race/models/hombre_sin_rostro_animado.glb', x: 0 },
+  { id: 'cyborg', name: 'El Cíborg', file: '/space-race/models/cyborg.glb', x: 3.2 },
 ];
 
 const wrap = document.getElementById('canvas-wrap');
